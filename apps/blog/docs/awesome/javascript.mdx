@@ -1,0 +1,1031 @@
+# JavaScript
+
+收录通用 JavaScript / TypeScript 库与浏览器能力。服务端与系统接口见 [Node.js](/awesome/node)，框架绑定包见 [React](/awesome/react)、[Vue](/awesome/vue)、[Svelte](/awesome/svelte)和 [Solid](/awesome/solid)。
+
+**按需查找**
+
+| 想找什么 | 直接前往 |
+| --- | --- |
+| AI SDK、应用框架、模板与示例 | [AI 与应用基础](#ai-与应用基础) |
+| 对象、字符串、校验、日期、编解码、TypeScript | [基础工具与类型](#基础工具与类型) |
+| 请求、RPC、状态协作、缓存、异步、多语言 | [网络、状态与服务](#网络状态与服务) |
+| DOM、存储、安全、兼容、剪贴板、文件访问 | [浏览器能力与安全](#浏览器能力与安全) |
+| 表单、上传、布局、轮播、拖拽、快捷键 | [UI 组件与交互](#ui-组件与交互) |
+| 动画、图表、关系图、地图、3D、画布 | [图形与可视化](#图形与可视化) |
+| 富文本、Markdown、代码编辑、PDF、办公文档 | [编辑器与文档](#编辑器与文档) |
+| 图片处理、媒体编码、音效、播放、视频编辑 | [图像与音视频](#图像与音视频) |
+| 懒加载、PWA、离线缓存、录制回放、性能监测 | [性能与调试](#性能与调试) |
+
+## AI 与应用基础
+
+### AI
+
+- [Handwired](https://github.com/chenglou/handwired) 将 JavaScript 程序的分支、循环与状态转换为矩阵运算和 ReLU 构成的可微神经网络，无需训练即可在 JavaScript 或 WebGPU 中运行
+- [onnxruntime-web](https://github.com/microsoft/onnxruntime/blob/main/js/web) 跨平台、高性能的机器学习推理与训练加速器
+- [wllama](https://github.com/ngxson/wllama) llama.cpp 的 WebAssembly 绑定库，支持浏览器端大模型推理
+- [openai-agents-js](https://github.com/openai/openai-agents-js) 一款轻量且强大的框架，用于多智能体工作流与语音智能体开发
+- [partial-json](https://github.com/promplate/partial-json-parser-js) 解析由大语言模型（LLM）生成的**不完整 JSON**
+- [page-agent](https://github.com/alibaba/page-agent) 你网站里的 AI 操作员
+- [ai](https://github.com/vercel/ai) 面向 TypeScript 的 AI 开发工具集
+  - [@ai-sdk/alibaba](https://github.com/vercel/ai/tree/HEAD/packages/alibaba)
+  - [@ai-sdk/amazon-bedrock](https://github.com/vercel/ai/tree/HEAD/packages/amazon-bedrock)
+  - [@ai-sdk/anthropic](https://github.com/vercel/ai/tree/HEAD/packages/anthropic)
+  - [@ai-sdk/azure](https://github.com/vercel/ai/tree/HEAD/packages/azure)
+  - [@ai-sdk/cerebras](https://github.com/vercel/ai/tree/HEAD/packages/cerebras)
+  - [@ai-sdk/cohere](https://github.com/vercel/ai/tree/HEAD/packages/cohere)
+  - [@ai-sdk/deepinfra](https://github.com/vercel/ai/tree/HEAD/packages/deepinfra)
+  - [@ai-sdk/deepseek](https://github.com/vercel/ai/tree/HEAD/packages/deepseek)
+  - [@ai-sdk/google](https://github.com/vercel/ai/tree/HEAD/packages/google)
+  - [@ai-sdk/groq](https://github.com/vercel/ai/tree/HEAD/packages/groq)
+  - [@ai-sdk/huggingface](https://github.com/vercel/ai/tree/HEAD/packages/huggingface)
+  - [@ai-sdk/mistral](https://github.com/vercel/ai/tree/HEAD/packages/mistral)
+  - [@ai-sdk/moonshotai](https://github.com/vercel/ai/tree/HEAD/packages/moonshotai)
+  - [@ai-sdk/openai](https://github.com/vercel/ai/tree/HEAD/packages/openai)
+  - [@ai-sdk/openai-compatible](https://github.com/vercel/ai/tree/HEAD/packages/openai-compatible)
+  - [@ai-sdk/perplexity](https://github.com/vercel/ai/tree/HEAD/packages/perplexity)
+  - [@ai-sdk/replicate](https://github.com/vercel/ai/tree/HEAD/packages/replicate)
+  - [@ai-sdk/togetherai](https://github.com/vercel/ai/tree/HEAD/packages/togetherai)
+  - [@ai-sdk/xai](https://github.com/vercel/ai/tree/HEAD/packages/xai)
+- [ai-sdk-ollama](https://github.com/jagreehal/ai-sdk-ollama)
+- [a2ui](https://a2ui.org)
+- [@huggingface/hub](https://github.com/huggingface/huggingface.js) 使用 JavaScript 调用 Hugging Face
+- [flowise-embed](https://github.com/FlowiseAI/FlowiseChatEmbed) 用于在您的网站上展示 Flowise 聊天机器人的 JavaScript 库
+- [@huggingface/transformers](https://github.com/huggingface/transformers.js) 浏览器中运行 Transformers
+- [workflows-ts](https://github.com/run-llama/workflows-ts) 🌊 简洁、事件驱动、面向流的 TypeScript 工作流
+
+### 框架与模板
+
+- [mustache](https://github.com/janl/mustache.js) 基于 JavaScript、使用 `{{mustaches}}` 语法的极简模板引擎
+- [alpinejs](https://github.com/alpinejs/alpine) 一个简洁稳固的轻量框架，可在标签结构中编写 JavaScript 交互逻辑
+- [mjml](https://github.com/mjmlio/mjml) 唯一一款让响应式邮件开发变得简单的框架
+- [velocity.js](https://github.com/shepherdwind/velocity.js) pache Velocity 模板引擎的 JavaScript 实现版本
+- [astro](https://github.com/withastro/astro) 面向内容驱动网站的 Web 框架，兼顾开发体验与轻量输出
+- [starlight](https://github.com/withastro/starlight) 基于 Astro 构建的文档站点框架，内置导航、搜索、国际化等开箱即用功能
+- [@builder.io/mitosis](https://www.npmjs.com/package/@builder.io/mitosis) 跨框架组件编译器，以单一代码库生成 React、Vue、Angular、Svelte、Solid、Qwik 等框架的原生组件
+- [@cloudflare/create-nimbus-docs](https://github.com/cloudflare/nimbus) 为人类与智能体生成 Astro 文档站点，内置 Markdown/MDX、llms.txt 等可读格式
+- [handlebars](https://github.com/handlebars-lang/handlebars.js) 增强版的极简模板引擎
+- [snabbdom](https://github.com/snabbdom/snabbdom) 一款主打简洁、模块化、功能丰富且高性能的虚拟 DOM 库
+- [ziggy](https://github.com/tighten/ziggy) 在 JavaScript 中使用你的 Laravel 路由
+- [redi](https://github.com/wzhudev/redi) 一款适用于 TypeScript 和 JavaScript 的依赖注入库，同时提供 React 绑定功能
+- [effect](https://github.com/Effect-TS/effect) 给 TypeScript 提供一套“可组合、类型安全、可管理副作用”的运行时框架
+
+### 学习与示例
+
+- [todomvc](https://github.com/tastejs/todomvc) 帮你挑选 JavaScript 框架 —— 包含 React.js、Angular、Vue 等多款框架的待办应用示例
+
+<span id="工具库"></span>
+
+## 基础工具与类型
+
+### 综合
+
+- [es-toolkit](https://es-toolkit.dev/zh_hans/) 最先进的JavaScript工具库
+- [lodash](https://github.com/lodash/lodash) 一致性、模块化、高性能的 JavaScript 实用工具库
+- [radashi](https://github.com/radashi-org/radashi) 现代化、社区优先的 TypeScript 工具库
+- [underscore](https://github.com/jashkenas/underscore) 实用工具集
+- [ts-extras](https://github.com/sindresorhus/ts-extras) 适用于 TypeScript 项目的基础工具库
+- [lib0](https://github.com/dmonad/lib0) 工具函数
+- [std](https://github.com/moeru-ai/std) 与运行时无关的 Moeru AI TypeScript 工具库
+
+### 对象与集合
+
+- [vis-data](https://github.com/visjs/vis-data) 使用 DataSet 管理非结构化数据。添加、更新和删除数据，并监听数据变化
+- [null-prototype-object](https://github.com/kikobeats/null-prototype-object) 在 JavaScript 中创建空原型对象的最快方式
+- [ix](https://github.com/ReactiveX/IxJS) JavaScript 交互式扩展
+- [thenby](https://github.com/Teun/thenBy.js) 根据多个键对数组进行排序
+- [deepmerge-ts](https://github.com/RebeccaStevens/deepmerge-ts) 深度合并两个及以上对象，同时保留类型信息
+- [rfdc](https://github.com/davidmarkclements/rfdc) 极速深度克隆
+- [jsondiffpatch](https://github.com/benjamine/jsondiffpatch) 对 JavaScript 对象进行差异比对与补丁生成
+- [fast-sort](https://github.com/snovakovic/fast-sort) 极速数组排序库
+- [dequal](https://github.com/lukeed/dequal) 超轻量的深度相等性判断工具库
+- [reusify](https://github.com/mcollina/reusify) 优雅地复用对象与函数
+- [clone](https://github.com/jsmini/clone) 一款专业的深度克隆库
+- [normalizr](https://github.com/paularmstrong/normalizr) 根据模式规范化嵌套 JSON
+- [camelcase-keys](https://github.com/sindresorhus/camelcase-keys) 将对象键转换为驼峰式命名
+- [wild-wild-utils](https://github.com/ehmicky/wild-wild-utils) 使用带有通配符和正则表达式的对象属性路径实现的函数式工具
+- [fast-copy](https://github.com/planttheidea/fast-copy) 一款极速的深度对象复制器
+- [fast-equals](https://github.com/planttheidea/fast-equals) 一款速度极快的相等性对比工具，支持浅对比与深对比
+- [immutable](https://github.com/immutable-js/immutable-js) 适用于 JavaScript 的不可变持久化数据集合库，可提升开发效率与代码简洁性
+- [immer](https://github.com/immerjs/immer) 通过修改当前状态，创建下一个不可变状态
+- [defu](https://github.com/unjs/defu) 🌊 递归式赋值默认属性
+- [fast-deep-equal](https://github.com/epoberezkin/fast-deep-equal) 支持日期、正则表达式、ES6 Map/Set 及类型数组，极速深度相等性检测
+- [deep-equal](https://github.com/inspect-js/node-deep-equal) Node.js 的 `assert.deepEqual` 算法
+
+### 字符串
+
+- [change-case](https://github.com/blakeembrey/change-case) 实现字符串在小驼峰式、大驼峰式、首字母大写式、下划线式等命名格式间的转换
+- [string-length](https://github.com/sindresorhus/string-length) 获取字符串的真实长度
+- [string-width](https://github.com/sindresorhus/string-width) 获取字符串的视觉宽度 —— 即显示该字符串所需的列数
+- [humanize-string](https://github.com/sindresorhus/humanize-string) 将驼峰式、短横线连接式或下划线连接式字符串转换为更易读的格式：`fooBar-Baz_Faz → Foo bar baz faz`
+- [get-east-asian-width](https://github.com/sindresorhus/get-east-asian-width) 确定 Unicode 字符的东亚宽度
+- [case-anything](https://github.com/mesqueeb/case-anything) 小驼峰、短横线命名、大驼峰…… 轻量集成，包体体积极小
+- [WanaKana](https://github.com/WaniKani/WanaKana) 一款用于识别平假名、片假名、罗马音并在三者之间相互转换的 JavaScript 库
+- [opencc-js](https://github.com/nk2028/opencc-js) 开放中文转换库（OpenCC）的 JavaScript 版本
+- [dedent](https://github.com/dmnd/dedent) 用于去除多行字符串缩进的 ES6 字符串标签函数
+- [opencc](https://github.com/BYVoid/OpenCC) 简繁中文转换工具库
+- [chinese-conv](https://github.com/aqzhyi/chinese-conv) 简繁中文转换工具库
+- [es-hangul](https://github.com/toss/es-hangul) 用于处理韩文字符的现代 JavaScript 库
+- [filenamify](https://github.com/sindresorhus/filenamify) 将字符串转换为合法安全的文件名
+- [strip-indent](https://github.com/sindresorhus/strip-indent) 去除字符串每一行开头的空白字符
+- [jieba-wasm](https://github.com/fengkx/jieba-wasm) 绑定 [jieba-rs](https://github.com/fengkx/jieba-rs) 的 WebAssembly 封装
+- [libphonenumber-js](https://gitlab.com/catamphetamine/libphonenumber-js) 用 JavaScript 重新实现的、更简洁轻量版谷歌安卓 libphonenumber 号码解析库
+- [xregexp](https://github.com/slevithan/xregexp) 扩展版 JavaScript 正则表达式
+- [html-entities](https://github.com/mdevils/html-entities) 极速 HTML 实体编码/解码库
+- [string-ts](https://github.com/gustavoguichard/string-ts) 强类型字符串处理函数
+- [pinyin-match](https://github.com/xmflswood/pinyin-match) 拼音匹配，具备分词、缩写、多音字匹配能力，支持繁体版
+- [emoji-regex](https://github.com/mathiasbynens/emoji-regex) 符合Unicode标准、用于匹配所有仅包含Emoji符号的正则表达式
+- [diff](https://github.com/kpdecker/jsdiff) 一款基于 JavaScript 实现的文本对比工具
+- [entities](https://github.com/fb55/entities) 轻松高效地编解码 HTML 和 XML 实体字符
+- [text-case](https://github.com/idimetrix/text-case) 文本格式转换
+- [typo-js](https://github.com/cfinke/Typo.js) 一个使用 Hunspell 风格词典的客户端 JavaScript 拼写检查器
+- [pinyin-pro](https://github.com/zh-lx/pinyin-pro) 中文转拼音、拼音音调、拼音声母、拼音韵母、多音字拼音、姓氏拼音、拼音匹配、中文分词
+- [magic-regexp](https://github.com/unjs/magic-regexp) 一种编译期消除、类型安全、可读性强的正则表达式替代方案
+- [relationship-ts](https://github.com/ExploringTheCodeWorld/relationship-ts) 中国亲戚关系计算器
+- [transliteration](https://github.com/yf-hk/transliteration) 适用于 Node.js、浏览器、Web Worker、React Native、Electron 及命令行的 UTF‑8 转 ASCII 音译 / URL 友好字符串转换模块
+- [fast-escape-regexp](https://github.com/SukkaW/fast-escape-regexp) 最快速、基于纯 JavaScript 的正则表达式转义库
+- [pinyin](https://github.com/hotoo/pinyin) 🇨🇳 汉字拼音
+
+### 计算
+
+- [ziwei-doushu](https://github.com/Renhuai123/ziwei-doushu) 基于 TypeScript 的紫微斗数排盘引擎，包含四化系统、格局知识库、古籍数据与命盘样本，提供 Next.js 演示界面，支持真太阳时校正与多种闰月规则
+- [mathjs](https://github.com/josdejong/mathjs) 一款适用于 JavaScript 和 Node.js 的功能丰富的数学库
+- [bignumber](https://github.com/MikeMcl/bignumber.js) 一款用于任意精度十进制与非十进制算术运算的 JavaScript 库
+- [big.js](https://github.com/MikeMcl/big.js) 一款轻量、高速的用于任意精度十进制算术运算的 JavaScript 库
+- [geometric](https://github.com/HarryStevens/geometric) 几何运算
+- [gpu.js](https://github.com/gpujs/gpu.js) GPU 加速的 JavaScript
+- [dinero.js](https://github.com/dinerojs/dinero.js) 在 JavaScript 和 TypeScript 中创建、计算并格式化货币金额
+- [nzh](https://github.com/cnwhy/nzh) 数字转中文（大写，小写）数字，金额
+- [currency.js](https://github.com/scurker/currency.js) 一个用于处理货币的 JavaScript 库
+- [accounting-js](https://github.com/nashdot/accounting-js) 数字、金额与货币格式化库
+- [numbro](https://github.com/BenjaminVanRyseghem/numbro) 一个用于数字格式化的JS库
+- [bn.js](https://github.com/indutny/bn.js) 纯 JavaScript 实现的大数运算库
+- [transformation-matrix](https://github.com/chrvadala/transformation-matrix) 轻松操作变换矩阵
+- [@bsull/augurs](https://github.com/grafana/augurs) 适用于 Rust 的时间序列分析库，提供 Python 和 JavaScript 绑定
+- [gl-matrix](https://github.com/toji/gl-matrix) 适用于高性能 WebGL 应用的 JavaScript 矩阵与向量运算库
+- [long](https://github.com/dcodeIO/long.js) 一个用于表示 64 位二进制补码整数值的 Long 类
+
+### 时间处理
+
+- [dayjs](https://day.js.org/zh-CN/)
+- [date-fns](https://github.com/date-fns/date-fns)
+  - [@date-fns/utc](https://github.com/date-fns/utc)
+- [luxon](https://github.com/moment/luxon)
+- [ms](https://github.com/vercel/ms) 一款轻量的毫秒值转换工具
+- [rrule](https://github.com/jkbrzt/rrule) 用于处理遵循 iCalendar RFC 等规范定义的日历日期重复规则
+- [chinese-days](https://github.com/vsme/chinese-days) 中国法定节假日、调休和工作日、24节气查询，农历阳历互转，提供 JSON 文件，对非开发者，还提供 iCal 日历订阅，可供 Google Calendar、Apple Calendar、Microsoft Outlook 等客户端使用
+- [tzdb](https://github.com/vvo/tzdb) 🕰 简化、归类且**实时更新**的时区列表，附带主要城市
+
+### 标识符与版本号
+
+- [nanoid](https://github.com/ai/nanoid) 一个小巧、安全、URL友好、唯一的 JavaScript 字符串ID生成器
+- [ulid](https://github.com/ulid/javascript) 生成可按字典序排序、兼容 UUID 的唯一标识符
+- [human-id](https://github.com/RienNeVaPlus/human-id) 零依赖的可读标识符生成库，通过组合常见英文单词生成易记 ID，支持自定义分隔符、大小写与 CLI
+- [std-semver](https://github.com/sxzz/std-semver) 语义化版本解析器
+- [compare-versions](https://github.com/omichelsen/compare-versions) 对比语义化版本号字符串，判断版本大小、相等关系
+- [short-unique-id](https://github.com/simplyhexagonal/short-unique-id) 简短唯一标识符（UUID）生成库
+- [uuid](https://github.com/uuidjs/uuid) 在 JavaScript 中生成符合 RFC 标准的 UUID
+- [uuidv7](https://github.com/LiosK/uuidv7) UUID v7 规范的 JavaScript 实现
+- [shortid](https://github.com/dylang/shortid) 短 ID 生成器。对 URL 友好。不可预测。支持集群
+- [short-uuid](https://github.com/oculus42/short-uuid) 将标准 UUID 转换为更简短的格式，并支持反向还原
+- [@paralleldrive/cuid2](https://github.com/paralleldrive/cuid2) 这是经过优化、适用于水平扩展与高性能场景的最安全、抗碰撞唯一 ID 生成方案
+
+### 压缩与编码
+
+- [lz-string](https://github.com/pieroxy/lz-string) 适用于 JavaScript 的基于 LZ 算法的压缩算法
+- [jszip](https://github.com/Stuk/jszip) 借助 JavaScript 创建、读取和编辑 ZIP 文件
+- [fflate](https://github.com/101arrowz/fflate) 8KB 大小的高性能（解）压缩工具
+- [@zip.js/zip.js](https://github.com/gildas-lormeau/zip.js) 用于压缩和解压文件的 JavaScript 库
+- [js-base64](https://github.com/dankogai/js-base64) 适用于 JavaScript 的 Base64 实现
+- [pako](https://github.com/nodeca/pako) zlib 的高速 JavaScript 移植版，可在浏览器与 Node.js 中运行
+- [libarchive-wasm](https://github.com/ofk/libarchive-wasm) 基于 WebAssembly 的 libarchive 版本，支持多种压缩格式的解压缩功能
+
+### 数据校验
+
+- [@sindresorhus/is](https://github.com/sindresorhus/is) 支持 TypeScript 类型守卫与断言的值类型检查工具
+- [zod](https://github.com/colinhacks/zod) TypeScript 优先的模式校验工具：具备静态类型推导能力
+  - [zod-validation-error](https://github.com/causaly/zod-validation-error) 将 Zod 校验错误封装为通俗易懂、便于阅读的提示信息
+  - [zod-to-json-schema](https://github.com/StefanTerdell/zod-to-json-schema) 将 Zod 模式转换为 JSON 模式
+- [yup](https://github.com/jquense/yup) 极简对象模式验证
+- [valibot](https://github.com/open-circle/valibot) 一款模块化、类型安全的结构化数据校验模式库
+- [schemastery](https://github.com/shigma/schemastery) 类型驱动的轻量 Schema 校验库，支持 union、intersect、transform 和 JSON 序列化
+- [sury](https://github.com/DZakh/sury)
+- [@apidevtools/json-schema-ref-parser](https://github.com/APIDevTools/json-schema-ref-parser) 解析、寻址并解引用 JSON Schema 中的 $ref 引用指针
+- [attr-accept](https://github.com/react-dropzone/attr-accept) HTML5 input 输入框 accept 属性的 JavaScript 实现
+- [validator](https://github.com/validatorjs/validator.js) 字符串校验
+- [typebox](https://github.com/sinclairzx81/typebox) 支持 TypeScript 静态类型解析的 JSON Schema 类型构建器
+- [jsonschema](https://github.com/tdegrunt/jsonschema) JSON Schema 验证
+- [ajv](https://github.com/ajv-validator/ajv) 速度最快的 JSON Schema 验证器
+
+### 数据生成
+
+- [chance](https://github.com/chancejs/chancejs) 适用于 JavaScript 的随机数据生成辅助库
+
+### 序列化与数据格式
+
+- [lossless-json](https://github.com/josdejong/lossless-json) 解析 JSON，无需担心丢失数值信息
+- [serialize-error](https://github.com/sindresorhus/serialize-error) 将错误对象序列化/反序列化为普通对象
+- [xmldom](https://github.com/xmldom/xmldom) 基于 W3C 标准（XML DOM 2 级核心规范）实现 DOMParser 与 XMLSerializer
+- [jsonata](https://github.com/jsonata-js/jsonata) JSONata 查询与转换语言
+- [fontoxpath](https://github.com/FontoXML/fontoxpath) 纯 JavaScript 实现的极简 XPath 3.1 解析库
+- [flatted](https://github.com/WebReflection/flatted) 一款高速轻量的循环 JSON 解析器
+- [safe-stable-stringify](https://github.com/BridgeAR/safe-stable-stringify) 一款安全、结果稳定且高效的序列化工具，可替代 JSON.stringify
+- [hjson](https://github.com/hjson/hjson-js) 适用于 JavaScript 的 Hjson
+- [papaparse](https://github.com/mholt/PapaParse) 一款高速强大的 CSV（分隔符文本）解析器，可流畅处理大文件与异常格式内容
+- [js-yaml](https://github.com/nodeca/js-yaml) JavaScript YAML 解析与导出库
+- [yaml](https://github.com/eemeli/yaml) 适用于 JavaScript 的 YAML 解析器与序列化器
+- [smol-toml](https://github.com/squirrelchat/smol-toml) 一款轻量、高速且符合 TOML 1.0.0 规范的解析器与序列化器
+- [superjson](https://github.com/flightcontrolhq/superjson) 将 JavaScript 表达式安全序列化为 JSON 超集格式，该格式支持日期（Date）、大整数（BigInt）等类型
+- [serialize-javascript](https://github.com/yahoo/serialize-javascript) 将 JavaScript 序列化为**包含正则表达式和函数的 JSON 超集**。
+- [danfojs](https://github.com/javascriptdata/danfojs) Danfo.js 是一款开源的 JavaScript 库，它提供了高性能、直观且易用的数据结构，用于操作和处理结构化数据。
+- [js-toml](https://github.com/sunnyadn/js-toml) 一款适用于 JavaScript 的 TOML 解析器
+- [json5](https://github.com/json5/json5) 更友好、更易用的 JSON
+- [rfc6902](https://github.com/chbrown/rfc6902) 基于 TypeScript 完整实现 RFC6902 标准
+- [export-to-csv](https://github.com/alexcaza/export-to-csv) 将 JS 数据集导出为 CSV 文件
+- [destr](https://github.com/unjs/destr) 一款更快、更安全、更便捷的 JSON.parse 替代品，支持处理任意输入内容
+- [jsonpath](https://github.com/dchester/jsonpath) 借助 JSONPath 表达式查询和操作 JavaScript 对象
+- [jsonrepair](https://github.com/josdejong/jsonrepair) 修复无效的 JSON 文档
+- [strip-json-comments](https://github.com/sindresorhus/strip-json-comments) 去除 JSON 字符串中的注释，再安全地传给 JSON.parse
+
+### 摘要与数据指纹
+
+- [stable-hash](https://github.com/shuding/stable-hash) 小巧快速的 JavaScript 值稳定哈希库，支持对象键排序、循环引用和多种 JS 值类型
+- [ts-md5](https://github.com/cotag/ts-md5) TypeScript 版 MD5 实现
+- [js-md5](https://github.com/emn178/js-md5) 适用于 JavaScript 的简易 MD5 哈希函数，支持 UTF-8 编码
+- [md5](https://github.com/pvorb/node-md5) 用于通过 MD5 算法对消息进行哈希处理的 JavaScript 函数
+
+### TypeScript 类型工具
+
+- [schema-dts](https://github.com/google/schema-dts) 适配 Schema.org 词汇表的 JSON-LD TypeScript 类型定义
+- [@total-typescript/ts-reset](https://github.com/mattpocock/ts-reset) 一款面向 TypeScript 的样式重置类工具，用于优化常用 JavaScript API 的类型定义
+- [type-fest](https://github.com/sindresorhus/type-fest) 一组必备的 TypeScript 类型集合
+- [tsafe](https://github.com/garronej/tsafe) TypeScript 工具函数集合，提供类型相等校验、断言函数和穷尽性检查等类型安全辅助能力
+- [ts-pattern](https://github.com/gvergnaud/ts-pattern) 一套完备的 TypeScript 模式匹配库，具备智能类型推导能力
+
+## 网络、状态与服务
+
+### 网络请求
+
+- [eventsource-parser](https://github.com/rexxars/eventsource-parser) 流式、与数据源无关的 EventSource / 服务器推送事件（SSE）解析器
+- [fetch-event-stream](https://github.com/lukeed/fetch-event-stream) 一个轻量小巧（741字节）的工具库，用于通过 `fetch` 和 Web Streams API 实现服务器发送事件（SSE）流式传输
+- [@microsoft/fetch-event-source](https://github.com/Azure/fetch-event-source) 一套更优质的用于发起事件源（Event‑Source）请求的 API，具备 fetch () 的全部功能
+- [ofetch](https://github.com/unjs/ofetch) 😱 一款更优秀的 Fetch API，全平台通用。
+- [axios](https://axios-http.com/zh/) 基于 promise 的网络请求库
+  - [openapi-client-axios](https://github.com/openapistack/openapi-client-axios) 基于 axios 调用支持 OpenAPI 规范的 API 的 JavaScript 客户端工具库
+- [mande](https://github.com/posva/mande) 不到 700 字节的现代化 fetch 便捷封装库，内置智能可扩展的默认配置
+- [whatwg-fetch](https://github.com/JakeChampion/fetch) 一个用于 `window.fetch` 的 JavaScript 兼容垫片
+- [webdav](https://github.com/perry-mitchell/webdav-client) WebDAV 客户端
+- [fetch-extras](https://github.com/sindresorhus/fetch-extras) 适用于 Fetch API 的实用工具集
+- [ky](https://github.com/sindresorhus/ky) 🌳 基于 Fetch API 打造的轻量优雅 JavaScript HTTP 客户端
+
+### URL 与网络地址
+
+- [qs](https://github.com/ljharb/qs) 一款支持嵌套功能的查询字符串解析器与序列化器
+- [query-string](https://github.com/sindresorhus/query-string) 解析与序列化 URL 查询字符串
+- [urijs](https://github.com/medialize/URI.js) JavaScript URL 地址操作库
+- [normalize-url](https://github.com/sindresorhus/normalize-url) 规范化 URL
+- [psl](https://github.com/lupomontero/psl) 基于公共后缀列表实现的 JavaScript 域名解析器
+- [linkify-urls](https://github.com/sindresorhus/linkify-urls) 将字符串中的 URL 转换为可点击链接
+- [linkifyjs](https://github.com/nfrasser/linkifyjs) 从纯文本中识别 URL、邮箱、话题和提及，并转换为 HTML 链接的 JavaScript 插件
+- [shorten-repo-url](https://github.com/refined-github/shorten-repo-url) 像 GitHub 原生缩短工单、提交链接那样精简 GitHub 链接
+- [new-github-issue-url](https://github.com/sindresorhus/new-github-issue-url) 生成预填充标题、正文、标签等字段的新 GitHub Issue URL
+- [url-join](https://github.com/jfromaniello/url-join) 将所有参数拼接在一起，并对生成的 URL 进行标准化处理
+- [ufo](https://github.com/unjs/ufo) 面向开发者的简易 URL 工具库
+- [urlcat](https://github.com/balazsbotond/urlcat) 一款适用于 JavaScript 的 URL 构建库
+- [tldts](https://github.com/remusao/tldts) 一款从复杂统一资源标识符（URI）中提取域名、子域名及公共后缀的 JavaScript 工具库
+  - [tldts-experimental](https://github.com/remusao/tldts/tree/master/packages/tldts-experimental)
+- [ipaddr.js](https://github.com/whitequark/ipaddr.js)  IP 地址处理
+
+### 通信与 RPC
+
+- [orpc](https://github.com/middleapi/orpc) 轻松实现类型安全接口
+  - [@orpc/tanstack-query](https://github.com/middleapi/orpc/tree/main/packages/tanstack-query)
+- [socket.io-client](https://github.com/socketio/socket.io)
+- [comlink](https://github.com/GoogleChromeLabs/comlink) Comlink 让 WebWorker 变得易用又愉悦
+- [sysend](https://github.com/jcubic/sysend) 跨标签页通信
+- [broadcast-channel](https://github.com/pubkey/broadcast-channel) 📡 基于 BroadcastChannel 实现不同浏览器标签页 / Node.js 进程间的数据传输
+- [penpal](https://github.com/Aaronius/penpal) Penpal 基于 postMessage 封装了一套 Promise 风格的调用方法，大幅简化了与 iframe、Web Worker 及窗口（window）之间的通信流程。
+- [trpc](https://github.com/trpc/trpc) 快速迭代，零故障交付。端到端类型安全的 API 开发从未如此简单。
+- [centrifuge](https://github.com/centrifugal/centrifuge-js)
+- [trystero](https://github.com/dmotz/trystero) 快速搭建多人实时网页应用，无需后端服务器
+- [peerjs](https://github.com/peers/peerjs) 基于 WebRTC 实现简易点对点通信
+- [ts-rest](https://github.com/ts-rest/ts-rest) 基于纯 REST API 实现的类 RPC 客户端、契约与服务端组件
+
+### 发布订阅
+
+- [mitt](https://github.com/developit/mitt) 🥊 仅 200 字节的超轻量函数式事件发射器/发布-订阅(pubsub)工具
+- [eventemitter3](https://github.com/primus/eventemitter3)
+- [pubsub-js](https://github.com/mroderick/PubSubJS)
+- [nanoevents](https://github.com/ai/nanoevents) 极简轻量（仅 107 字节）JavaScript 事件派发库
+- [emittery](https://github.com/sindresorhus/emittery) 简洁现代的异步事件触发器
+- [rxjs](https://github.com/reactivex/rxjs) 一款面向 JavaScript 的响应式编程类库
+
+### 状态管理与协作
+
+- [@liveblocks/client](https://github.com/liveblocks/liveblocks) Liveblocks 实时协作平台的 JavaScript SDK，提供同步、评论与通知等协作能力，并支持 React、Yjs 和多种编辑器集成
+- [@reduxjs/toolkit](https://github.com/reduxjs/redux-toolkit) 开箱即用的高效 Redux 开发工具集
+- [redux-remember](https://github.com/zewish/redux-remember) 将 Redux 状态保存到任意键值存储并重新水合，支持选择性持久化和多平台存储驱动
+- [reselect](https://github.com/reduxjs/reselect) Redux 选择器库
+- [yjs](https://github.com/yjs/yjs) 用于构建协作软件的共享数据类型
+  - [y-protocols](https://github.com/yjs/y-protocols)
+  - [y-websocket](https://github.com/yjs/y-websocket)
+  - [y-prosemirror](https://github.com/yjs/y-prosemirror)
+  - [y-indexeddb](https://github.com/yjs/y-indexeddb)
+  - [y-codemirror.next](https://github.com/yjs/y-codemirror.next)
+- [nanostores](https://github.com/nanostores/nanostores) 一款适用于 React / React Native / Preact / Vue / Svelte 的微型状态管理器（仅 286 字节），支持多个可按需引入的原子化存储
+- [xstate](https://github.com/statelyai/xstate) 用于处理复杂逻辑的状态机、状态图与角色模型
+
+### 缓存与记忆化
+
+- [micro-memoize](https://github.com/planttheidea/micro-memoize) 一个极致快速、小巧但功能丰富的记忆化库
+- [memoize](https://github.com/sindresorhus/memoize) 通过缓存相同入参的调用结果，加快重复函数调用的执行速度
+- [memoizee](https://github.com/medikoo/memoizee) 适用于 JavaScript 的完整缓存（memoize）解决方案
+- [p-memoize](https://github.com/sindresorhus/p-memoize) 对返回 Promise 的函数与异步函数进行记忆缓存
+- [lru-cache](https://github.com/isaacs/node-lru-cache) 一款会自动删除最近最少使用项的高性能缓存工具
+
+### 异步与任务调度
+
+- [batched-function](https://github.com/Richienb/batched-function) 将多次函数调用批量合并为单次调用
+- [abort-utils](https://github.com/fregante/abort-utils) 用于结合 Promise 使用 `AbortSignal` 和 `AbortController` 的工具函数
+- [workerpool](https://github.com/josdejong/workerpool) 在 Node.js 和浏览器环境中，将任务分发至工作线程池执行
+- [main-thread-scheduling](https://github.com/astoilkov/main-thread-scheduling) 只需调用单个函数，即可打造快速且响应稳定的应用
+- [async](https://github.com/caolan/async) 适用于 Node.js 与浏览器环境的异步工具库
+- [async-mutex](https://github.com/DirtyHairy/async-mutex) 一个用于在 JavaScript 中同步异步工作流的互斥锁
+- [cronstrue](https://github.com/bradymholt/cronstrue) 将 Cron 表达式转换为人类可读描述的 JavaScript 库
+- [scheduler](https://github.com/facebook/react/tree/HEAD/packages/scheduler) 协作式调度
+- [p-map](https://github.com/sindresorhus/p-map) 支持限制并发量的 Promise 映射工具
+- [p-queue](https://github.com/sindresorhus/p-queue) 带并发控制的 Promise 队列
+- [p-limit](https://github.com/sindresorhus/p-limit) 以有限并发量，运行多个返回 Promise 的异步函数
+- [p-retry](https://github.com/sindresorhus/p-retry) 为异步函数提供指数退避和自定义策略的重试机制
+- [p-debounce](https://github.com/sindresorhus/p-debounce) 对返回 Promise 的函数与异步函数进行防抖处理
+- [p-throttle](https://github.com/sindresorhus/p-throttle) 对返回 Promise 的函数与异步函数进行节流处理
+- [debounce](https://github.com/sindresorhus/debounce)
+- [throttle-debounce](https://github.com/niksy/throttle-debounce) 防抖节流
+- [partytown](https://github.com/QwikDev/partytown) 将占用大量资源的第三方脚本从主线程移至 Web Worker 中运行
+- [croner](https://github.com/hexagon/croner) 在 JavaScript 或 TypeScript 中触发函数或解析 cron 表达式。
+- [@henrygd/queue](https://github.com/henrygd/queue) 小型的异步队列，带并发控制
+
+### 第三方服务 SDK
+
+- [discord-rpc](https://github.com/Khaomi/discord-rpc)  是 discordjs/RPC 的分支版本，具备类型安全特性并新增多项附加功能
+- [roslibjs](https://github.com/RobotWebTools/roslibjs) Robot Web Tools
+- [@stripe/stripe-js](https://github.com/stripe/stripe-js) Stripe.js 加载封装器
+- [firebase](https://github.com/firebase/firebase-js-sdk) Firebase JavaScript 软件开发工具包
+
+### 功能开关
+
+- [flags](https://github.com/vercel/flags) Vercel 推出的功能标记 SDK
+
+### 搜索
+
+- [match-sorter](https://github.com/kentcdodds/match-sorter) 适用于 JavaScript 数组、简洁易用、表现可预期且结果确定的最优匹配排序方案
+- [pagefind](https://github.com/pagefind/pagefind) 面向大规模场景的静态低带宽搜索
+- [minisearch](https://github.com/lucaong/minisearch) 适用于浏览器与 Node 环境、轻量且强大的 JavaScript 全文搜索引擎
+- [fuse.js](https://github.com/krisk/fuse) 模糊搜索
+- [@leeoniya/ufuzzy](https://github.com/leeoniya/uFuzzy) 模糊搜索
+- [flexsearch](https://github.com/nextapps-de/flexsearch) 面向浏览器与 Node.js 的新一代全文检索工具库
+
+### 多语言
+
+- [i18next](https://github.com/i18next/i18next)
+  - [i18next-fs-backend](https://github.com/i18next/i18next-fs-backend) 适用于 Node.js 和 Deno 的 i18next 后端模块，用于从文件系统加载翻译资源
+  - [i18next-resources-for-ts](https://github.com/i18next/i18next-resources-for-ts) 该工具包可将资源转换为可用于类型安全的 i18next 项目的格式
+  - [i18next-http-backend](https://github.com/i18next/i18next-http-backend) 适用于 i18next 的后端层，可在 Node.js、浏览器及 Deno 中使用
+  - [i18next-icu](https://github.com/i18next/i18next-icu) 用于在 i18next 中使用 ICU 格式的 i18nFormat 插件
+  - [i18next-browser-languagedetector](https://github.com/i18next/i18next-browser-languageDetector) 适用于 i18next 的浏览器环境语言检测插件
+- [iso-639-1](https://github.com/meikidd/iso-639-1) 用于 [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) 语言代码的简易操作接口
+- [rtl-detect](https://github.com/shadiabuhilal/rtl-detect) 该库可帮助你检测当前国际化语言是否为**从右至左书写**的语言。
+
+## 浏览器能力与安全
+
+### DOM
+
+- [focus-trap](https://github.com/focus-trap/focus-trap) 将焦点锁定在 DOM 节点内
+- [tabbable](https://github.com/focus-trap/tabbable) 查找 DOM 节点中属于 Tab 导航序列的后代节点
+- [watermark-js-plus](https://github.com/zhensherlock/watermark-js-plus) 浏览器端水印库，支持文字、图片、富文本和盲水印，以及解码与防篡改
+- [tua-body-scroll-lock](https://github.com/tuax/tua-body-scroll-lock) 跨端锁定页面 body 滚动的 JavaScript 工具，兼容 iOS、Android 与桌面浏览器
+- [cheerio](https://github.com/cheeriojs/cheerio) 一款高效、灵活且简洁优雅的库，用于解析和处理 HTML 与 XML
+- [typed-query-selector](https://github.com/g-plane/typed-query-selector) 类型更完善的 querySelector 与 querySelectorAll
+- [one-event](https://github.com/fregante/one-event) 添加仅触发一次的事件监听器
+- [select-dom](https://github.com/fregante/select-dom) 轻量版 querySelector /querySelectorAll/closest 封装工具，返回数组，可配置在未匹配到元素时抛出异常
+- [element-ready](https://github.com/sindresorhus/element-ready) 检测元素何时在 DOM 中加载完成
+- [delegate-it](https://github.com/fregante/delegate-it) DOM 事件委托
+- [css-selector-generator](https://github.com/fczbkk/css-selector-generator) 用于为指定元素生成唯一 CSS 选择器的 JavaScript 对象
+- [@medv/finder](https://github.com/antonmedv/finder) CSS 选择器生成器
+- [NoSleep.js](https://github.com/richtr/NoSleep.js) 防止屏幕休眠，在任意安卓或 iOS 网页浏览器中启用唤醒锁定
+- [disableautofill](https://github.com/terrylinooo/disableautofill.js) 禁用 Chrome 自动填充与自动完成功能
+- [property-information](https://github.com/wooorm/property-information) Web 平台各类属性与特性的参考说明
+- [sizzle](https://github.com/jquery/sizzle) 一款性能强劲的高速选择器引擎
+- [html-tags](https://github.com/sindresorhus/html-tags)
+- [morphlex](https://github.com/yippee-fun/morphlex) 用 TypeScript 编写的最优 DOM 变形算法
+
+### 存储
+
+- [idb-keyval](https://github.com/jakearchibald/idb-keyval) 一款基于 IndexedDB 实现、极简小巧、基于 Promise 的键值存储库
+- [dexie](https://github.com/dexie/Dexie.js) 轻量级的 IndexedDB 库
+- [encrypt-storage](https://github.com/michelonsouza/encrypt-storage) EncryptStorage 为前端开发场景提供了更高一层的安全保障
+- [locally](https://github.com/ozantunca/locally) Locally 是一款 localStorage 管理器，支持为存储项设置超时时间以实现过期机制，并通过 LZW 算法压缩数据来节省存储空间
+- [localspace](https://github.com/unadlib/localspace) 一款可将 IndexedDB、localStorage 及其他存储方式的 API 统一为一套标准化接口的库
+- [universal-cookie](https://github.com/bendotcodes/cookies/tree/main/packages/universal-cookie) JavaScript 通用 cookie
+- [ImmortalDB](https://github.com/gruns/ImmortalDB) 一款面向浏览器端的高性能高可靠键值存储库
+- [localforage](https://github.com/localForage/localForage) 增强版离线存储工具。通过一套简洁且强大的 API 封装了 IndexedDB、WebSQL 或 localStorage 等存储方案。
+- [store](https://github.com/nbubna/store) 一种更优的 localStorage 与 sessionStorage 使用方案
+- [secure-ls](https://github.com/softvar/secure-ls) 为 localStorage 和 sessionStorage 提供加密、压缩与键管理的 JavaScript 库
+- [idb](https://github.com/jakearchibald/idb) 基于 IndexedDB 封装、支持 Promise 语法的工具库
+- [pouchdb](https://github.com/apache/pouchdb) 开源的 JavaScript 数据库
+  - [pouchdb-find](https://github.com/apache/pouchdb/tree/HEAD/packages/node_modules/pouchdb-find)
+- [js-cookie](https://github.com/js-cookie/js-cookie) 一款简洁轻量的客户端 JavaScript Cookie 操作接口
+- [sql.js](https://github.com/sql-js/sql.js) 一个可在网页端运行 SQLite 的 JavaScript 库
+- [cross-storage](https://github.com/zendesk/cross-storage) 带权限控制的跨域本地存储
+- [supabase-js](https://github.com/supabase/supabase-js) 一款面向 Supabase 的同构 JavaScript 客户端
+- [rxdb](https://github.com/pubkey/rxdb) 一款为 JavaScript 应用打造的轻速、本地优先、响应式数据库
+
+### 安全
+
+- [dompurify](https://github.com/cure53/DOMPurify) 一款纯基于 DOM 实现、极致轻速、超高容错性的 XSS 安全净化工具
+- [crypto-js](https://github.com/brix/crypto-js) 加解密
+- [xss](https://github.com/leizongmin/js-xss) 通过白名单配置对不可信 HTML 进行安全净化（防止跨站脚本攻击 XSS）
+- [jsmasker](https://github.com/billchurch/jsmasker) 对对象与数组中的敏感字段进行脱敏处理，使用自定义掩码内容替换原始敏感数据
+- [@zxcvbn-ts/core](https://github.com/zxcvbn-ts/zxcvbn) 密码强度评估工具
+- [bgutils-js](https://github.com/LuanRT/BgUtils) 用于对接 Botguard 的 JavaScript 库
+- [sanitize-html](https://github.com/apostrophecms/apostrophe/tree/main/packages/sanitize-html) HTML 清洗工具
+- [safe-regex2](https://github.com/fastify/safe-regex2) 检测存在潜在灾难性指数耗时问题的正则表达式
+- [@scure/base](https://github.com/paulmillr/scure-base) 全、经审计、零依赖的 bech32、base64、base32、base16 与 base58 实现
+- [noble-curves](https://github.com/paulmillr/noble-curves) 经安全审计、极简实现的椭圆曲线密码学 JavaScript 库
+- [noble-hashes](https://github.com/paulmillr/noble-hashes) 经安全审计、极简实现的哈希函数、消息认证码（MAC）及密钥派生函数（KDF）JavaScript 库
+- [noble-secp256k1](https://github.com/paulmillr/noble-secp256k1) 体积仅 5KB、速度最快的 secp256k1 签名与 ECDH 算法 JavaScript 实现
+- [js-sha256](https://github.com/emn178/js-sha256) 一款简洁的 JavaScript SHA-256 / SHA-224 哈希函数库，支持 UTF-8 编码
+- [botid](https://vercel.com/docs/botid) 提供隐形验证码和高级机器人防护
+- [CASL](https://github.com/stalniy/casl) 同构 JavaScript 授权库，可在前后端共享基于声明式规则的权限控制
+- [jwt-decode](https://github.com/auth0/jwt-decode) 解码 JWT 令牌；适用于浏览器应用
+- [jose](https://github.com/panva/jose) 适用于 Node.js、浏览器、Cloudflare Workers、Deno、Bun 及其他 Web 互操作运行时的 JWA、JWS、JWE、JWT、JWK、JWKS 相关实现
+- [@fingerprintjs/fingerprintjs](https://github.com/fingerprintjs/fingerprintjs) 最先进的开源浏览器指纹库
+- [@braintree/sanitize-url](https://github.com/braintree/sanitize-url) URL 净化
+- [@azure/msal-browser](https://github.com/AzureAD/microsoft-authentication-library-for-js) 适用于 JavaScript 的微软身份验证库
+- [disable-devtool](https://github.com/theajack/disable-devtool) 通过 F12 按键、右键菜单及浏览器菜单禁用网页开发者工具
+
+### 兼容与环境检测
+
+- [core-js](https://github.com/zloirock/core-js)
+- [buffer](https://github.com/feross/buffer) 用于浏览器的 Node.js buffer 模块
+- [stream-browserify](https://github.com/browserify/stream-browserify) 将 Node.js stream 模块移植到浏览器
+- [isbot](https://github.com/omrilotan/isbot) 通过用户代理字符串检测机器人、爬虫和网络蜘蛛
+- [ua-parser-js](https://github.com/faisalman/ua-parser-js) 解析 User-Agent 的 JS 库
+- [element-internals-polyfill](https://github.com/calebdwilliams/element-internals-polyfill) Element Internals 规范的兼容填充库
+- [scheduler-polyfill](https://github.com/GoogleChromeLabs/scheduler-polyfill) self.scheduler 的垫片兼容库
+- [abortcontroller-polyfill](https://github.com/mo/abortcontroller-polyfill)
+- [@juggle/resize-observer](https://github.com/juggle/resize-observer) 为 ResizeObserver API 提供兼容性补丁
+- [globals](https://github.com/sindresorhus/globals) 来自不同 JavaScript 运行环境的全局标识符
+
+### 剪贴板
+
+- [clipboard-copy](https://github.com/feross/clipboard-copy) 面向网页端的轻量级剪贴板复制工具
+- [copy-to-clipboard](https://github.com/sudodoki/copy-to-clipboard) 通过 JavaScript 从浏览器端将内容复制到剪贴板
+- [clipboard](https://github.com/zenorocha/clipboard.js) ✂️ 现代化剪贴板复制工具，无需 Flash，仅 3KB 压缩体积
+- [copy-text-to-clipboard](https://github.com/sindresorhus/copy-text-to-clipboard) 在现代浏览器中实现文本复制到剪贴板
+
+### 文件访问
+
+- [file-saver](https://github.com/eligrey/FileSaver.js) 一款 HTML5 saveAs() FileSaver 实现方案
+- [mime](https://github.com/broofa/mime) JavaScript 中的 MIME 类型
+- [uint8array-extras](https://github.com/sindresorhus/uint8array-extras) 用于处理 Uint8Array（以及 Buffer）的实用工具函数
+- [file-selector](https://github.com/react-dropzone/file-selector) 将拖拽事件或文件输入转换为 File 对象列表
+- [mime-types](https://github.com/jshttp/mime-types) 终极版 JavaScript 内容类型工具库
+- [streamsaver](https://github.com/jimmywarting/StreamSaver.js) StreamSaver 可**直接异步将流写入文件系统**
+- [filesize](https://github.com/avoidwork/filesize.js) 用于生成描述文件大小的可读字符串的 JavaScript 库
+- [pretty-bytes](https://github.com/sindresorhus/pretty-bytes) 将字节数转换为易于阅读的字符串
+- [@zenfs/dom](https://github.com/zen-fs/dom) ZenFS 的 DOM 端适配层
+- [browser-fs-access](https://github.com/GoogleChromeLabs/browser-fs-access) 浏览器中的文件系统访问 API，附带兼容旧环境的降级方案
+- [file-type](https://github.com/sindresorhus/file-type) 检测文件、流或数据的文件类型
+
+### 浏览器运行时与 WebAssembly
+
+- [unkernel](https://github.com/pithings/unkernel) 将 Linux 内核编译为 WebAssembly，在浏览器中提供带持久化磁盘和网络的 Linux 环境，通过 JIT 运行未经修改的 RISC-V 64 位用户态程序
+- [js-dos](https://github.com/caiiiycuk/js-dos) 基于 DOSBox 与 DOSBox-X 的模拟器前端，可在浏览器或 Node.js 中运行 DOS 和 Windows 9x 程序，提供 WebAssembly 与纯 JavaScript 版本，支持存档、IPX 联机、WebGL 加速的 3Dfx 渲染及大型磁盘镜像流式加载
+- [emnapi](https://github.com/toyobayashi/emnapi) 适配 Emscripten、wasi-sdk、clang wasm32 与 napi-rs 的 Node-API 实现方案
+- [ghostty-web](https://github.com/coder/ghostty-web) 基于 xterm.js API 兼容实现的网页版 Ghostty 终端
+- [assemblyscript](https://github.com/AssemblyScript/assemblyscript) 一种面向 WebAssembly、类 TypeScript 的编程语言。
+- [happy-dom](https://github.com/capricorn86/happy-dom) 一款无图形用户界面的网页浏览器 JavaScript 实现版本
+- [almostnode](https://github.com/macaly/almostnode) 浏览器里跑 Node.js, 就这么简单
+- [@xterm/xterm](https://github.com/xtermjs/xterm.js) 一款面向网页端的终端工具
+  - [@xterm/addon-attach](https://github.com/xtermjs/xterm.js/tree/master/addons/addon-attach)
+  - [@xterm/addon-clipboard](https://github.com/xtermjs/xterm.js/tree/master/addons/addon-clipboard)
+  - [@xterm/addon-fit](https://github.com/xtermjs/xterm.js/tree/master/addons/addon-fit)
+  - [@xterm/addon-image](https://github.com/xtermjs/xterm.js/tree/master/addons/addon-image)
+  - [@xterm/addon-ligatures](https://github.com/xtermjs/xterm.js/tree/master/addons/addon-ligatures)
+  - [@xterm/addon-progress](https://github.com/xtermjs/xterm.js/tree/master/addons/addon-progress)
+  - [@xterm/addon-search](https://github.com/xtermjs/xterm.js/tree/master/addons/addon-search)
+  - [@xterm/addon-serialize](https://github.com/xtermjs/xterm.js/tree/master/addons/addon-serialize)
+  - [@xterm/addon-unicode-graphemes](https://github.com/xtermjs/xterm.js/tree/master/addons/addon-unicode-graphemes)
+  - [@xterm/addon-web-fonts](https://github.com/xtermjs/xterm.js/tree/master/addons/addon-web-fonts)
+  - [@xterm/addon-web-links](https://github.com/xtermjs/xterm.js/tree/master/addons/addon-web-links)
+  - [@xterm/addon-webgl](https://github.com/xtermjs/xterm.js/tree/master/addons/addon-webgl)
+- [v86](https://github.com/copy/v86) 浏览器中的 x86 PC 模拟器，通过运行时 x86 到 WebAssembly 转译运行 Linux、DOS、Windows 等系统
+- [linkedom](https://github.com/WebReflection/linkedom) 基于三向链表的 DOM 实现
+- [@pyscript/core](https://github.com/pyscript/pyscript) 面向浏览器端 Python 的开源平台
+- [pyodide](https://github.com/pyodide/pyodide) Pyodide 是基于 WebAssembly、可运行在浏览器和 Node.js 环境的 Python 发行版
+
+<span id="组件"></span>
+
+## UI 组件与交互
+
+### UI 组件库
+
+- [semantic-ui](https://github.com/semantic-org/semantic-ui) 基于自然语言实用原理构建的 UI 组件框架
+- [zoid](https://github.com/krakenjs/zoid) 跨域组件
+- [mdui](https://github.com/zdhxiong/mdui) 基于 Web 组件实现的 Material Design 3（Material You）界面组件库
+- [ej2-javascript-ui-controls](https://github.com/syncfusion/ej2-javascript-ui-controls) 50 余款跨浏览器、响应式、轻量型 HTML5 UI 控件
+- [kelp](https://github.com/cferdinandi/kelp) 一个为热爱 HTML 的开发者打造的 UI 库，基于现代 CSS 和 Web Components 构建
+- [bootstrap](https://github.com/twbs/bootstrap) 最流行的 HTML、CSS 和 JavaScript 框架，用于在网页上开发响应式、移动优先的项目
+- [fast](https://github.com/microsoft/fast) 专注于原生网页组件与现代网页标准的兼容支持(Web Components)
+- [oat](https://github.com/knadh/oat) 超轻量级、零依赖、基于语义化 HTML、CSS、JS 的 UI 库。压缩并 gzip 后约 8KB。
+
+### 表单与输入
+
+- [final-form](https://github.com/final-form/final-form) 框架无关、高性能、基于订阅式的表单状态管理
+- [survey](https://github.com/surveyjs/survey-library) 表单构建库
+- [formilyjs](https://github.com/alibaba/formily) 阿里巴巴统一前端表单解决方案
+- [imask](https://github.com/uNmAnNeR/imaskjs) 原生 JavaScript 输入掩码
+- [jsoneditor](https://github.com/josdejong/jsoneditor) JSON 编辑器
+- [tweakpane](https://github.com/cocopon/tweakpane) 用于精细调参与监控数值变化的紧凑图形界面
+
+### 文件上传
+
+- [filepond](https://github.com/pqina/filepond) 一款灵活易用、体验出色的 JavaScript 文件上传库
+- [uppy](https://github.com/transloadit/uppy) 面向网页浏览器的新一代开源文件上传组件 🐶
+- [uploadthing](https://www.npmjs.com/package/uploadthing) 面向现代 Web 应用的全栈文件上传 SDK，提供框架无关服务端/客户端能力，以及 React 与 Solid 的组件和 Hooks
+- [upchunk](https://github.com/muxinc/upchunk) 浏览器大文件分片上传库，支持重试、暂停与恢复，兼容断点续传服务
+
+### 布局与日历
+
+- [vanilla-calendar-pro](https://github.com/uvarov-frontend/vanilla-calendar-pro) 时间选择器
+- [cally](https://github.com/WickyNilliams/cally) 轻量且功能完备的日历组件
+- [fullcalendar](https://github.com/fullcalendar/fullcalendar) 基于 JavaScript 实现的可拖拽全尺寸日程日历组件
+- [fullpage](https://github.com/alvarotrigo/fullpage.js) 快速、便捷地创建全屏页面
+
+### 列表与轮播
+
+- [Swiper](https://github.com/nolimits4web/Swiper) 搭载硬件加速过渡动效的新一代移动端触摸滑动组件
+- [vlist](https://github.com/floor/vlist) 适用于任何框架的极致高效虚拟列表库，零依赖、体积仅 9.7KB，内置无障碍支持
+- [@egjs/infinitegrid](https://github.com/naver/egjs-infinitegrid) 根据网格类型无限排列不同尺寸卡片元素的原生 JavaScript 组件
+
+### 引导与浮层
+
+- [driver.js](https://github.com/nilbuild/driver.js) 用户引导
+- [intro.js](https://github.com/usablica/intro.js) 用户引导
+- [shepherd](https://github.com/shipshapecode/shepherd) 引导用户逐步熟悉/体验你的应用功能
+- [tippyjs](https://github.com/atomiks/tippyjs) 工具提示、气泡卡片、下拉菜单与菜单组件库
+
+### 样式相关
+
+- [class-variance-authority](https://github.com/joe-bell/cva) 类变体管理器
+- [clsx](https://github.com/lukeed/clsx) 超轻量（仅 239 字节）的工具函数：用于按条件拼接 className 字符串
+- [classnames](https://github.com/JedWatson/classnames) 条件拼接 className 字符串
+- [tailwind-merge](https://github.com/dcastil/tailwind-merge) 合并 Tailwind CSS 类名，且不会产生样式冲突
+- [cnfast](https://github.com/aidenybai/cnfast) 可快速直接替代 `cn` 的工具
+- [csstree](https://github.com/csstree/csstree) 一套 CSS 工具集，包含基于 W3C 规范与浏览器实现构建的高速精细解析器、遍历器、生成器及词法分析器
+- [@chenglou/pretext](https://github.com/chenglou/pretext) 一款用于多行文本测量与布局的纯 JavaScript/TypeScript 库
+
+### 图标与字体
+
+- [Font-Awesome](https://github.com/FortAwesome/Font-Awesome) 经典的 SVG、字体与 CSS 工具库
+- [unicode-emoji-json](https://github.com/muan/unicode-emoji-json) 从 unicode.org 获取的 Emoji 数据，整理为便于读取使用的 JSON 文件
+- [flag-icons](https://github.com/lipis/flag-icons) 精选全量国家旗帜 SVG 图标库，附带 CSS 样式，便于快速集成
+- [fontsource](https://github.com/fontsource/fontsource) 以规整打包的 NPM 包形式，自托管开源字体
+- [opentype.js](https://github.com/opentypejs/opentype.js) 使用 JavaScript 读写 OpenType 字体
+- [logos](https://github.com/gilbarbara/logos) 海量 SVG 标志图标合集
+- [Iconify](https://github.com/iconify/iconify) 通用图标框架，统一使用 200+ 开源图标集，并提供 Web Component、React、Vue、Svelte 等组件
+- [lucide](https://lucide.dev/guide/packages/lucide)
+- [icones](https://github.com/antfu-collective/icones) 为图标设计开发工作流提供快速搜索、预览与复制工具
+- [@lobehub/icons](https://github.com/lobehub/lobe-icons)
+- [simple-icons](https://github.com/simple-icons/simple-icons) 主流品牌专用 SVG 图标
+- [dashboard-icons](https://github.com/homarr-labs/dashboard-icons) 面向仪表盘和应用目录的服务图标库，提供 SVG、PNG 与 WEBP 格式
+
+### 交互与无障碍
+
+- [UI SDK](https://github.com/vercel-labs/ui) Vercel Labs 的跨框架 UI 行为库，提供键盘导航、焦点管理、选择、弹层、拖放及 ARIA 支持，适配 React、Vue、Svelte、Solid 和 Web Components，当前处于 Beta 阶段
+
+#### 快捷键
+
+- [@opentui/keymap](https://github.com/anomalyco/opentui/tree/main/packages/keymap) 一款可脱离宿主环境、适用于终端与网页 DOM 应用的按键映射引擎
+- [tinykeys](https://github.com/jamiebuilds/tinykeys) 快捷键绑定工具库
+- [hotkeys-js](https://github.com/jaywcjlove/hotkeys-js) 一款用于捕获键盘输入的高性能 JavaScript 库，无任何依赖项
+- [@tanstack/hotkeys](https://github.com/TanStack/hotkeys/tree/main/packages/hotkeys)
+
+#### 拖拽与缩放
+
+- [@panzoom/panzoom](https://github.com/timmywil/panzoom) 借助 CSS 变换实现元素平移、缩放功能的工具库
+- [panzoom](https://github.com/anvaka/panzoom) 通用平移缩放库
+- [svg-pan-zoom](https://github.com/bumbu/svg-pan-zoom) 用于在 HTML 中为 SVG 添加平移和缩放能力的 JavaScript 库，支持鼠标事件、自定义钩子和屏幕缩放控件
+- [sortablejs](https://github.com/SortableJS/Sortable) 适用于现代浏览器及触控设备的可重新排序拖拽列表组件
+- [@atlaskit/pragmatic-drag-and-drop](https://github.com/atlassian/pragmatic-drag-and-drop) 适配任意技术栈的高速拖放功能
+  - [@atlaskit/pragmatic-drag-and-drop-hitbox](https://github.com/atlassian/pragmatic-drag-and-drop)
+- [gridstack.js](https://github.com/gridstack/gridstack.js) 拖拽式网格布局库，可快速构建可拖拽、可缩放、响应式的仪表盘与看板
+- [DragSelect](https://github.com/ThibaultJanBeyer/DragSelect) 一款轻量易用的 JavaScript 库，用于元素的选择与移动操作。无任何依赖项，支持框选（Drag-Select）和拖放（Drag-And-Drop）功能
+
+#### 设备反馈
+
+- [pulsar-haptics](https://github.com/software-mansion/pulsar/tree/main/web/Pulsar) 一款用于在网页设备上播放触感振动效果的 TypeScript 库
+
+<span id="数据可视化"></span>
+
+## 图形与可视化
+
+### 动画
+
+- [ascii.rest](https://github.com/bas3line/ascii) TypeScript 编写的 ASCII 字符动画库，提供场景、文字横幅、加载动画与图表，支持 React、Next.js、Astro、原生 HTML、终端播放及动画 SVG 导出
+- [vap](https://github.com/Tencent/vap) VAP是企鹅电竞开发，用于播放特效动画的实现方案。具有高压缩率、硬件解码等优点。同时支持 iOS,Android,Web 平台
+- [gsap](https://github.com/greensock/GSAP) 面向现代 Web 的 JavaScript 动画库
+- [morphicons](https://github.com/guillermolg00/morphicons) 为描边图标提供基于弹簧物理的通用形变动画，支持 React、Vue、Svelte 与 React Native
+- [animejs](https://github.com/juliangarnier/anime) JavaScript 动画引擎
+- [@rive-app/canvas](https://github.com/rive-app/rive-wasm) 适用于 [Rive](https://rive.app) 的 Wasm/JS 运行时环境
+- [canvas-ui](https://github.com/DavidHDev/canvas-ui) 跨框架 Canvas / WebGL 创意组件库，可在真实 HTML 界面上叠加流体、着色器和 3D 交互效果
+- [Paper Shaders](https://github.com/paper-design/shaders) 零依赖 Canvas 着色器库，支持 Vanilla JS 与 React，可用于网页背景、图形和文字动画
+- [typed](https://github.com/mattboldt/typed.js) 极易上手的 JavaScript 打字动画库
+- [velocity-animate](https://github.com/julianshapiro/velocity) 加速型 JavaScript 动画
+- [torph](https://github.com/lochie/torph) 无依赖的动画文本组件
+- [canvas-confetti](https://github.com/catdad/canvas-confetti) 浏览器端高性能彩带飘落动画
+- [number-flow](https://github.com/barvian/number-flow) 适用于 React、Vue、Svelte 和 TS/JS 的动画数字组件。
+- [@lottiefiles/dotlottie-web](https://github.com/LottieFiles/dotlottie-web) 适用于网页端渲染 Lottie 和 dotLottie 动画的 LottieFiles 官方播放器
+- [border-beam-vanilla](https://github.com/jqueryscript/border-beam-vanilla) 原生 JavaScript 实现的动画边框光束特效
+- [lenis](https://github.com/darkroomengineering/lenis) 本该如此顺滑的滚动体验
+- [@formkit/auto-animate](https://github.com/formkit/auto-animate) 一款零配置、即用型动画工具，可为你的网页应用添加流畅过渡效果。可用于 React、Vue 或任意其他 JavaScript 框架。
+- [@galacean/effects](https://github.com/galacean/engine) 一款基于 WebGL 和 glTF 构建的 TypeScript 交互式引擎，支持 2D、3D、动画与物理效果
+- [lottie-web](https://github.com/airbnb/lottie-web) 原生渲染由 After Effects 制作的动画，支持 Web、Android、iOS 及 React Native 平台
+
+### 颜色
+
+- [color](https://github.com/Qix-/color) JavaScript 颜色转换与处理库
+- [color-bits](https://github.com/romgrk/color-bits) 高性能 JavaScript 色彩处理库
+- [@ant-design/colors](https://github.com/ant-design/ant-design-colors)
+- [chroma-js](https://github.com/gka/chroma.js) 用于各类颜色操作的 JavaScript 库
+- [fast-average-color](https://github.com/fast-average-color/fast-average-color) 快速获取平均颜色
+- [culori](https://github.com/Evercoder/culori) 一款功能全面的 JavaScript 颜色处理工具库
+- [tinycolor2](https://github.com/bgrins/TinyColor)
+- [extract-colors](https://github.com/Namide/extract-colors) 从图片中提取主色调
+- [colorthief](https://github.com/lokesh/color-thief) 只需使用 JavaScript 即可从图像中提取调色板，支持浏览器与 Node.js 环境
+- [autohue.js](https://github.com/auto-plugin/autohue.js) 一个自动提取图片主题色让图片和背景融为一体的工具
+- [color-name](https://github.com/colorjs/color-name) 包含 CSS 颜色名称的 JSON 文件
+- [randomColor](https://github.com/davidmerfield/randomColor) 一款用于生成美观配色的轻量脚本
+
+### 流程图与关系图
+
+- [mermaid](https://github.com/mermaid-js/mermaid) 以类 Markdown 的文本方式生成流程图、时序图等各类图表
+  - [mermaid-live-editor](https://github.com/mermaid-js/mermaid-live-editor)
+- [beautiful-mermaid](https://github.com/lukilabs/beautiful-mermaid) 将 Mermaid 图表渲染为精美的 SVG 或 ASCII 艺术图
+- [Pele](https://github.com/obsidianmd/pele) 轻量、无运行时依赖的 Mermaid 图表 SVG 渲染库，提供同步渲染、按需加载、容器自适应布局及 CSS 变量主题定制
+- [LogicFlow](https://github.com/didi/LogicFlow) 专注于业务自定义的流程图编辑框架，支持实现脑图、ER图、UML、工作流等各种图编辑场景
+- [GoJS](https://github.com/NorthwoodsSoftware/GoJS) 用于构建交互式流程图、组织结构图、设计工具、规划工具和视觉化语言的 JavaScript 图表库
+- [sigma](https://github.com/jacomyal/sigma.js) 一个旨在可视化数千个节点与边构成的图结构的 JavaScript 库
+- [@antv/x6](https://github.com/antvis/x6) 一款采用 SVG 和 HTML 进行渲染的 JavaScript 绘图库
+- [vis-network](https://github.com/visjs/vis-network) 显示动态、自动组织、可自定义的网络视图
+- [cytoscape](https://github.com/cytoscape/cytoscape.js) 用于可视化与分析的图论（网络）库
+- [mind-elixir-core](https://github.com/ssshooter/mind-elixir-core) 不依赖任何框架的思维导图 JavaScript 核心库
+- [graphology](https://github.com/graphology/graphology) 适用于 JavaScript 和 TypeScript 的功能强大、多用途图结构对象
+- [@dagrejs/dagre](https://github.com/dagrejs/dagre) 适用于 JavaScript 的有向图布局
+- [@dagrejs/graphlib](https://github.com/dagrejs/graphlib) 适用于 JavaScript 的有向多重图库
+- [elkjs](https://github.com/kieler/elkjs) 面向 JavaScript 的 ELK 布局算法
+- [simple-mind-map](https://github.com/wanglin2/mind-map) 一个强大的思维导图
+- [markmap](https://github.com/markmap/markmap) 用纯文本构建思维导图
+
+### 图表
+
+- [plotly.js](https://github.com/plotly/plotly.js) 支撑 Plotly 与 Dash 的开源 JavaScript 图表库
+- [lightweight-charts](https://github.com/tradingview/lightweight-charts) 基于 HTML5 Canvas 构建的高性能金融图表
+- [echarts](https://echarts.apache.org/zh/index.html) 一个基于 JavaScript 的开源可视化图表库
+- [vchart](https://visactor.io/vchart) 字节团队出品的图表库
+- [G2](https://g2.antv.antgroup.com/) 蚂蚁金服团队出品的图表库
+- [uplot](https://github.com/leeoniya/uPlot) 一款小巧、快速的图表库，支持时序图、折线图、面积图、K 线图与柱状图
+- [chart.js](https://github.com/chartjs/Chart.js) 使用 `<canvas>` 标签实现的简易 HTML5 图表库
+- [vega](https://github.com/vega/vega) 一套可视化语法
+- [vis-timeline](https://github.com/visjs/vis-timeline) 创建可完全定制的交互式时间线与二维图表，支持项目及范围配置
+- [grafana-data](https://github.com/grafana/grafana/tree/main/packages/grafana-data)
+
+### 3D
+
+- [vgpu](https://github.com/vercel-labs/vgpu) 跨浏览器与 Node.js 运行时的模块化 WebGPU 库，支持着色器、3D 场景、GPU 张量和神经网络
+- [Babylon](https://github.com/BabylonJS/Babylon.js)
+- [three](https://github.com/mrdoob/three.js)
+  - [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) 用于加速光线投射、并支持对 three.js 网格进行空间查询的 BVH（边界体积层次结构）实现
+- [glTF-Transform](https://github.com/donmccurdy/glTF-Transform) 面向 Web 与 Node.js 的 glTF 2.0 JavaScript/TypeScript SDK 和 CLI，用于读取、编辑、优化 3D 模型
+- [playcanvas](https://github.com/playcanvas/engine) 基于 WebGL2 和 WebGPU 构建的开源游戏引擎
+  - [splat-transform](https://github.com/playcanvas/splat-transform) 用于3D 高斯溅射处理与格式转换的命令行工具及程序库
+  - [supersplat](https://github.com/playcanvas/supersplat) 3D 高斯溅射编辑器
+- [aholo-viewer](https://github.com/manycoretech/aholo-viewer) 高性能 3DGS 与 Mesh 渲染器，支持通过 Chunked Streaming LOD 处理大规模 3D 高斯溅射场景
+- [typegpu](https://github.com/software-mansion/TypeGPU) 一套模块化、可无限扩展的 WebGPU 工具集，具备高级类型推导能力，支持使用 TypeScript 编写着色器
+- [ogl](https://github.com/oframe/ogl) 轻量型 WebGL 库
+- [cobe](https://github.com/shuding/cobe) 仅 5KB 大小的 WebGL 地球仪库
+
+### 地理
+
+- [Mapterhorn](https://github.com/mapterhorn/mapterhorn) 面向交互式 Web 地图的公共高程瓦片服务，提供 Terrarium 编码的栅格高程数据，可用于地形渲染与山体阴影
+- [leaflet](https://github.com/Leaflet/Leaflet) 适用于移动端的交互式地图 JavaScript 库
+- [cesium](https://github.com/CesiumGS/cesium) 3D 地理空间的 JavaScript 库
+- [GeoLibre](https://github.com/opengeos/GeoLibre) 轻量级云原生 GIS 平台，用于可视化、探索和分析地理空间数据
+- [ol](https://github.com/openlayers/openlayers) 交互式地图
+- [ol-ext](https://github.com/Viglino/ol-ext) OpenLayers 的酷炫扩展——动画聚类、CSS 弹窗、Font Awesome 符号渲染器、统计地图图表（饼图/柱状图）、图层切换器、维基百科图层、动画、Canvas 滤镜
+- [ol-mapbox-style](https://github.com/openlayers/ol-mapbox-style) 在 OpenLayers 中使用 Mapbox 样式对象
+- [dotted-map](https://github.com/NTag/dotted-map) 制作赛博风格 SVG 地图，呈现特隆光影效果，可搭配点阵或六边形图案填充
+- [piri](https://github.com/thejessewinton/piri) 一款轻量工具，可制作样式精美的 SVG 地图
+- [coordtransform](https://github.com/wandergis/coordtransform) 提供了百度坐标（BD09）、国测局坐标（火星坐标，GCJ02）、和WGS84坐标系之间的转换
+- [province-city-china](https://github.com/uiwjs/province-city-china) 最全最新中国【省、市、区县、乡镇街道】
+- [OpenFreeMap](https://github.com/hyperknot/openfreemap) 基于 OpenStreetMap 的免费开源矢量地图托管服务，提供可自托管的自定义样式与地图瓦片
+- [pmtiles](https://github.com/protomaps/pmtiles) 静态存储中单文件存储的地图瓦片金字塔
+- [FlowmapBlue](https://github.com/FlowmapBlue/FlowmapBlue) 流场图可视化工具
+- [mini-tokyo-3d](https://github.com/nagix/mini-tokyo-3d) 东京公共交通系统的**实时3D数字地图**
+
+### 游戏与物理引擎
+
+- [Cocos Engine](https://github.com/cocos/cocos-engine) Cocos Creator 的开源 2D / 3D 游戏运行时引擎，结合 TypeScript API 与 C++ 原生实现，支持 Web、桌面、移动及小游戏平台，提供渲染、动画、物理与 UI 系统，主要配合 Cocos Creator 编辑器使用
+- [planck](https://github.com/piqnt/planck.js) 二维 JavaScript 物理引擎
+- [rapier.js](https://github.com/dimforge/rapier.js) Rapier 物理引擎官方 JavaScript 绑定库
+- [LittleJS](https://github.com/KilledByAPixel/LittleJS) 一款小巧高效的 HTML5 游戏引擎，功能丰富且无任何外部依赖
+- [Excalibur](https://github.com/excaliburjs/Excalibur) 面向网页的友好型 TypeScript 2D 游戏引擎
+- [crashcat](https://github.com/isaac-mason/crashcat) 适用于 JavaScript 的物理引擎，专为游戏、模拟仿真和创意网站开发而构建
+
+### 二维图形与画布
+
+- [konva](https://github.com/konvajs/konva) 基于 HTML5 Canvas 的 JavaScript 框架
+- [LeaferJS](https://github.com/leaferjs/LeaferJS) 绚丽多彩的 HTML5 Canvas 2D 图形渲染引擎， 可结合 AI 绘图、生成界面。能让你拥有瞬间创建 100 万个图形的超强能力，免费开源、易学易用、场景丰富。
+- [leafer-ui](https://github.com/leaferjs/leafer-ui) 好用的 Canvas 引擎
+- [fabric](https://github.com/fabricjs/fabric.js) JavaScript Canvas 类库：SVG 与 Canvas 互转解析器（支持 SVG 转 Canvas、Canvas 转 SVG）
+- [atrament](https://github.com/jakubfiala/atrament) 一个简洁的 JS 库，用于在 HTML Canvas 上实现精美的绘图和手写效果
+- [js-draw](https://github.com/personalizedrefrigerator/js-draw) 手绘库
+- [pixi.js](https://github.com/pixijs/pixijs) HTML5 创作引擎：借助最快、最灵活的 2D WebGL 渲染器，打造精美的数字内容
+- [perfect-freehand](https://github.com/steveruizok/perfect-freehand) 绘制完美的压感手绘线条
+- [signature_pad](https://github.com/szimek/signature_pad) 基于 HTML5 Canvas 实现的流畅签名绘制功能
+- [p5](https://github.com/processing/p5.js) 赋能艺术家、设计师、学生以及所有人群学习编程，并在网页上进行创意表达
+- [paper.js](https://github.com/paperjs/paper.js) 矢量图形脚本的瑞士军刀
+
+<span id="文件与文档"></span>
+
+## 编辑器与文档
+
+### 富文本编辑器
+
+- [aieditor](https://github.com/aieditor-team/AiEditor) 面向 AI 的下一代富文本编辑器
+- [@tiptap/core](https://github.com/ueberdosis/tiptap) 专为 Web 开发者打造的无渲染富文本编辑器框架
+  - [tiptap-markdown](https://github.com/aguingand/tiptap-markdown)
+  - [@tiptap/y-tiptap](https://github.com/ueberdosis/y-tiptap)
+- [tinymce](https://github.com/tinymce/tinymce)
+- [Squire](https://github.com/fastmail/Squire)
+- [slate](https://github.com/ianstormtaylor/slate) 一个完全可定制的富文本编辑器构建框架
+- [quill](https://github.com/slab/quill)
+- [tiny-editor](https://github.com/opentiny/tiny-editor/)
+- [jodit](https://github.com/xdan/jodit)
+- [wangEditor-next](https://github.com/wangeditor-next/wangEditor-next)
+- [wangEditor](https://github.com/wangeditor-team/wangEditor)
+- [prosemirror](https://prosemirror.net/) ProseMirror 所见即所得含义编辑器
+
+### Markdown 编辑器
+
+- [cherry-markdown](https://github.com/Tencent/cherry-markdown) Markdown 编辑器
+- [vditor](https://github.com/Vanessa219/vditor) 一款浏览器端的 Markdown 编辑器，支持所见即所得（富文本）、即时渲染（类似 Typora）和分屏预览模式
+- [milkdown](https://github.com/Milkdown/milkdown) 插件驱动型所见即所得 Markdown 编辑器框架
+
+### 代码编辑器
+
+- [codemirror](https://github.com/codemirror/dev) 可扩展的网页代码编辑器
+  - [@codemirror/commands](https://github.com/codemirror/commands) 编辑命令
+  - [@codemirror/lang-css](https://github.com/codemirror/lang-css) CSS 语言支持
+  - [@codemirror/lang-html](https://github.com/codemirror/lang-html) HTML 语言支持
+  - [@codemirror/lang-json](https://github.com/codemirror/lang-json) JSON 语言支持
+  - [@codemirror/lang-markdown](https://github.com/codemirror/lang-markdown) Markdown 语言支持
+  - [@codemirror/language](https://github.com/codemirror/language) 语言支持基础设施
+  - [@codemirror/language-data](https://github.com/codemirror/language-data) 语言支持注册表
+  - [@codemirror/search](https://github.com/codemirror/search) 搜索与替换
+  - [@codemirror/state](https://github.com/codemirror/state) 编辑器状态模型
+  - [@codemirror/view](https://github.com/codemirror/view) 编辑器视图层
+  - [@lezer/highlight](https://github.com/lezer-parser/highlight) Lezer 语法高亮
+- [@replit/codemirror-vim](https://github.com/replit/codemirror-vim) 适配 CM6 的 Vim 快捷键绑定
+- [monaco-yaml](https://github.com/remcohaszing/monaco-yaml) 适用于 Monaco Editor 的 YAML 语言支持
+- [diff2html](https://github.com/rtfpessoa/diff2html)
+- [prism-code-editor](https://github.com/jonpyt/prism-code-editor) 一款基于 Prism 打造的轻量级、可扩展的 Web 端代码编辑器组件
+- [monaco-editor](https://github.com/microsoft/monaco-editor) 基于浏览器的代码编辑器
+- [ace-builds](https://github.com/ajaxorg/ace-builds) Ace 代码编辑器的打包版本
+
+### 语法高亮
+
+- [highlight.js](https://github.com/highlightjs/highlight.js) 自带语言自动检测、**零依赖**的 JavaScript 代码语法高亮库
+- [sugar-high](https://github.com/huozhi/sugar-high) 超轻量级代码语法高亮工具
+- [lowlight](https://github.com/wooorm/lowlight) 适用于虚拟 DOM 与非 HTML 场景的虚拟语法高亮
+- [prismjs](https://github.com/PrismJS/prism) 语法高亮
+- [refractor](https://github.com/wooorm/refractor) 基于 Prism 打造的轻量、稳定、优雅的虚拟语法高亮工具
+- [shiki](https://github.com/shikijs/shiki) 一款颜值出众且功能强大的语法高亮工具
+
+### 文件预览
+
+- [embed-pdf-viewer](https://github.com/embedpdf/embed-pdf-viewer) 一款可与任何 JavaScript 项目无缝集成的 PDF 查看器
+- [PDF.js](https://github.com/mozilla/pdf.js) 浏览器端 PDF 解析与渲染库，npm 发行包为 pdfjs-dist
+- [epub.js](https://github.com/futurepress/epub.js) 浏览器端增强版电子书阅读器
+- [file-viewer](https://github.com/flyfish-dev/file-viewer) 纯前端文件预览组件
+- [pdfobject](https://github.com/pipwerks/PDFObject) 一个轻量级的 JavaScript 工具，用于在 HTML 文档中动态嵌入 PDF
+
+### 办公文档
+
+- [univer](https://github.com/dream-num/univer) 一个前后端同构的全栈办公套件，具有高扩展性和高性能，旨在帮助开发者自由构建和编辑电子表格、文档和演示文稿
+- [unpdf](https://github.com/unjs/unpdf) 跨所有 JavaScript 运行时的 PDF 提取与渲染
+- [docx](https://github.com/dolanmiu/docx) 使用简洁易用的声明式 API，通过 JS/TS 轻松生成和修改 .docx 文件。支持 Node.js 环境和浏览器端运行
+- [docx-preview](https://github.com/VolodymyrBaydalka/docxjs) Docx 渲染库
+- [jspdf](https://github.com/parallax/jsPDF) 面向所有人的客户端 JavaScript PDF 生成方案
+  - [jspdf-autotable](https://github.com/simonbengtsson/jsPDF-AutoTable)
+- [mammoth](https://github.com/mwilliamson/mammoth.js) 将 Word 文档（.docx 文件）转换为 HTML
+- [@corbe30/fortune-excel](https://github.com/Corbe30/FortuneExcel) FortuneSheet 的 Excel 导入/导出库
+- [pdf-parse](https://github.com/mehmet-kozan/pdf-parse) 从 PDF 中提取文本、图片与表格数据
+- [svg2pdf.js](https://github.com/yWorks/svg2pdf.js) 可在浏览器运行的 SVG 转 PDF 转换工具
+- [read-excel-file](https://gitlab.com/catamphetamine/read-excel-file) 在浏览器或 Node.js 环境读取.xlsx 文件，依据严格的校验解析规则转换为 JSON 格式数据
+- [exceljs](https://github.com/exceljs/exceljs) 读写 XLSX 与 CSV 文件
+- [xlsx-republish](https://github.com/NoNameProvided/xlsx-republish) 纯 JS 读写 Excel（XLSX）文件
+- [html2pdf.js](https://github.com/eKoopmans/html2pdf.js) 纯 JavaScript 实现的客户端 HTML 转 PDF渲染方案
+- [dom-to-pptx](https://github.com/atharva9167j/dom-to-pptx) 将任意 HTML 元素转换为可完整编辑的 PowerPoint 幻灯片
+- [print-js](https://github.com/crabbly/Print.js) 一款轻量 JavaScript 库，用于实现网页打印功能
+- [hucre](https://github.com/productdevbook/hucre) 无依赖电子表格引擎。支持读写 XLSX、CSV、ODS 格式。纯 TypeScript 实现，全平台通用
+- [xlsx](https://github.com/SheetJS/sheetjs) SheetJS 电子表格数据工具库
+- [@cantoo/pdf-lib](https://github.com/cantoo-scribe/pdf-lib) 在任意 JavaScript 环境中创建和编辑 PDF 文档
+- [pdf-lib](https://github.com/Hopding/pdf-lib) 可在任意 JavaScript 运行环境中创建与编辑 PDF 文档
+- [PptxGenJS](https://github.com/gitbrent/PptxGenJS) 使用 JavaScript 构建 PowerPoint 演示文稿。兼容 Node、React、网页浏览器等环境
+- [pptx-renderer](https://github.com/aiden0z/pptx-renderer) 浏览器原生 PPTX 渲染库，将 OOXML 演示文稿解析为高保真 HTML/SVG DOM
+
+### Markdown 解析
+
+- [@tanstack/markdown](https://github.com/TanStack/markdown) 面向博客与文档的轻量 Markdown 解析与渲染库，无运行时依赖，提供可序列化 AST、HTML 渲染及 React、Octane 适配器，支持可选的 AI 流式解析
+- [md4x](https://github.com/unjs/md4x) 一款高效轻量的 Markdown 解析与渲染库
+- [markdown-exit](https://github.com/serkodev/markdown-exit) 快速、可定制的 Markdown 解析与渲染器，完全支持 CommonMark 标准
+- [Sätteri](https://github.com/bruits/satteri) 面向 JavaScript 生态的高性能 Markdown 与 MDX 处理器，以 Rust 解析编译并支持 JavaScript 插件
+- [remark](https://github.com/remarkjs/remark) 由 @unifiedjs 技术生态下的插件驱动的 Markdown 处理器
+  - [remark-math](https://github.com/remarkjs/remark-math/tree/main/packages/remark-math)
+  - [rehype-katex](https://github.com/remarkjs/remark-math/tree/main/packages/rehype-katex) 支持数学公式的 remark 与 rehype 插件
+  - [remark-breaks](https://github.com/remarkjs/remark-breaks) 无需空格即可添加换行支持的插件
+  - [rehype-raw](https://github.com/rehypejs/rehype-raw) 用于重新解析语法树的插件
+  - [rehype-sanitize](https://github.com/rehypejs/rehype-sanitize) 清理 html
+  - [remark-gfm](https://github.com/remarkjs/remark-gfm) 支持 GFM 语法的 remark 插件（含自动链接字面量、脚注、删除线、表格、任务列表）
+  - [rehype-highlight](https://github.com/rehypejs/rehype-highlight) 代码块高亮插件
+- [defuddle](https://github.com/kepano/defuddle) 将任意网页的主体内容提取为 Markdown 格式
+- [@mozilla/readability](https://github.com/mozilla/readability) Firefox 阅读视图所使用的可读性解析库独立版本
+- [rehype-pretty-code](https://github.com/rehype-pretty/rehype-pretty-code) 适用于 Markdown / MDX 的精美代码块组件
+- [reading-time](https://github.com/ngryman/reading-time) 类似于 Medium 平台的阅读时长估算功能
+- [showdown](https://github.com/showdownjs/showdown) 一款使用 JavaScript 编写的 Markdown 与 HTML 双向转换器
+- [marked](https://github.com/markedjs/marked) 一款 Markdown 解析器与编译器，为极致性能而生
+- [turndown](https://github.com/mixmark-io/turndown) 🛏 一款基于 JavaScript 编写的 HTML 转 Markdown 转换器
+  - [@joplin/turndown-plugin-gfm](https://github.com/laurent22/joplin/tree/dev/packages/turndown-plugin-gfm) 为 Turndown 添加 GitHub 风格 Markdown（GFM） 扩展的插件
+- [mdast-util-to-markdown](https://github.com/syntax-tree/mdast-util-to-markdown) 用于序列化 Markdown 文本的 mdast 实用工具
+- [micromark](https://github.com/micromark/micromark) 轻量、安全、高性能的通用 Markdown 解析器，兼容 CommonMark 标准（可选兼容 GFM、MDX 语法）
+- [markdown-it](https://github.com/markdown-it/markdown-it) Markdown 解析器
+- [remove-markdown](https://github.com/zuchka/remove-markdown) 从文本中去除 Markdown 格式内容
+- [@a2ui/markdown-it](https://github.com/a2ui-project/a2ui/tree/main/typescript/renderers/markdown-it) 基于 markdown‑it 和 dompurify 的 A2UI Markdown 渲染器
+
+### 语法树与编译
+
+- [magic-string](https://github.com/Rich-Harris/magic-string) 小巧快速的字符串改写工具，适合轻量源码修改并生成 sourcemap
+- [web-tree-sitter](https://github.com/tree-sitter/tree-sitter/tree/master/lib/binding_web) tree-sitter 的 WebAssembly 绑定，支持浏览器中解析代码
+- [acorn](https://github.com/acornjs/acorn) 一款轻量、高速、基于 JavaScript 实现的 JavaScript 解析器
+- [js-beautify](https://github.com/beautifier/js-beautify) JavaScript 代码美化工具
+- [unified](https://github.com/unifiedjs/unified) 利用语法树对内容进行解析、检查、转换与序列化
+- [hastscript](https://github.com/syntax-tree/hastscript) 用于创建 hast 语法树的实用工具
+- [hast-util-to-html](https://github.com/syntax-tree/hast-util-to-html) 一款将 hast 序列化为 HTML 的实用工具
+- [mdast-util-to-hast](https://github.com/syntax-tree/mdast-util-to-hast) 用于将 mdast 转换为 hast 的实用工具
+- [parse5](https://github.com/inikulin/parse5) 适用于 Node.js 的 HTML 解析 / 序列化工具集，完全遵循 WHATWG HTML 实时标准（亦称 HTML5）规范
+- [twoslash](https://github.com/twoslashes/twoslash) 用于提前在文档中生成完备类型信息的标记语言
+- [unist-util-visit](https://github.com/syntax-tree/unist-util-visit) 用于遍历节点的工具
+- [antlr4](https://github.com/antlr/antlr4) 一款功能强大的解析器生成器，用于读取、处理、执行或转换结构化文本与二进制文件
+- [benjamn](https://github.com/benjamn/recast) JavaScript 语法树转换器、无损格式化打印器以及自动源码映射生成器
+- [magicast](https://github.com/unjs/magicast) 基于 recast 和 babel 驱动，使用简洁、优雅且熟悉的语法，以编程方式修改 JavaScript 和 TypeScript 源码
+
+### 公式与演示
+
+- [marpit](https://github.com/marp-team/marpit) 一款轻量框架，用于从 Markdown 文件生成幻灯片演示文稿
+- [katex](https://github.com/KaTeX/KaTeX) 面向 Web 端的高性能数学公式排版工具
+- [mathjax](https://github.com/mathjax/MathJax) 在所有浏览器中呈现美观且可访问的数学公式
+- [reveal.js](https://github.com/hakimel/reveal.js) HTML 演示框架
+
+## 图像与音视频
+
+### 图片与画廊
+
+- [cornerstonejs](https://github.com/cornerstonejs) 交互式医学图像工具
+- [@photo-sphere-viewer/core](https://github.com/mistic100/Photo-Sphere-Viewer) 一款用于展示 360° 球形全景图的 JavaScript 库
+- [cropperjs](https://github.com/fengyuanchen/cropperjs) 图片裁剪器
+- [lightGallery](https://github.com/sachinchoolur/lightGallery) 一款可自定义、模块化、响应式的灯箱画廊插件
+- [openseadragon](https://github.com/openseadragon/openseadragon) 一款**开源、基于网页**的可缩放图像查看器，**纯JavaScript** 实现
+- [PhotoSwipe](https://github.com/dimsemenov/PhotoSwipe)
+- [@pqina/pintura](https://pqina.nl/pintura) 图像编辑器
+- [img-comparison-slider](https://github.com/sneas/img-comparison-slider) 图片对比滑动条。用于对比图片处理前后的效果，支持 React、Vue、Angular 框架
+- [unpic-img](https://github.com/ascorbic/unpic-img) 多框架适配的响应式图片组件
+
+### 图像处理
+
+- [ag-psd](https://github.com/Agamnentzar/ag-psd) 用于读写 PSD 文件的 JavaScript 库
+- [jimp](https://github.com/jimp-dev/jimp) 零原生依赖的 Node.js 图像处理库
+- [tiff](https://github.com/image-js/tiff) 纯 JavaScript 编写的 TIFF 图像解码器，支持多种压缩格式，可与 [image-js](https://github.com/image-js/image-js) 无缝集成
+- [gif.js](https://github.com/jnordberg/gif.js) JavaScript GIF 编码库
+- [@techstark/opencv-js](https://github.com/TechStark/opencv-js) 适用于 Node.js 或浏览器的 OpenCV JavaScript 版本
+- [@imgly/background-removal](https://github.com/imgly/background-removal-js) 在浏览器或 Node.js 本地移除图像背景
+- [heic2any](https://github.com/alexcorvi/heic2any) 在浏览器中将 HEIF 图像格式转换为 PNG、GIF、JPEG 格式
+- [thumbhash](https://github.com/evanw/thumbhash) 极简版图片占位符表示
+- [exifr](https://github.com/MikeKovarik/exifr) 目前速度最快、功能最全的 JavaScript EXIF 读取库
+- [@standardagents/sip](https://github.com/standardagents/sip) 小型图像处理器 – 专为 Cloudflare Workers 打造的超高内存效率图像处理工具 🟠
+- [jSquash](https://github.com/jamsinclair/jSquash) 基于 Squoosh 应用衍生、专注于浏览器与 Web Worker 的图像编解码器 WASM 包
+- [dicebear](https://github.com/dicebear/dicebear) DiceBear 是一款面向设计师与开发者的头像生成库
+
+### HTML 转图像
+
+- [Takumi](https://github.com/kane50613/takumi) 无需无头浏览器即可从 JSX、HTML 与 CSS 渲染 OG 图片、动画和分页 PDF，支持 Node.js、Cloudflare Workers 与浏览器
+- [@zumer/snapdom](https://github.com/zumerlab/snapdom) DOM 捕获引擎 —— 快速精准的 HTML 转换工具
+- [html-to-image](https://github.com/bubkoo/html-to-image) ✂️ 借助 HTML5 Canvas 与 SVG 技术，从 DOM 节点生成图片文件
+- [modern-screenshot](https://github.com/qq15725/modern-screenshot) 使用 HTML5 canvas 和 SVG 从 DOM 节点快速生成图像
+- [html2canvas](https://github.com/niklasvh/html2canvas) 基于 JavaScript 实现的截图工具
+- [html2canvas-pro](https://github.com/yorickshan/html2canvas-pro) 用 JavaScript 实现截图功能
+- [satori](https://github.com/vercel/satori) 实现 HTML 与 CSS 到 SVG 的转换
+
+### 音视频处理
+
+- [m3u8-parser](https://github.com/videojs/m3u8-parser) Video.js 生态的 JavaScript HLS 播放列表解析器，将 M3U8 文本转换为包含播放列表、媒体分组与分片信息的对象，支持自定义标签解析及浏览器集成
+- [music-metadata](https://github.com/Borewit/music-metadata) 音视频媒体文件元数据解析器
+- [mp4-muxer](https://github.com/Vanilagy/mp4-muxer) 纯 TypeScript 实现的 MP4 多路复用器，支持 WebCodecs API、视频与音频流
+- [webm-muxer](https://github.com/Vanilagy/webm-muxer) 纯 TypeScript 编写的 WebM 多路复用器，支持 WebCodecs API、视频与音频
+- [turbores](https://github.com/Vanilagy/turbores) 一款极速 WebAssembly 版 Apple ProRes 视频解码器
+- [@foobar404/wave](https://github.com/foobar404/wave.js) 音频可视化库，可创建响应音频文件或音频流的动态动画效果
+- [youtubei.js](https://github.com/LuanRT/YouTube.js) 一款用于 YouTube 内部 API（即 InnerTube）的 JavaScript 客户端
+- [mpegts.js](https://github.com/xqq/mpegts.js) HTML5 MPEG2-TS / FLV 流媒体播放器
+- [mediainfo.js](https://github.com/buzz/mediainfo.js) 借助 WebAssembly 在浏览器中提取媒体文件元数据
+- ffmpeg.wasm
+  - [@ffmpeg/ffmpeg](https://github.com/ffmpegwasm/ffmpeg.wasm/tree/main/packages/ffmpeg)
+  - [@ffmpeg/util](https://github.com/ffmpegwasm/ffmpeg.wasm/tree/main/packages/util)
+- [extendable-media-recorder](https://github.com/chrisguttandin/extendable-media-recorder) 可扩展、开箱即用的原生 MediaRecorder 替代方案
+  - [extendable-media-recorder-wav-encoder](https://github.com/chrisguttandin/extendable-media-recorder-wav-encoder) 适配可扩展媒体录制工具包的 WAV 文件编码器
+- [fix-webm-duration](https://github.com/yusitnikov/fix-webm-duration) navigator.mediaDevices.getUserMedia + MediaRecorder 生成的 WEBM 文件缺少时长元数据。该库会直接在文件二进制大对象（Blob）中补充缺失的元数据段
+- [mp4box](https://github.com/gpac/mp4box.js) GPAC 工具集 MP4Box 工具的 JavaScript 版本
+- [web-demuxer](https://github.com/bilibili/web-demuxer) WebCodecs 在浏览器中实现媒体文件的解封装，专为WebCodecs设计
+- [libmedia](https://github.com/zhaohappy/libmedia) 一个 TypeScript 实现的高性能媒体库，支持 WebCodecs 和 Wasm
+- [demuxer](https://github.com/goldvideo/demuxer) 一款基于 TypeScript 实现的 TS/MP4/FLV 解封装工具，支持 HEVC、AVC、AAC 编码格式
+- [mediabunny](https://github.com/Vanilagy/mediabunny) 纯 TypeScript 媒体工具包，用于直接在浏览器中读取、写入和转换视频和音频文件
+
+### 条码与二维码
+
+- [uqr](https://github.com/unjs/uqr) 跨运行时通用生成二维码，支持输出 ANSI、Unicode 字符图或 SVG 格式
+- [bwip-js](https://github.com/metafloor/bwip-js) 纯 JavaScript 条形码生成器
+- [barcode-detector](https://github.com/Sec-ant/barcode-detector) 一款条码检测 API 兼容填充库（ponyfill/polyfill），底层基于 ZXing-C++ WebAssembly 实现
+
+### 音频与音效
+
+- [@rexa-developer/tiks](https://github.com/rexa-developer/tiks) 网页端程序化界面音效，无需音频文件，完全合成生成
+- [soundcn](https://github.com/kapishdima/soundcn) 精选 700+ 现代网页应用专用 UI 音效
+- [SoundTouchJS](https://github.com/cutterbl/SoundTouchJS) 一个用于操作 WebAudio 上下文的 JavaScript 库，专门用于处理音调/调性变换
+- [howler](https://github.com/goldfire/howler.js) 面向现代 Web 开发的 JavaScript 音频类库
+- [recorder-core](https://github.com/xiangyuecn/Recorder) js 录音
+- [tone](https://github.com/Tonejs/Tone.js) 一款用于在浏览器中制作交互式音乐的 Web Audio 框架
+- [wavesurfer.js](https://github.com/katspaugh/wavesurfer.js) 音频波形播放器
+
+### 流媒体播放
+
+- [hls.js](https://github.com/video-dev/hls.js) HLS.js 是一款 JavaScript 库，可在支持 MSE 技术的浏览器中播放 HLS 流媒体
+- [OvenPlayer](https://github.com/OvenMediaLabs/OvenPlayer) 基于 JavaScript、适配 LLHLS 与 WebRTC 协议、专为 OvenMediaEngine 打造的播放器
+- [p2p-media-loader](https://github.com/Novage/p2p-media-loader) 一款**开源引擎**，支持在网页浏览器HTML页面内直接实现**直播与点播视频的P2P流媒体传输**。
+- [xgplayer](https://github.com/bytedance/xgplayer) 字节出品的播放器
+- [player](https://github.com/vidstack/player) 用于在网页上构建视频 / 音频播放器的UI 组件与钩子。功能健壮、可高度定制且具备无障碍支持。是 JW Player 和 Video.js 的现代化替代方案。
+- [plyr](https://github.com/sampotts/plyr) 一款轻量的、支持 HTML5、YouTube 及 Vimeo 的播放器
+- [danmu.js](https://github.com/bytedance/danmu.js) 适用于任意 DOM 元素的 HTML5 弹幕插件
+- [asciinema-player](https://github.com/asciinema/asciinema-player) 终端会话录制与数据流的网页播放器
+- [media-chrome](https://github.com/muxinc/media-chrome) 用于打造音视频播放器控件的自定义元素 (web components)
+- [@cycjimmy/jsmpeg-player](https://github.com/cycjimmy/jsmpeg-player) 基于 JSMpeg 的 MPEG1 视频播放器
+
+### 视频编辑
+
+- [Revideo](https://github.com/midrender/revideo) 用 TypeScript 编排场景与动画的视频渲染引擎，支持无头渲染、并行导出、音视频同步及 React 播放器预览
+- [WebAV](https://github.com/WebAV-Tech/WebAV) 基于 WebCodecs 构建的网页视频编辑 SDK
+  - [@webav/av-cliper](https://github.com/WebAV-Tech/WebAV/tree/main/packages/av-cliper)
+  - [@webav/av-recorder](https://github.com/WebAV-Tech/WebAV/tree/main/packages/av-recorder)
+- [@pqina/pintura-video](https://pqina.nl/pintura/docs/v8/api/video-editor/installation/) 视频编辑器
+
+## 性能与调试
+
+### 性能与离线能力
+
+- [scroll-into-view-if-needed](https://github.com/scroll-into-view/scroll-into-view-if-needed) 为 Element.scrollIntoView 补充兼容垫片，支持 if-needed、smooth 等参数
+- [smooth-scroll-into-view-if-needed](https://github.com/scroll-into-view/smooth-scroll-into-view-if-needed) 平滑滚动元素至可视区域
+- [compute-scroll-into-view](https://github.com/scroll-into-view/compute-scroll-into-view) 用于计算滚动目标位置的工具
+- [capo.js](https://github.com/rviscomi/capo.js) 把你的 `<head>` 理顺
+- [vanilla-lazyload](https://github.com/verlok/vanilla-lazyload) LazyLoad 是一款轻量且灵活的脚本，它通过将首屏下方的图片、背景、视频、iframe 嵌入页及脚本延迟至即将进入视口时再加载，从而提升网站速度
+- [egjs-imready](https://github.com/naver/egjs-imready) 我已准备好检查图片或视频是否加载完成
+- [workbox](https://github.com/GoogleChrome/workbox) 用于构建渐进式 Web 应用（PWA）的 JavaScript 库
+  - [workbox-core](https://github.com/GoogleChrome/workbox/tree/v7/packages/workbox-core)
+  - [workbox-expiration](https://github.com/GoogleChrome/workbox/tree/v7/packages/workbox-expiration)
+  - [workbox-precaching](https://github.com/GoogleChrome/workbox/tree/v7/packages/workbox-precaching)
+  - [workbox-routing](https://github.com/GoogleChrome/workbox/tree/v7/packages/workbox-routing)
+  - [workbox-strategies](https://github.com/GoogleChrome/workbox/tree/v7/packages/workbox-strategies)
+  - [workbox-cacheable-response](https://github.com/GoogleChrome/workbox/tree/v7/packages/workbox-cacheable-response)
+- [fastdom](https://github.com/wilsonpage/fastdom) 通过批量处理 DOM 测量与修改任务，**消除布局抖动**。
+- [unlazy](https://github.com/johannschopplich/unlazy) 图片懒加载
+- [quicklink](https://github.com/GoogleChromeLabs/quicklink) 在浏览器空闲时预加载视口内的链接，加快后续页面加载速度
+- [instant.page](https://github.com/instantpage/instant.page) 一分钟内让你的网站页面实现秒开，转化率提升 1%。
+- [lozad](https://github.com/ApoorvSaxena/lozad.js) 一款高性能、轻量（约 1kb）且可配置的懒加载器，纯 JavaScript 实现且无依赖，适用于响应式图片、iframe 等场景
+- [serwist](https://github.com/serwist/serwist) 服务工作线程的瑞士军刀
+
+### 调试与性能监测
+
+- [rrweb](https://github.com/rrweb-io/rrweb) 录制和回放网络
+  - [rrweb-player](https://github.com/rrweb-io/rrweb/tree/main/packages/rrweb-player)
+- [tslog](https://github.com/fullstack-build/tslog) 适用于 TypeScript 和 JavaScript 的通用日志工具
+- [debug](https://github.com/debug-js/debug) 一款轻量级 JavaScript 调试工具，仿照 Node.js 核心调试技术打造，同时支持 Node.js 和网页浏览器环境
+- [web-vitals](https://github.com/GoogleChrome/web-vitals) 保障网站健康的核心指标
+- [posthog-js](https://github.com/PostHog/posthog-js) 将你的网络应用或网站的使用数据发送至 PostHog，并支持自动捕获功能
+- [analytics](http://github.com/DavidWells/analytics) 轻量级数据分析抽象层，用于统计页面访问量、自定义事件以及访客识别

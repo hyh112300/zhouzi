@@ -6,7 +6,8 @@ node_modules/
 .next/
 dist/
 out/
-.vitepress/dist/
+doc_build/
+.rspress/
 
 # env
 .env
@@ -41,3 +42,6 @@ tsconfig.tsbuildinfo
 
 # docker
 docker/nginx/ssl/
+
+# private resume pdf (kept on server / local assets only)
+apps/landing/assets/*.pdf

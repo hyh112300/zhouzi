@@ -1,0 +1,50 @@
+# 移动端 H5 适配与多端跨平台桥接
+
+总结在微信 H5、uni-App 与多端（iOS / Android / 鸿蒙）App 内嵌 WebView 开发中的真实兼容问题与工程解法。
+
+## 1. 软键盘遮挡与 `VisualViewport` 高度适配
+
+在移动端 AI 对话页或长表单页，固定在底部的输入框（`position: fixed; bottom: 0`）在软键盘弹出时极易出现**输入框被遮挡、页面整体被顶飞、或键盘收起后底部留白**的问题。
+
+### 成因差异
+- **Android WebView**：部分容器在 `adjustResize` 下直接压缩 `window.innerHeight`，也有容器不压缩视口。
+- **iOS Safari / WKWebView**：默认不改变 `layout viewport` 高度，而是整体上推页面或仅改变 `window.visualViewport.height`，导致 `100vh` 依然按整屏计算。
+
+### 工程解法
+1. 外层容器使用 `100dvh` 替代固定 `100vh`，避免地址栏/安全区动态变化导致的高度溢出。
+2. 监听 `window.visualViewport` 的 `resize` 与 `scroll` 事件，动态计算键盘高度差值 `offset = window.innerHeight - visualViewport.height - visualViewport.offsetTop`，按需同步底部栏偏移或触发滚动容器滚到底部。
+3. 键盘收起时（iOS 常见失焦后页面未回弹），在 `focusout` 后微延时校验 `scrollTop` 并复位。
+
+## 2. 安全区（Safe Area）与刘海屏适配
+
+```css
+/* HTML meta 必须开启 viewport-fit=cover */
+.bottom-bar {
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+```
+
+- 底部吸底操作栏、悬浮按钮、对话输入区必须叠加 `env(safe-area-inset-bottom)`，避免与 iOS 底部 Home Indicator 手势条重叠误触。
+
+## 3. 多端 App WebView JSBridge 桥接治理
+
+同一套 H5 需要运行在 iOS、Android、鸿蒙多端容器及普通浏览器中，直接调用原生方法容易引发白屏或回调丢失：
+
+1. **统一渠道探测与通信抽象**：
+   - 启动时通过 UserAgent / 容器注入对象识别运行环境（如 `iOS WebKit`、`Android JavascriptInterface`、`鸿蒙 WebviewController`、`iframe 宿主`、`普通浏览器`）。
+   - 对外暴露统一异步调用封装（如 `callNative(action, payload)`），内部屏蔽不同端协议差异（`webkit.messageHandlers` vs `window.AndroidBridge` vs `postMessage`）。
+2. **回调超时与降级兜底**：
+   - 原生桥接调用必须设置超时保护（如 3~5 秒），在老版本 App 未实现对应方法或普通浏览器访问时走 Web 降级逻辑（例如一键登录降级为短信验证码、原生预览降级为前端预览/下载）。
+3. **协议预览与文件下载白屏问题**：
+   - 某些原生 WebView 拦截 PDF/HTML `blob:` URL 或 `download` 属性会直接白屏。需按容器能力区分：支持外部浏览器打开时唤起系统浏览器，或改为直链打开 / 图片长按保存。
+
+## 4. 微信 H5 与 JS-SDK 常见坑点
+
+- **iOS 微信 SPA 签名 URL 坑**：在 Vue Router History 模式下，iOS 微信记录的是**首次进入应用时的落地页 URL**，后续通过 `pushState` 切换路由不会改变微信内部校验用的 URL；Android 则是取当前真实路由 URL。因此计算 `wx.config` 签名时需按平台缓存首次入口 URL 或在关键页面改用整页跳转。
+- **强缓存导致发版后页面停留在旧版本**：HTML 入口必须设置 `Cache-Control: no-cache, no-store, must-revalidate`，仅对带内容哈希的静态 JS/CSS 资源开启长缓存（`max-age=31536000, immutable`）。
+
+## 5. 移动端资源与稳定性优化实战
+
+- **图片与资源瘦身**：核验/引导流程中的说明图、占位图做格式转换（WebP）与无损/有损压缩（实际业务曾将流程图片从 `72KB` 压到 `19KB`），弱网下显著降低首屏白屏概率。
+- **防连点锁与幂等保护**：发送验证码、提交认证、外呼落库等关键动作必须结合“前端按钮置灰锁 + 状态机校验 + 服务端防重”。
+- **通话/状态事件精准落库**：在混合端外呼任务场景中，若仅依赖页面点击触发记录落库，极易因挂断回调延迟或切后台导致数据丢失；需在状态机精确监听通话结束事件后再触发落库并辅以补偿机制。

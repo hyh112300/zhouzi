@@ -1,0 +1,17 @@
+[
+  "libraries",
+  {
+    "type": "dir",
+    "name": "research",
+    "label": "技术调研",
+    "collapsible": true,
+    "collapsed": false
+  },
+  {
+    "type": "dir",
+    "name": "development",
+    "label": "开发指南",
+    "collapsible": true,
+    "collapsed": false
+  }
+]

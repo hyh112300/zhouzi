@@ -1,0 +1,59 @@
+# `iframe` 宿主集成、`postMessage` 通信与同域部署
+
+总结 AI 子应用以 `iframe` 嵌入业务主站及同时兼容 App WebView 时的跨端通信、认证融合与部署方案。
+
+## 1. 为什么 `iframe` 场景 Cookie 容易失效？
+
+在主流浏览器（Chrome / Safari）的现代安全策略下，默认设置了 `SameSite=Lax` 或 `SameSite=Strict` 的会话 Cookie（以及 CSRF Cookie）在**跨站 `iframe`** 内请求后端时**不会被浏览器自动携带**；即使配置 `SameSite=None; Secure`，Safari ITP（智能防跟踪）也会在跨站场景拦截第三方 Cookie。
+
+### 两种落地架构取舍
+
+| 方案 | 适用前提 | 认证机制 | 优缺点 |
+| --- | --- | --- | --- |
+| **同域路径挂载（推荐）** | Nginx 可在同一主站域名下划出子路径（如 `/deep-research/`） | 复用 `HttpOnly` Cookie + CSRF | 天然同源，无第三方 Cookie 拦截，安全面最小；需前端配 `basePath` |
+| **独立域名跨域嵌入** | 必须部署在独立子域或异域 | `Bearer Token`（请求头透传） | 部署解耦；但需改造请求层拦截器与登录态持久化，且须防范 XSS |
+
+## 2. 一次性授权码（`auth_code`）免密登录与防刷新掉线
+
+当主站打开子应用 `iframe` 时，URL 可携带主站颁发的短期**一次性授权码**（如 `?auth_code=xxx`）：
+1. 子应用启动后进入引导逻辑：检测到 `auth_code` 后请求子应用后端换取正式会话（Cookie 或 Token）。
+2. **关键细节——换码后立即清理 URL**：通过 `window.history.replaceState` 剥离地址栏中的 `auth_code`，防止用户刷新页面时拿着已经消费过的失效一次性码重复换票报错。
+3. **已有会话优先**：引导流程应先校验本地/Cookie 会话是否仍有效；仅在未登录或明确收到新授权码时才发起换码，避免多标签页或刷新导致会话震荡。
+
+## 3. 宿主通信通道抽象（`iframe` + App WebView 双通道）
+
+当同一个子应用既要在 PC 主站里以 `iframe` 运行，又要直接运行在原生 App 的 WebView 中时，不能把 `window.parent.postMessage` 硬编码在业务代码里：
+
+```ts
+// 统一宿主能力抽象：对业务层屏蔽运行容器差异
+export type HostChannel = 'iframe' | 'app-webview' | 'standalone'
+
+export function notifyAuthExpired() {
+  const channel = detectHostChannel()
+  if (channel === 'iframe') {
+    window.parent.postMessage({ type: 'iframe-auth-expired' }, targetOrigin)
+  }
+  else if (channel === 'app-webview') {
+    callNativeBridge('jumpToLogin')
+  }
+  else {
+    redirectToStandaloneLogin()
+  }
+}
+```
+
+### 安全与健壮性约束
+- **校验 `event.origin`**：监听 `window.addEventListener('message', ...)` 时，必须严格校验来源白名单，禁止无条件信任任何 `origin` 发来的消息。
+- **避免 `targetOrigin = '*'` 传递敏感凭据**：发送端尽可能指定明确宿主源，仅非敏感 UI 通知（如高度同步、跳转请求）按白名单策略放行。
+- **防死循环**：`iframe-auth-expired` 通知主站刷新/重登时要加去重节流锁，避免并发 4 个接口同时 401 连续向主站发 4 次弹窗指令。
+
+## 4. 本地开发如何解决同源 `iframe` 联调痛点？
+
+传统调试主站嵌子应用往往要用抓包工具（如 Charles / Whistle）把测试环境主站返回的 `iframe src` 改写为 `http://localhost:3000`，不仅配置繁琐，还会遇到 HTTPS 混入 HTTP、跨域 Cookie 被拒的问题。
+
+**更优解法——本地同源开发代理（Dev Embed Proxy）**：
+- 用 Node 写一个轻量本地反向代理（例如监听 `:8080`）：
+  - 主站外壳路径代理到测试环境主站；
+  - 子应用路径（如 `/deep-research/`）代理到本地 Next.js / Vite Dev Server（保留 WebSocket HMR）；
+  - 对主站下发子应用入口 URL 的接口做轻度响应改写，统一指向 `localhost:8080/deep-research/`。
+- 浏览器访问 `http://localhost:8080` 后，主站与子应用处于**完全同源环境**，Cookie、SSE、热更新全部一次打通。

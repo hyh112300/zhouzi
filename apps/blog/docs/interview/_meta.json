@@ -1,0 +1,24 @@
+[
+  {
+    "type": "section-header",
+    "label": "前端核心"
+  },
+  "javascript",
+  "vue",
+  "mobile-cross-platform",
+  "engineering",
+  {
+    "type": "section-header",
+    "label": "AI 应用工程实战"
+  },
+  "ai-streaming",
+  "iframe-host-auth",
+  "client-export",
+  {
+    "type": "dir",
+    "name": "coding",
+    "label": "手写代码",
+    "collapsible": true,
+    "collapsed": false
+  }
+]

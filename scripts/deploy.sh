@@ -17,7 +17,7 @@ git pull origin main
 echo "📝 Building blog..."
 pnpm --filter @zhouzi/blog build
 sudo rm -rf /var/www/blog-dist
-sudo cp -r apps/blog/.vitepress/dist /var/www/blog-dist
+sudo cp -r apps/blog/dist /var/www/blog-dist
 sudo chown -R www-data:www-data /var/www/blog-dist
 
 # 3. Build and restart Docker services

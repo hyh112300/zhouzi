@@ -1,10 +1,10 @@
 export interface Skill {
   name: string
   category: SkillCategory
-  level?: number // 0-100, omitted for decorative-only
+  level?: number
 }
 
-export type SkillCategory = 'frontend' | 'backend' | 'ai-ml' | 'tools'
+export type SkillCategory = 'frontend' | 'cross-platform' | 'ai-engineering' | 'tools'
 
 export interface Experience {
   company: string

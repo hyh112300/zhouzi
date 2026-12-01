@@ -37,10 +37,12 @@ export default antfu({
   },
   ignores: [
     '**/.next/**',
-    '**/.vitepress/**',
+    '**/.rspress/**',
+    '**/doc_build/**',
     '**/dist/**',
     '**/node_modules/**',
     '**/.turbo/**',
     '**/*.config.*',
+    'apps/blog/docs/**',
   ],
 })

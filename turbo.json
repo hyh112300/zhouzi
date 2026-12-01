@@ -6,7 +6,7 @@
       "outputs": [
         ".next/**",
         "!.next/cache/**",
-        ".vitepress/dist/**",
+        "doc_build/**",
         "dist/**"
       ],
       "env": [

@@ -15,13 +15,13 @@ export function createMetadata(overrides?: Partial<Metadata>): Metadata {
       type: 'website',
       locale: 'zh_CN',
       siteName: SITE.title,
-      title: `${SITE.author} — 前端工程师 / 创意开发者`,
+      title: `${SITE.author} — 前端开发工程师`,
       description: SITE.description,
       url: SITE.url,
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${SITE.author} — 前端工程师 / 创意开发者`,
+      title: `${SITE.author} — 前端开发工程师`,
       description: SITE.description,
     },
     robots: {

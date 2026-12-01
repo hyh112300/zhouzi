@@ -1,7 +1,8 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { ArrowDown } from 'lucide-react'
+import { ArrowDown, FileText } from 'lucide-react'
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { CanvasWrapper } from '@/components/three'
 import { Button } from '@/components/ui/Button'
@@ -34,7 +35,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.6 }}
           >
-            前端工程师 / 创意开发者
+            前端开发工程师 · VUE / 跨端 H5 / AI 应用
           </motion.p>
 
           <h1 className="mb-6 text-5xl font-bold leading-tight tracking-tight text-text-primary md:text-7xl lg:text-8xl">
@@ -47,8 +48,7 @@ export function Hero() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.8 }}
           >
-            前端工程师 / 创意开发者，
-            探索 Three.js、React 与 Web 技术的无限可能。
+            4 年+ 金融合规与跨端 H5 工程实践，近一年专注 AI 智能体与深度研究 Web 产品落地。
           </motion.p>
 
           <motion.div
@@ -58,10 +58,16 @@ export function Hero() {
             transition={{ delay: 0.6, duration: 0.6 }}
           >
             <Button variant="primary" size="lg" asChild>
-              <a href="#projects">查看作品</a>
+              <Link href="/resume">
+                <FileText className="mr-2 h-4 w-4" />
+                在线简历
+              </Link>
             </Button>
             <Button variant="outline" size="lg" asChild>
-              <a href="#contact">联系我</a>
+              <a href="/blog/">技术知识库</a>
+            </Button>
+            <Button variant="ghost" size="lg" asChild>
+              <a href="#projects">查看项目</a>
             </Button>
           </motion.div>
         </motion.div>

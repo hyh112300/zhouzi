@@ -5,6 +5,7 @@ WORKDIR /app
 FROM base AS deps
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json turbo.json ./
 COPY apps/landing/package.json ./apps/landing/
+COPY apps/blog/package.json ./apps/blog/
 COPY packages/ ./packages/
 RUN pnpm install --frozen-lockfile
 
@@ -19,6 +20,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
 COPY --from=builder /app/apps/landing/.next/standalone ./
 COPY --from=builder /app/apps/landing/.next/static ./apps/landing/.next/static
+COPY --from=builder /app/apps/landing/assets ./apps/landing/assets
 RUN mkdir -p apps/landing/public
 RUN chown -R nextjs:nodejs /app
 USER nextjs

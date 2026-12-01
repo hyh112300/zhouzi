@@ -1,6 +1,10 @@
 node_modules/
 .next/
 .vitepress/dist/
+apps/blog/dist/
+apps/blog/.rspress/
+doc_build/
+apps/landing/assets/*.pdf
 .turbo/
 .git/
 .gitignore

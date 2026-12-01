@@ -1,0 +1,42 @@
+---
+date: 2026-02-11
+authors: ['wangxingkang']
+description: '在 WEB 应用开发过程中, 如何在移动端调试？'
+sidebar: false
+pageType: doc-wide
+---
+
+# 移动端调试
+
+## VConsole
+
+### 使用 npm
+
+1. 安装依赖
+
+import { PackageManagerTabs } from '@rspress/core/theme';
+
+<PackageManagerTabs command="install vconsole" />
+
+2. 引入
+
+在需要调试的页面引入 VConsole
+
+```js
+import VConsole from 'vconsole';
+
+new VConsole();
+```
+
+### 使用 CDN
+
+```html
+<script src="https://unpkg.com/vconsole@latest/dist/vconsole.min.js"></script>
+<script>
+  new window.VConsole();
+</script>
+```
+
+## Chrome Inspect
+
+请查看 [使用 chrome devTools 调试手机页面，看这篇就够了](https://juejin.cn/post/7478495592185643018)

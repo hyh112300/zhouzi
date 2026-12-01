@@ -8,6 +8,10 @@ import { NAV_ITEMS, SITE, SOCIAL } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 import { ThemeToggle } from './ThemeToggle'
 
+function isInternalNextRoute(href: string) {
+  return href === '/resume' || href.startsWith('/#')
+}
+
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileOpen, setIsMobileOpen] = useState(false)
@@ -31,14 +35,13 @@ export function Header() {
     <>
       <header
         className={cn(
-          'fixed inset-x-0 top-0 z-50 transition-colors duration-500 border-b',
+          'fixed inset-x-0 top-0 z-50 border-b transition-colors duration-500 print:hidden',
           isScrolled
             ? 'glass shadow-sm'
-            : 'bg-transparent border-transparent',
+            : 'border-transparent bg-transparent',
         )}
       >
         <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-8">
-          {/* Logo */}
           <Link
             href="/"
             className="text-lg font-semibold tracking-tight text-text-primary transition-colors hover:text-accent"
@@ -50,7 +53,7 @@ export function Header() {
           <ul className="hidden items-center gap-1 md:flex">
             {NAV_ITEMS.map(item => (
               <li key={item.href}>
-                {item.href.startsWith('/') && item.href !== '/blog'
+                {isInternalNextRoute(item.href)
                   ? (
                       <Link
                         href={item.href}
@@ -86,33 +89,49 @@ export function Header() {
           </ul>
 
           {/* Mobile Menu Button */}
-          <button
-            className="relative z-50 flex items-center md:hidden"
-            onClick={() => setIsMobileOpen(!isMobileOpen)}
-            aria-label={isMobileOpen ? 'Close menu' : 'Open menu'}
-          >
-            {isMobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          <div className="flex items-center gap-2 md:hidden">
+            <ThemeToggle />
+            <button
+              className="relative z-50 flex items-center"
+              onClick={() => setIsMobileOpen(!isMobileOpen)}
+              aria-label={isMobileOpen ? 'Close menu' : 'Open menu'}
+            >
+              {isMobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </nav>
       </header>
 
-      {/* Mobile Menu - outside header to avoid backdrop-filter containment */}
+      {/* Mobile Menu */}
       {isMobileOpen && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 bg-bg-primary/95 backdrop-blur-xl md:hidden"
+          className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-7 bg-bg-primary/95 backdrop-blur-xl md:hidden print:hidden"
         >
           {NAV_ITEMS.map(item => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={() => setIsMobileOpen(false)}
-              className="text-2xl font-medium text-text-primary transition-colors hover:text-accent"
-            >
-              {item.label}
-            </a>
+            isInternalNextRoute(item.href)
+              ? (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setIsMobileOpen(false)}
+                    className="text-2xl font-medium text-text-primary transition-colors hover:text-accent"
+                  >
+                    {item.label}
+                  </Link>
+                )
+              : (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setIsMobileOpen(false)}
+                    className="text-2xl font-medium text-text-primary transition-colors hover:text-accent"
+                  >
+                    {item.label}
+                  </a>
+                )
           ))}
           <a
             href={SOCIAL.github}

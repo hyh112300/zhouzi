@@ -1,0 +1,30 @@
+[
+  {
+    "text": "指南",
+    "link": "/guide/libraries",
+    "activeMatch": "/guide/"
+  },
+  {
+    "text": "精选资源",
+    "link": "/awesome/ai",
+    "activeMatch": "/awesome/"
+  },
+  {
+    "text": "面试沉淀",
+    "link": "/interview/javascript",
+    "activeMatch": "/interview/"
+  },
+  {
+    "text": "文章",
+    "link": "/posts/",
+    "activeMatch": "/posts/"
+  },
+  {
+    "text": "在线简历",
+    "link": "https://zhouzi.icu/resume"
+  },
+  {
+    "text": "主站",
+    "link": "https://zhouzi.icu"
+  }
+]

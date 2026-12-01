@@ -1,0 +1,64 @@
+# 实现支持并发限制的异步任务调度器
+
+import { Badge } from '@rspress/core/theme'
+
+<Badge text="高频" type="warning" />
+<Badge text="JavaScript" type="tip" />
+<Badge text="手写代码" type="tip" />
+
+## 题目描述
+
+实现一个异步并发调度器 `Scheduler`，最多同时运行 `max` 个异步任务，保证所有任务按传入顺序返回结果或独立处理异常。
+
+```ts
+class Scheduler {
+  constructor(private max: number) {}
+
+  add<T>(task: () => Promise<T>): Promise<T> {
+    // TODO
+  }
+}
+```
+
+## 参考实现
+
+```ts
+export class Scheduler {
+  private max: number
+  private running = 0
+  private queue: Array<() => void> = []
+
+  constructor(max = 2) {
+    this.max = max
+  }
+
+  add<T>(task: () => Promise<T>): Promise<T> {
+    return new Promise<T>((resolve, reject) => {
+      const run = () => {
+        this.running++
+        Promise.resolve()
+          .then(task)
+          .then(resolve, reject)
+          .finally(() => {
+            this.running--
+            const next = this.queue.shift()
+            next?.()
+          })
+      }
+
+      if (this.running < this.max) {
+        run()
+      }
+      else {
+        this.queue.push(run)
+      }
+    })
+  }
+}
+```
+
+## 考察点
+
+1. `Promise` 状态流转与错误透传（某一个任务 reject 不应卡死后续队列）。
+2. `finally` 中及时释放并发槽位并唤醒队头任务。
+3. 实际应用场景：多文件分片上传、前端批量分段截图导出、长列表并发预加载。

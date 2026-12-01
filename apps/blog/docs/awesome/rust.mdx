@@ -1,0 +1,129 @@
+# Rust
+
+收录 Rust 开发库与生态工具。成品软件可按用途查找[AI 编程工具](/awesome/vibe-coding)、[编辑器](/awesome/ide)、[终端工具](/awesome/ops#终端)和[桌面应用](/awesome/desktop#应用与工具)。
+
+**按需查找**
+
+| 想找什么 | 直接前往 |
+| --- | --- |
+| 入门与语言生态 | [官方资源](#官方资源) · [学习](#学习) |
+| AI 接入与智能体开发 | [AI 开发](#ai-开发) |
+| Web、网络与权限 | [Web 与网络](#web-与网络) · [身份认证与权限](#身份认证与权限) |
+| 后台任务、队列与定时调度 | [后台任务与调度](#后台任务与调度) |
+| 界面、终端、图形与游戏 | [GUI 与终端界面](#gui-与终端界面) · [图形与游戏](#图形与游戏) |
+| 数据库、文本、文件与文档 | [数据库与数据访问](#数据库与数据访问) · [数据结构与文本处理](#数据结构与文本处理) · [文件与文档](#文件与文档) |
+| 系统、嵌入式与语言互操作 | [系统与嵌入式](#系统与嵌入式) · [语言运行时与互操作](#语言运行时与互操作) |
+| 构建与测试 | [构建与测试](#构建与测试) |
+
+## 官方资源
+
+- [官网](https://rust-lang.org/zh-CN/)
+- [rust](https://github.com/rust-lang/rust) Rust 语言官方主仓库，包含编译器、标准库与文档
+- [cargo](https://github.com/rust-lang/cargo) 包管理器
+
+## 学习
+
+- [Rust 程序设计语言（简体中文版）](https://github.com/KaiserY/trpl-zh-cn) Rust 官方教程 The Rust Programming Language 的社区简体中文译本，面向 Rust 2024 Edition，支持[在线阅读](https://kaisery.github.io/trpl-zh-cn/)、PDF 下载与 EPUB 构建
+- [RustTraining](https://github.com/microsoft/RustTraining) 面向**初级、进阶、专家**三个等级的 Rust 培训资料
+
+## AI 开发
+
+- [rig](https://github.com/0xPlaygrounds/rig) 用 Rust 构建模块化、可扩展 LLM 应用的开发库，支持智能体工作流、多模型提供商和向量存储集成
+- [rust-genai](https://github.com/jeremychone/rust-genai) Rust 多提供商生成式 AI 客户端库，统一接入 OpenAI、Anthropic、Gemini、Ollama、DeepSeek、xAI 等模型服务
+- [async-openai](https://github.com/64bit/async-openai) 非官方 Rust 异步 OpenAI SDK，支持流式响应、WASM、Azure OpenAI 和 OpenAI 兼容服务
+- [candle](https://github.com/huggingface/candle) 极简的 Rust 机器学习框架
+
+## Web 与网络
+
+- [rustls](https://github.com/rustls/rustls) 用 Rust 实现的 TLS 库，支持 TLS 1.2 和 TLS 1.3
+- [reqwest](https://github.com/seanmonstar/reqwest) 易用且功能完备的 Rust HTTP 客户端，提供异步与阻塞接口，支持 JSON、表单与文件上传、重定向策略、代理、TLS、Cookie 存储及 WebAssembly
+- [Loco](https://github.com/loco-rs/loco) 受 Ruby on Rails 启发的 Rust Web 应用框架，基于 Axum 并强调约定优于配置，集成 ORM、控制器、模板视图、后台任务、定时调度、邮件与存储
+- [axum](https://github.com/tokio-rs/axum) 注重易用性与模块化的 Rust HTTP 路由与请求处理库，支持声明式请求提取，复用 Tower 中间件生态
+- [actix-web](https://github.com/actix/actix-web) 高性能 Rust Web 框架，兼容 Tokio，支持 HTTP/1 与 HTTP/2、WebSocket、流式处理和可扩展中间件
+- [salvo](https://github.com/salvo-rs/salvo) 基于 Hyper 与 Tokio 的 Rust Web 框架，支持树形路由、HTTP/3、OpenAPI 文档生成、WebSocket 与自动 TLS 证书管理
+- [servo](https://github.com/servo/servo) 浏览器引擎
+- [Leptos](https://github.com/leptos-rs/leptos) 基于细粒度响应式的全栈同构 Rust Web 框架
+- [yew](https://github.com/yewstack/yew) 构建稳定高效网页应用的框架
+- [dioxus](https://github.com/DioxusLabs/dioxus) 面向网页、桌面端与移动端的全栈应用框架
+- [Zola](https://github.com/getzola/zola) 单二进制、内置常用能力的 Rust 静态站点生成器，支持 Markdown、主题、Sass 与多语言站点
+- [pingora](https://github.com/cloudflare/pingora) 一款用于构建高性能、稳定可靠且易于迭代扩展的网络服务的开发库
+- [tailscale-rs](https://github.com/tailscale/tailscale-rs) Tailscale 的实验性 Rust 实现，提供 Rust API 及多语言绑定
+
+## 后台任务与调度
+
+- [apalis](https://github.com/apalis-dev/apalis) 类型安全、可扩展的 Rust 后台任务处理库，支持并发执行、自动重试、限流、定时调度与 Tower 中间件，可选 Redis、PostgreSQL、SQLite 等存储后端，并提供工作流扩展与 Web 管理界面
+
+## GUI 与终端界面
+
+- [Rune (Anomaly)](https://github.com/anomalyco/rune) 原生 GPU 渲染的 Rust UI 框架，支持 macOS、Windows、Linux 与 Web，内置文本、布局和弹簧动画，可无头渲染 PNG、导出元素树并执行脚本化输入，当前为预发布版本
+- [gpui-fast](https://github.com/longbridge/gpui-fast) 从 Zed GPUI 拆分的实验性性能优化分支，通过增量渲染复用未变化的视图、布局与文本测量，支持滚动缓存及 macOS、Linux、Windows 原生窗口内容合成
+- [gpui-kit](https://github.com/longbridge/gpui-kit) Rust GUI 组件，用于构建出色的跨平台桌面应用程序，采用 GPUI 技术实现
+- [floem](https://github.com/lapce/floem) 一款基于 Rust 原生开发、具备细粒度响应式特性的 UI 库
+- [xilem](https://github.com/linebender/xilem) 一款实验性的 Rust 原生 UI 框架
+- [ratatui](https://github.com/ratatui/ratatui) 一个用于打造终端用户界面（TUI）的 Rust 工具箱
+- [rust_minifb](https://github.com/emoon/rust_minifb) 适用于 Rust 语言的跨平台窗口与帧缓冲区库
+
+## 图形与游戏
+
+- [wgpu](https://github.com/gfx-rs/wgpu) 跨平台、安全的纯 Rust 图形 API，基于 WebGPU 标准并支持 Vulkan、Metal、D3D12、OpenGL 等后端
+- [rapier](https://github.com/dimforge/rapier) 主打高性能的 2D 与 3D 物理引擎
+- [bevy](https://github.com/bevyengine/bevy) 一款用 Rust 语言构建、简洁易用的数据驱动型游戏引擎
+- [Fyrox](https://github.com/FyroxEngine/Fyrox) 用 Rust 编写的 3D 和 2D 游戏引擎
+
+## 数据库与数据访问
+
+数据库与搜索引擎见[运维 / 数据库与搜索](/awesome/ops#数据库与搜索)。
+
+- [Tantivy](https://github.com/quickwit-oss/tantivy) 受 Apache Lucene 启发的 Rust 全文搜索引擎库，支持 BM25 评分、可定制分词、增量与多线程索引、短语查询、分面搜索及聚合，适用于嵌入应用构建搜索能力
+- [SQLx](https://github.com/transact-rs/sqlx) 支持编译期查询校验的异步 Rust SQL 工具包，兼容 PostgreSQL、MySQL 与 SQLite
+- [Apache OpenDAL](https://github.com/apache/opendal) 基于 Rust 的统一数据访问层，以一致 API 访问对象存储、文件系统、数据库等服务，并提供多语言绑定
+- [turbovec](https://github.com/RyanCodrai/turbovec) 基于 TurboQuant 的 Rust 向量索引库，提供 Python 绑定
+
+## 数据结构与文本处理
+
+- [nalgebra](https://github.com/dimforge/nalgebra) 线性代数库
+- [rust-phf](https://github.com/rust-phf/rust-phf) Rust 编译期静态映射表
+- [jieba-rs](https://github.com/messense/jieba-rs) 中文分词
+- [fancy-regex](https://github.com/fancy-regex/fancy-regex) 一款支持环视、反向引用等高级特性的 Rust 正则表达式库，提供兼容 Oniguruma 语法的模式
+
+## 文件与文档
+## 约束求解
+
+- [z3.rs](https://github.com/prove-rs/z3.rs) Z3 求解器的 Rust 绑定，可用于约束求解与形式化验证
+
+
+- [Typst](https://github.com/typst/typst) 基于 Rust 的标记式文档排版系统，内置脚本、数学公式与参考文献管理，支持增量编译，提供本地编译器和 CLI 将文档生成为 PDF
+- [xberg](https://github.com/xberg-io/xberg) 基于 Rust 的多格式文档解析引擎，由 Kreuzberg 演进而来，支持文本、表格、图像与元数据提取、OCR 和结构化输出，提供多语言绑定、CLI、REST API 与 MCP 服务
+- [fff.nvim](https://github.com/dmtrKovalenko/fff.nvim) 面向 AI 智能体、Neovim、Rust、C 及 NodeJS 的**速度最快、精度最高**的文件检索工具包
+- [calamine](https://github.com/tafia/calamine) 电子表格读取库
+- [anydoc](https://github.com/firecrawl/anydoc) 将 Word、PowerPoint、Excel、OpenDocument、RTF、EPUB、CSV 和 PDF 转换为干净的 Markdown，基于 Rust 构建，提供 Node.js 和 Python 绑定
+- [pdf-inspector](https://github.com/firecrawl/pdf-inspector) 快速 Rust PDF 分类与文本抽取库，可识别扫描件/文本型 PDF、生成 Markdown，并提供 Python、Node.js 与 WASM 绑定
+- [liteparse](https://github.com/run-llama/liteparse) Rust 文档解析库与命令行工具，提供 Node.js、Python 和 WASM 绑定
+- [RaTeX](https://github.com/erweixin/RaTeX) LaTeX 数学公式渲染器
+
+## 系统与嵌入式
+
+- [boxlite](https://github.com/boxlite-ai/boxlite) 可嵌入的微型虚拟机运行时，提供 Rust、Python、Node.js、Go 与 C SDK
+- [enigo](https://github.com/enigo-rs/enigo) 跨平台输入模拟
+- [device-driver](https://github.com/diondokter/device-driver) Rust 设备驱动开发工具集，基于 DSL 与生成流程快速构建高性能驱动与 CLI
+- [tock](https://github.com/tock/tock) 面向微控制器的安全嵌入式操作系统
+
+## 语言运行时与互操作
+
+- [spacewasm](https://github.com/nasa/spacewasm) SpaceWasm 是一个 Wasm 1.0 规范的实现，旨在航天器上解释执行 Wasm 二进制代码
+- [rune](https://github.com/rune-rs/rune) 可嵌入 Rust 的动态编程语言
+- [rustler](https://github.com/rusterlium/rustler) 用于创建 Erlang NIF 函数的安全 Rust 桥接层
+
+## 身份认证与权限
+
+- [sa-token-rust](https://github.com/sa-tokens/sa-token-rust) 开源、免费、轻量级 Rust 权限认证框架
+
+## 构建与测试
+
+通用的版本管理、Git 与发布工具见[工程化](/awesome/engineering)。
+
+- [blaze](https://github.com/indexable-inc/blaze) 自带 Rust 工具链的早期增量构建工具，提供类似 Cargo 的构建、运行与测试命令，支持按函数增量编译与可选的运行中热更新，主要支持 Apple Silicon macOS 与 Linux
+- [wasm-pack](https://github.com/wasm-bindgen/wasm-pack) rust -> wasm
+- [cross](https://github.com/cross-rs/cross) **无需配置**即可实现 Rust 库的**交叉编译**与**交叉测试**。
+- [afl.rs](https://github.com/rust-fuzz/afl.rs) 使用 American Fuzzy Lop 对 Rust 代码进行模糊测试
+- [unrs-resolver](https://github.com/unrs/unrs-resolver) 支持 PNP 的 webpack 增强解析库 Rust 移植版

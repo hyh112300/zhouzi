@@ -8,10 +8,10 @@ import { Section } from '@/components/ui/Section'
 import { SKILLS } from '@/lib/constants'
 
 const CATEGORIES: { key: SkillCategory, label: string }[] = [
-  { key: 'frontend', label: 'Frontend' },
-  { key: 'backend', label: 'Backend' },
-  { key: 'ai-ml', label: 'AI / ML' },
-  { key: 'tools', label: 'Tools' },
+  { key: 'frontend', label: '核心前端' },
+  { key: 'cross-platform', label: '移动端与跨端' },
+  { key: 'ai-engineering', label: 'AI 与复杂交互' },
+  { key: 'tools', label: '工程与部署' },
 ]
 
 export function Skills() {
@@ -24,7 +24,7 @@ export function Skills() {
               技能栈
             </h2>
             <p className="mx-auto max-w-xl text-text-secondary">
-              日常使用的技术与工具，用于构建生产级应用。
+              围绕复杂业务交付、多端兼容与 AI 应用工程落地的核心技术栈。
             </p>
           </div>
         </ScrollReveal>
@@ -37,7 +37,7 @@ export function Skills() {
 
             return (
               <ScrollReveal key={category.key} delay={catIdx * 0.1}>
-                <div className="rounded-xl border border-border bg-bg-surface/50 p-6 transition-colors hover:border-accent/30">
+                <div className="h-full rounded-xl border border-border bg-bg-surface/50 p-6 transition-colors hover:border-accent/30">
                   <h3 className="mb-4 text-sm font-semibold tracking-widest text-accent uppercase">
                     {category.label}
                   </h3>

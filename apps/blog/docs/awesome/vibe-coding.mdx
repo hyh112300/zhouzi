@@ -1,0 +1,357 @@
+# AI 编程与工作流
+
+收录 AI 编程工具、宿主扩展、开发技能与工程工作流。通用智能体平台、模型服务和办公创作技能见 [AI](/awesome/ai)。
+
+**按需查找**
+
+| 想找什么 | 直接前往 |
+| --- | --- |
+| 选择 AI 编程工具 | [编程智能体](#编程智能体) |
+| 查找 Codex、Claude Code 的资源与扩展 | [Codex](#codex) · [Claude Code](#claude-code) |
+| 查找其他宿主生态与社区客户端 | [OpenCode](#opencode) · [Pi](#pi) · [Cursor](#cursor) · [CodeWhale](#codewhale) |
+| 安装、管理和评测开发技能 | [开发技能与管理](#开发技能与管理) |
+| 设置规则、查代码、建立图谱与长期记忆 | [代码理解与上下文](#代码理解与上下文) |
+| 从设计和原型生成界面 | [原型与设计](#原型与设计) |
+| 规划开发任务、规范与多智能体工作流 | [开发工作流](#开发工作流) |
+| 审查代码、测试与验证交付 | [代码审查与测试](#代码审查与测试) |
+| 生成架构图与技术文档 | [图示与技术文档](#图示与技术文档) |
+| 管理并行会话、工作树与远程工作区 | [会话与工作区](#会话与工作区) |
+| 监控会话、Token 用量与成本 | [会话与用量](#会话与用量) |
+| 学习 Agent 和 Harness 工程 | [学习与方法](#学习与方法) |
+
+## 编程智能体
+
+- [dsh-superagent](https://github.com/deepseek-ai/dsh-superagent-prototype) 面向单个 GitHub 仓库的 DeepSeek Harness 主动编程智能体研究原型，可接收 GitHub 与可选飞书请求，在独立会话和目录中处理工作并回复结果，提供人工处理面板；非 DeepSeek 正式产品，尚非生产就绪
+- [claw-code](https://github.com/ultraworkers/claw-code)
+- [ZCode](https://github.com/zai-org/ZCode) Z.ai 的开源 AI 编程工作台，提供 Electron 桌面端、Web 界面和终端 Agent
+- [Qwen Code](https://github.com/QwenLM/qwen-code) 通义千问开源 AI 编程智能体，支持终端、编辑器、桌面、Web 与聊天平台
+- [grok-build](https://github.com/xai-org/grok-build) 基于终端的人工智能编程工具
+- [VTCode](https://github.com/vinhnx/VTCode) 具备语义化能力的人工智能编码智能体
+- [DeepSeek-Reasonix](https://github.com/esengine/DeepSeek-Reasonix) 面向终端的 DeepSeek 原生 AI coding agent
+- [pi_agent_rust](https://github.com/Dicklesworthstone/pi_agent_rust) 用 Rust 编写的高性能 AI 编程智能体命令行工具，**零不安全代码**
+- [oh-my-openagent](https://github.com/code-yeongyu/oh-my-openagent) 最佳智能代理工具包
+- [crush](https://github.com/charmbracelet/crush) 面向所有人的酷炫智能编程工具
+- [kilocode](https://github.com/Kilo-Org/kilocode) 一体化智能体工程平台
+- [openinterpreter](https://github.com/openinterpreter/openinterpreter) 面向 Kimi K3 等低成本模型优化的 Rust 编码 Agent，兼容 ACP 与 Codex exec 协议
+- [prime-agent](https://github.com/PrimeIntellect-ai/prime-agent) 自我改进的 RLM 编码与研究智能体，持久化 IPython 环境、内置子代理调用，专为长期运行的自主任务设计
+- [cline](https://github.com/cline/cline) 自主编码代理，可作为 SDK、IDE 扩展或 CLI 助手使用
+- [OpenHands](https://github.com/OpenHands/OpenHands) AI 驱动的开发工具
+- [cursor](https://cursor.com/cn)
+- [trae](https://www.trae.ai) 字节出品(国际版)
+- [trae cn](https://www.trae.cn) 字节出品(国内版)
+- [codebuddy](https://www.codebuddy.ai) 腾讯出品（[官方文档](https://www.codebuddy.ai/docs/zh/ide/Introduction)）
+- [neovate-code](https://github.com/neovateai/neovate-code) 蚂蚁金服出品
+- [grok-bot-0.18-reconstructed](https://github.com/b-nnett/grok-bot-0.18-reconstructed) 面向 macOS 的非官方 Grok Bot 0.18 重构与扩展，支持推理路由、MCP 工具和本地 Docker 沙箱
+- [coderio](https://github.com/MigoXLab/coderio) 高保真还原设计稿的前端工程生成智能体
+- [jcode](https://github.com/1jehuang/jcode) 最强 Coding Agent
+- [MonkeyCode](https://github.com/chaitin/MonkeyCode) 企业级 AI 编程助手，专为 研发协作 和 研发管理 场景而设计
+
+## Codex
+
+### 官方资源
+
+- [官网](https://chatgpt.com/zh-Hans-CN/codex)
+- [codex](https://github.com/openai/codex) 代码仓库
+
+### 扩展与适配
+
+- [awesome-codex-subagents](https://github.com/VoltAgent/awesome-codex-subagents) 按开发领域分类的 Codex 专用子智能体配置合集，覆盖前后端、语言、基础设施、审查与测试，使用 TOML 定义角色、模型和权限，支持全局或项目级配置
+- [codex-chatgpt-web](https://github.com/miuuyy/codex-chatgpt-web) 将 ChatGPT 网页版模型接入 Codex 原生模型选择器，支持流式响应、图片与 MCP 全量编程工作流
+- [codex-with-chatgpt](https://github.com/XiaoDuoYa/codex-with-chatgpt) 通过只读 MCP 桥接，让 ChatGPT 网页版为 Codex 编码会话提供规划与代码审查
+- [CodexPlusPlus](https://github.com/BigPizzaV3/CodexPlusPlus) Codex App 增强工具
+- [OpenCodex (lidge-jun)](https://github.com/lidge-jun/opencodex) 本地模型代理，将 Codex、Claude Code 等协议转换为多家 LLM 服务，支持工具调用、推理和图片
+- [cowart](https://github.com/zhongerxin/cowart) 本地无限画布插件
+- [opencodex](https://github.com/AITabby/opencodex) Codex 桌面端本地网关 —— 自定义接口、网页控制面板、视觉能力桥接模块
+- [codex-acp](https://github.com/agentclientprotocol/codex-acp) 将 Codex CLI 暴露为 ACP 服务，供客户端与 IDE 接入
+
+### 其他
+
+- [ccodex-sleep-state](https://github.com/gylive/ccodex-sleep-state) 尝试改善 Codex 降智、限流与连接体验
+
+## Claude Code
+
+### 官方资源
+
+- [官网](https://code.claude.com/docs/zh-CN/overview)
+- [claude-code](https://github.com/anthropics/claude-code) 代码仓库
+
+### 扩展与参考
+
+- [CCBaga](https://github.com/liseami/CCBaga) 跨平台 Claude 本地身份与环境管理工具，支持 Claude Code 和 Claude Desktop 身份归档与切换、配套浏览器指纹管理、系统区域设置及环境验证
+- [awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) 按开发领域分类的 Claude Code 专用子智能体合集，覆盖前后端、语言、基础设施、测试与协作编排，支持插件安装及全局或项目级配置
+- [VibeWise](https://github.com/nykooi1/vibe-wise) 以学习为先的 Claude Code 插件，引导设计讨论与实现检查点，并在完成后解释改动和验证结果
+- [codex-plugin-cc](https://github.com/openai/codex-plugin-cc) 使用 Claude Code 中的 Codex 工具审查代码或委派任务
+- [claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) ClaudeCode 最佳实践
+- [awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) 一份精选合集，收录适用于 Anthropic 旗下 Claude Code 的优质技能、钩子、斜杠命令、智能体编排工具、应用程序及插件
+- [free-claude-code](https://github.com/Alishahryar1/free-claude-code) 在终端、VSCode 扩展程序中，或通过 Discord（类似 OpenClaw 的使用方式）**免费使用 Claude Code**
+- [free-code](https://github.com/paoloanzn/free-code) 这是 Claude Code 的免费编译版本：已移除所有遥测数据、取消安全提示防护限制、启用全部实验性功能
+- [openclaude](https://github.com/Gitlawb/openclaude) Claude Code 现已支持接入任意大语言模型——包括 OpenAI、Gemini、DeepSeek、Ollama，以及通过兼容 OpenAI 的 API 适配器接入的 200 多种其他模型。
+- [claude-code](https://github.com/claude-code-best/claude-code) 原汁原昧 Claude Code 可运行版
+- [claude-code-source-code](https://github.com/sanbuphy/claude-code-source-code)
+
+## OpenCode
+
+### 官方资源
+
+- [官网](https://opencode.ai)
+- [opencode](https://github.com/anomalyco/opencode) 代码仓库
+
+### 社区客户端
+
+- [OpenChamber](https://github.com/openchamber/openchamber) 基于 OpenCode 的开源 AI 编程工作区，支持桌面、Web、VS Code 与移动端
+
+## Pi
+
+### 官方资源
+
+- [官网](https://pi.dev)
+- [pi agent](https://github.com/earendil-works/pi/tree/main/packages/coding-agent) 代码仓库
+
+### 扩展
+
+- [pi-mcp-adapter](https://github.com/nicobailon/pi-mcp-adapter) 适用于 Pi 编码代理的 Token 高效 MCP 适配器
+- [pi-lens](https://github.com/apmantza/pi-lens) 为 pi 提供的实时代码反馈——LSP、代码检查器、格式化器、结构分析
+- [pi-web-access](https://github.com/nicobailon/pi-web-access) 适用于 Pi 编码代理的网页搜索与内容提取扩展
+- [rpiv-todo](https://github.com/juicesharp/rpiv-mono/tree/HEAD/packages/rpiv-todo) 给模型一个你能看得见的任务清单
+- [pi-subagents (nicobailon)](https://github.com/nicobailon/pi-subagents) Pi 子智能体委派扩展，支持串行与并行工作流、后台任务、输出截断、产物保存与会话共享，内置探索、实现和审查等角色
+- [pi-subagents (tintinweb)](https://github.com/tintinweb/pi-subagents) 为 Pi 提供类似 Claude Code 的子代理
+- [pi-messenger](https://github.com/nicobailon/pi-messenger) 多智能体通信扩展
+- [pi-hermes-memory](https://github.com/chandra447/pi-hermes-memory) 为 Pi 编码代理提供 Hermes 风格的持久记忆与学习循环
+- [pi-autoresearch](https://github.com/davebcn87/pi-autoresearch) 自主实验循环
+- [pi-interactive-shell](https://github.com/nicobailon/pi-interactive-shell) 在可观测的覆盖层中自主控制交互式 CLI
+- [pi-agent-browser-native](https://github.com/fitchmultz/pi-agent-browser-native) 将 agent-browser 作为原生工具开放，用于浏览器自动化
+- [pi-tasks](https://github.com/tintinweb/pi-tasks) 为 Pi 带来 Claude Code 风格的任务跟踪与协调能力
+- [@osolmaz/pi-workflows](https://github.com/osolmaz/pi-workflows) Pi 编程智能体的工作流扩展，以 TypeScript 图编排同一会话中的多步任务，支持结构化输出、人工检查点、暂停恢复、持久状态与终端实时查看
+- [pi-studio](https://github.com/omaclaren/pi-studio) 打开本地双栏（two-pane）浏览器工作区，用于处理提示词、回复、Markdown/LaTeX/HTML 文档、代码文件及其他常见文件类型
+- [pi-permission-system](https://github.com/MasuRii/pi-permission-system) Pi 编码代理的权限执行扩展
+- [tmustier pi-extensions](https://github.com//tmustier/pi-extensions) 一套为 Pi 打造的精致扩展
+- [narumiruna pi-extensions](https://github.com/narumiruna/pi-extensions)
+  - [@narumitw/pi-goal](https://github.com/narumiruna/pi-extensions/tree/HEAD/packages/pi-goal) Pi 编码代理的目标模式
+- [MattDevy pi-extensions](https://github.com/MattDevy/pi-extensions) 一套 pi 扩展，包括 pi-continuous-learning，可持续改善你的 pi 编码代理体验
+  - [pi-simplify](https://github.com/MattDevy/pi-extensions/tree/HEAD/packages/pi-simplify) 用于审查近期变更的代码，提出清晰度、一致性和可维护性方面的改进建议
+- [@vndv/pi-codegraph](https://github.com/vndv/pi-codegraph) 添加 CodeGraph 驱动的代码智能工具的 Pi 扩展
+- [pi-spark](https://github.com/zlliang/pi-spark) 一款打磨你日常体验的 Pi 包
+- [pi-commandcode-provider](https://github.com/patlux/pi-commandcode-provider) pi 的 Command Code API 自定义提供商
+- [pi-opencode-provider](https://github.com/mdsitton/pi-opencode-provider) 适用于 Opencode Zen 和 Opencode Go 的 Pi 提供商
+- [pi-powerline-footer](https://github.com/nicobailon/pi-powerline-footer)  Powerline 风格状态栏扩展
+- [pi-config](https://github.com/HazAT/pi-config) 我的个人 Pi 编码代理配置——技能与扩展
+- [pi-web](https://github.com/agegr/pi-web) Pi 编码代理的 Web UI
+- [oh-my-pi](https://github.com/can1357/oh-my-pi) 终端里的 AI 编码代理
+- [pi-generative-ui](https://github.com/Michaelliv/pi-generative-ui) Claude.ai 的生成式 UI —— 逆向工程重构，适配 Pi 平台。在原生 macOS 窗口中实现可交互的 HTML / SVG 组件
+
+### 工具集
+
+- [pi](https://github.com/badlogic/pi-mono) AI 智能体工具集：编码智能体命令行工具、统一大语言模型 API、终端界面与网页界面库、Slack 机器人、vLLM 部署集群
+
+## Cursor
+
+### 扩展
+
+- [Cursor Plugins](https://github.com/cursor/plugins) Cursor 官方插件规范与插件集合，涵盖开发工具、框架和 SaaS 集成，提供插件创建与校验工具
+
+## CodeWhale
+
+### 官方资源
+
+- [官网](https://codewhale.net/zh)
+- [CodeWhale](https://github.com/Hmbown/CodeWhale)
+
+<span id="skill"></span>
+
+## 开发技能与管理
+
+> [www.skills.sh](https://www.skills.sh)  `skills` 资源库
+
+### 管理与评测
+
+- [skill-distill](https://github.com/sybil-solutions/skill-distill) 将成功的 Claude Code 或 Codex 会话提炼为可复用的 Skill，供开放权重模型复现任务
+- [skills-manager](https://github.com/xingkongliang/skills-manager) 一款轻量桌面应用，可在 Cursor、Claude Code、Codex、Copilot 等 15 余款开发工具间管理、同步和整理 AI 智能体技能
+- [skills](https://github.com/vercel-labs/skills) 开源智能体技能工具 — `npx skills`
+- [find-skills](https://github.com/vercel-labs/skills/tree/main/skills/find-skills) 当用户需要拓展功能时，可从开源生态中检索并安装专用智能体技能
+- [yao-meta-skill](https://github.com/yaojingang/yao-meta-skill) 一套严谨的工程构建、评测、管控与可移植体系，用于打造可复用智能体能力模块
+- [darwin-skill](https://github.com/alchaincyf/darwin-skill) 一个让你的Skill无限进化的系统：评估→改进→测试→保留或回滚
+- [skill-up](https://github.com/alibaba/skill-up) Agent Skill 的评测与演进工具
+- [SkillOpt](https://github.com/microsoft/SkillOpt) 自动优化 AI Agent 提示词/技能文档的开源框架
+
+### 开发技能
+
+- [pstack](https://github.com/backnotprop/pstack) Poteto 在 Cursor 插件库发布的技能集的独立镜像，适配 Codex、Claude Code、Pi 和 OpenCode 等编程智能体，涵盖测试驱动开发、TypeScript 最佳实践、架构设计与代码验证
+- [sorrycc/skills](https://github.com/sorrycc/skills) 通过 Claude Code 插件市场分发的技能合集，包含生成技能脚手架的 create-skill，以及基于现成主题构建前端页面并用浏览器脚本检查交互和界面状态的 frontend-rails
+- [claude-skills](https://github.com/Jeffallan/claude-skills) 面向 Claude Code 的全栈开发技能集，覆盖编程语言、前后端框架、API、测试、DevOps、安全与数据工程，支持按任务激活、多技能协作及 Jira、Confluence 项目工作流集成
+- [threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) 面向 Codex 与 Claude Code 的 Three.js 浏览器游戏开发技能集，覆盖玩法、图形、界面、调试与发布验证，内置项目脚手架和 Playwright 测试模板，并支持可选的 AI 素材生成
+- [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 一项可为多平台专业 UI/UX 设计提供智能设计能力的 AI 技能
+- [handraw-style](https://github.com/yang0/handraw-style) 为 AI 生图提供手绘风格、排版图型与主题色的中英双语提示词技能
+- [gsap-skills](https://github.com/greensock/gsap-skills) GSAP 官方 AI 能力库
+- [taste-skill](https://github.com/Leonxlnx/taste-skill) 赋予 AI 出众的审美水准，避免其生成枯燥、千篇一律的劣质内容
+- [impeccable](https://github.com/pbakaus/impeccable) 让你的 AI 工具更擅长设计的设计语言
+- [emilkowalski skills](https://github.com/emilkowalski/skills)
+- [pi-skills](https://github.com/badlogic/pi-skills) 适用于 pi 编码代理的技能（兼容 Claude Code 和 Codex CLI）
+- [hallmark](https://github.com/Nutlope/hallmark) 确保生成的作品看起来不像是人工智能生成的
+- [pua](https://github.com/tanweai/pua) 用中西大厂 PUA 话术驱动 AI 穷尽所有方案才允许放弃
+- [caveman](https://github.com/JuliusBrussee/caveman) 摒弃废话，以简洁的原始人语风回答问题
+- [ponytail](https://github.com/DietrichGebert/ponytail) 让你的 AI 智能体拥有团队里最懂省力的资深开发思路：最优的代码，是那些你压根不必动手编写的代码
+- [i-have-adhd](https://github.com/ayghri/i-have-adhd) 一个让你的编程 Agent 不再把答案埋起来的技能
+- [Waza](https://github.com/tw93/Waza) 将你已掌握的工程实践习惯，转化为克劳德可执行的能力
+- [Redis Agent Skills](https://github.com/redis/agent-skills) Redis 官方智能体技能集，覆盖数据建模、连接、搜索、安全与可观测性
+- [google skills](https://github.com/google/skills) 适配谷歌产品与技术的智能体技能
+- [ui-skills](https://github.com/ibelick/ui-skills) 设计工程师所需技能
+- [andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) 一份独立的 CLAUDE.md 文件，用于优化 Claude Code 的表现，该文件基于安德烈・卡帕西对大语言模型编码陷阱的观察总结而成
+- [antfu skills](https://github.com/antfu/skills) Anthony Fu 精心整理的智能体技能合集
+
+## 代码理解与上下文
+
+### 规则与上下文
+
+- [backpass](https://github.com/kunchenguid/backpass) 让 AGENTS.md 像神经网络一样迭代
+- [unlazy](https://github.com/Leonxlnx/unlazy) 面向 AI 智能体的任务完成纪律框架，支持可执行门禁核验与可复验交付流程
+- [headroom](https://github.com/chopratejas/headroom) 在数据送入大语言模型前，对工具输出内容、日志、文件以及检索增强文本块进行压缩
+- [context-mode](https://github.com/mksglu/context-mode) 面向 AI 代码智能体的上下文窗口优化；沙箱隔离工具输出内容，上下文占用缩减 98%，适配 15 个开发平台
+- [fast-jev-compaction](https://github.com/tamaratran/fast-jev-compaction) Claude Code 上下文压缩插件，借助 Jev 按调用保留、截断或移除过期工具结果
+- [billion-context](https://github.com/ranxianglei/billion-context) 面向 Claude Code、Codex、OpenCode、Pi 等智能体的上下文压缩插件与代理，通过模型驱动的增量分层摘要管理长会话，支持按需解压、上下文搜索及 Anthropic/OpenAI 协议接入
+- [rtk](https://github.com/rtk-ai/rtk) CLI 代理，将常见开发命令的 LLM Token 消耗降低 60-90%
+- [gpt-5.6-instruct](https://github.com/MDX-Tom/gpt-5.6-instruct) 针对 gpt-5.6 系列的 Codex 破甲提示词与测试包
+- [ruler](https://github.com/intellectronica/ruler) 为所有代码智能体统一应用相同规则
+
+### 代码检索与分析
+
+- [sem](https://github.com/Ataraxy-Labs/sem) 基于 Git 实现实体级差异对比、代码追溯与影响分析；借助 tree-sitter 支持 26 种编程语言，专为代码智能代理打造
+- [semble](https://github.com/MinishLab/semble) 面向智能体的快速精准代码搜索工具
+- [context7](https://context7.com) 面向大语言模型与 AI 代码编辑器的最新代码文档
+- [cocoindex-code](https://github.com/cocoindex-io/cocoindex-code) 轻量级 MCP，让代码即刻生效
+- [serena](https://github.com/oraios/serena) 一款功能强大的**MCP 编程工具包**，提供语义检索与编辑能力——专为智能体打造的集成开发环境（IDE）。
+- [openwiki](https://github.com/langchain-ai/openwiki) 一款命令行工具，用于为代码库编写和维护智能体相关文档
+
+### 知识图谱
+
+- [CodeGraph](https://github.com/colbymchenry/codegraph)
+- [DeepWiki](https://deepwiki.com/) 为代码仓库生成可对话的 AI 文档，用于理解项目结构与实现
+- [Graphify](https://github.com/safishamsi/graphify)
+- [GitNexus](https://github.com/abhigyanpatwari/GitNexus)
+- [Understand-Anything](https://github.com/Lum1104/Understand-Anything)
+- [code-review-graph](https://github.com/tirth8205/code-review-graph)
+- [codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp)
+
+### 持久记忆
+
+- [ai-memory](https://github.com/akitaonrails/ai-memory) 为 AI 编码代理提供跨会话、跨机器的长期记忆与交接
+- [claude-mem](https://github.com/thedotmack/claude-mem) 所有智能体均支持跨会话持久上下文
+- [flowix](https://github.com/text2future/flowix) 本地优先的 Markdown 笔记与 Agent 记忆桌面应用，可把笔记作为 Codex、Claude Code、OpenCode 等工具的上下文
+
+## 设计开发与交付
+
+### 原型与设计
+
+- [open-design](https://github.com/nexu-io/open-design) 本地优先、开源的 Claude Design 替代品
+- [superdesign](https://superdesign.dev) 页面设计
+- [M3E Canvas](https://github.com/lnkiai/m3e-canvas) 在浏览器中拖拽设计 Material 3 Expressive 交互原型，并导出供 AI 编码工具使用的提示词
+- [design](https://github.com/google-labs-code/design.md) 一种用于向智能编码代理描述视觉识别体系的格式规范。DESIGN.md 可为代理提供对设计系统持久化、结构化的理解
+- [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 收录了热门网站设计系统的 DESIGN.md 文件集合，将其放入你的项目中，即可让编码智能体构建匹配的界面
+  - [getdesign.md](https://getdesign.md)
+- [Refero Styles](https://styles.refero.design/) 收录 2,000+ 可供 AI 编码智能体使用的 DESIGN.md 设计系统示例
+- [designlang](https://github.com/Manavarya09/design-extract) 从网页提取设计系统的 CLI 与 MCP 工具，可导出 DTCG 设计令牌、Tailwind 配置、Figma 变量和供 AI 编程助手使用的提示包
+- [img2threejs](https://github.com/img2threejs/img2threejs) 重建参考图像中的物体，生成纯代码、程序化、质量把关、可动画化的 Three.js 模型
+- [scroll-world](https://github.com/oso95/scroll-world) 面向 Claude Code、Codex 等 Agent 的技能，可把品牌生成滚动穿越式 3D 世界落地页
+- [lottie](https://github.com/diffusionstudio/lottie) 借助 Claude Code 或 Codex 生成可直接投入生产使用的 Lottie 动画
+- [html-anything](https://github.com/nexu-io/html-anything) 让本地 Agent 直接写 HTML
+- [dyad](https://github.com/dyad-sh/dyad) 面向高阶用户的本地开源 AI 应用搭建工具
+- [screenshot-to-code](https://github.com/abi/screenshot-to-code) 上传截图，一键转换为规范整洁的代码(HTML/Tailwind/React/Vue)
+- [designprompts](https://www.designprompts.dev) 把这些提示词直接用在任意 AI 助手，几分钟就能做出美观、统一的界面
+- [onlook](https://github.com/onlook-dev/onlook) 面向设计师的 Cursor・一款开源的优先采用人工智能的设计工具・借助人工智能可视化搭建、美化与编辑你的 React 应用
+- [LittleJS-AI](https://github.com/KilledByAPixel/LittleJS-AI)
+- [ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template) 适用于任意网站的逆向工程可复用模板，可借助 Claude Code 将其重建为像素级完美的复刻站点
+- [domscribe](https://github.com/patchorbit/domscribe) 一款像素级转代码的开发工具，可填补运行中的 Web 应用程序与其源代码之间的鸿沟
+- [lovable](https://lovable.dev)
+- [uxbot](https://www.uxbot.cn) 生成网站与App的视觉设计、交互原型及前端代码
+- [v0](https://v0.app)
+
+### 开发工作流
+
+- [Plannotator](https://github.com/backnotprop/plannotator) 面向 Codex、Claude Code、OpenCode 等编程智能体的本地浏览器审阅工具，支持批注计划、规格、Markdown 与 HTML，审查本地代码差异和远程 PR，并将反馈发送给智能体
+- [godogen](https://github.com/htdt/godogen) 面向 Claude Code 与 Codex 的自主游戏开发工作流，支持 Godot、Bevy 和 Babylon.js，从自然语言描述生成游戏与素材，并运行引擎、通过实时画面或录像验证结果
+- [Atlas](https://github.com/pacifio/atlas) 面向编码智能体的本地优先源代码控制工作台，可关联会话、提示词与提交记录
+- [superpowers](https://github.com/obra/superpowers) 一套实用的智能体技能框架与软件开发方法论
+- [Elephant-Goldfish Model (EGM)](https://github.com/google/elephant-goldfish-model) Google 开源的软件设计与审查技能插件，由保留项目上下文的主智能体编写规范，再由独立上下文的子智能体审查假设、架构与实施计划，支持 Claude Code、Codex 和 Antigravity
+- [Spec Kit](https://github.com/github/spec-kit) 用于快速上手规约驱动开发的工具套件
+- [aidlc-workflows](https://github.com/awslabs/aidlc-workflows) 人工智能驱动的生命周期（AI-DLC）自适应工作流程引导规则，适用于人工智能编码代理
+- [gstack](https://github.com/garrytan/gstack) 采用 Garry Tan 原版 Claude Code 配置：6 款定制化工具，分别扮演 CEO、工程经理、发布经理和 QA 工程师角色。
+- [Matt Pocock Skills](https://github.com/mattpocock/skills)
+- [Everything Claude Code](https://github.com/affaan-m/ECC) 智能体性能优化系统
+- [gsd](https://github.com/open-gsd/gsd-core) 一套轻量级的元提示、上下文工程与规范驱动开发系统
+- [agent-skills](https://github.com/addyosmani/agent-skills) 面向 AI 编码智能体的生产级工程能力套件
+- [OpenSpec](https://github.com/Fission-AI/OpenSpec) 面向 AI 代码助手的规约驱动开发
+- [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) 敏捷 AI 驱动开发突破性方法论
+- [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) 面向团队优先的 Claude Code 多智能体编排系统
+- [KiroCrew](https://github.com/kirodotdev/KiroCrew) 持久化的 Kiro 开发工作空间，支持智能体、技能、定时任务与跨会话上下文
+- [compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) 适用于 Claude Code、Codex、Cursor 等工具的官方复合工程插件
+- [herdr-annotate](https://github.com/plannotator/herdr-annotate) 在 Herdr 中批注终端文本、文档与智能体回复，并将反馈直接发送给智能体
+- [humanlayer](https://github.com/humanlayer/humanlayer) 让 AI 编码智能体在复杂代码库中解决疑难问题的最优方案
+- [teamai-cli](https://github.com/Tencent/teamai-cli) 由 Git 驱动团队 AI 协作
+- [planning-with-files](https://github.com/OthmanAdi/planning-with-files) 面向 AI 编码代理和长期运行代理任务的持久化文件规划
+- [agent-scripts](https://github.com/steipete/agent-scripts) 各仓库共用的智能代理脚本
+- [symphony](https://github.com/openai/symphony) 将项目工作转化为独立、自主的执行任务流，让团队能够**管理工作**，而非监督代码智能体
+- [sandbox-agent](https://github.com/rivet-dev/sandbox-agent) 在沙箱中运行代码智能体，通过 HTTP 进行控制。支持 Claude Code、Codex、OpenCode 和 Amp。
+- [routa](https://github.com/phodal/routa) 解析用户意图为结构化规范，通过 MCP/ACP/A2A 协议进行路由调度，支持 Claude Code/OpenCode/Gemini 并提供统一上下文。
+
+### 代码审查与测试
+
+- [no-mistakes](https://github.com/kunchenguid/no-mistakes) 干掉所有 slop，开出干净的 PR
+- [improve](https://github.com/shadcn/improve) 使用你性能最强的大模型审计代码库，并生成可交由轻量化低成本模型执行的处理方案
+- [open-code-review](https://github.com/alibaba/open-code-review) AI 驱动的代码审查 CLI 工具
+- [Archon](https://github.com/coleam00/Archon) 首款面向 AI 编程的开源测试构建工具，让 AI 编码结果可确定、可复现
+- [expect](https://github.com/millionco/expect) 让智能体在真实浏览器中测试你的代码
+
+### 图示与技术文档
+
+- [visual-explainer](https://github.com/nicobailon/visual-explainer) 将架构说明、代码差异审查、计划评估与项目回顾生成独立 HTML 页面或幻灯片的智能体技能，支持图示、数据表格、明暗主题及 Claude Code、Codex、Pi 等工具
+- [diagram-design](https://github.com/cathrynlavery/diagram-design) 面向 Claude Code、Codex、Pi 等 AI 编程助手的图示设计 Skill，支持生成符合品牌风格的架构图、流程图等 HTML + SVG 图示
+- [fireworks-tech-graph](https://github.com/yizhiyanhua-ai/fireworks-tech-graph) 基于自然语言生成可投入生产使用的高品质 SVG、PNG 技术示意图
+- [Archify](https://github.com/tt-a1i/archify) 为 AI 智能体生成可验证的交互式架构、流程、时序、数据流与生命周期图
+
+## 会话管理与成本
+
+### 会话与工作区
+
+- [Zeron](https://github.com/zeronsh/zeron) 本地优先的编程智能体管理客户端，统一控制 Claude Code、Codex、Cursor、Pi 等工具，提供 macOS、Windows 与 Linux 桌面端及 Linux 无头服务，可选登录以跨设备跟进和操作会话
+- [Happier](https://github.com/happier-dev/happier) 可自托管的跨设备编程智能体客户端与编排工作区，通过桌面、Web 和移动端管理 Claude Code、Codex、OpenCode、Pi 等会话，支持并行任务、远程审批、代码审查与会话内容端到端加密
+- [worktrunk](https://github.com/max-sixty/worktrunk) 一款用于管理 Git 工作树的命令行工具，专为并行 AI 智能体工作流打造
+- [herdr](https://github.com/ogulcancelik/herdr) 运行在终端中的智能体多路复用器
+- [Omnigent](https://github.com/omnigent-ai/omnigent) 跨智能体运行框架的统一编排工作区，可组合 Claude Code、Codex、Cursor、Pi 与自定义智能体，支持跨设备会话同步、实时协作、云沙箱及工具权限与审批策略
+- [multica](https://github.com/multica-ai/multica) 可自托管的编码智能体协作工作区，将 Claude Code、Codex 等 CLI 与人类成员纳入同一任务看板，支持任务分派、进度与阻塞追踪、执行日志、人工审查及技能复用
+- [buzz](https://github.com/block/buzz) 人机协作的工作空间
+- [cmux](https://github.com/manaflow-ai/cmux) 基于 Ghostty 的 macOS 终端，带有垂直标签页和为 AI 编程代理设计的通知系统
+- [cc-switch](https://github.com/farion1231/cc-switch) Claude Code、Claude Desktop、Codex、Gemini CLI、OpenCode、OpenClaw 和 Hermes Agent 的全方位管理工具
+- [warp](https://github.com/warpdotdev/warp) 源自终端的智能体开发环境
+- [Harp](https://github.com/dominikmartn/harp) 基于 Warp 的非官方 macOS 终端分支，面向并行运行的 Claude Code 与 Codex 智能体，提供侧栏会话分组、运行与待处理状态、用量窗口显示及可选的 tmux 同步
+- [cc-connect](https://github.com/chenhg5/cc-connect) 打通本地 AI 编程智能体（Claude Code、Cursor、Gemini 命令行工具、Codex）与各类消息平台（飞书、钉钉、Slack、电报、Discord、LINE、企业微信）
+- [orca](https://github.com/stablyai/orca) Orca 是面向多并行智能体集群的开发环境。你可使用自有订阅运行任意代码智能体，支持桌面端与移动端使用。
+- [Superset](https://github.com/superset-sh/superset) 在隔离 Git 工作树中并行编排 100+ 命令行编程智能体的桌面 IDE
+- [lazycodex](https://github.com/code-yeongyu/lazycodex) 专为复杂代码库打造的独家智能代理运行框架。在 Codex 内集成项目记忆、任务规划、执行流程与结果核验完成能力。
+- [munder-difflin](https://github.com/HarnessMD/munder-difflin) 本地多智能体桌面工作区，将 Claude Code、Codex、Gemini CLI、Pi 等命令行智能体组织为可视化办公室，支持任务路由、智能体通信与长期记忆，可使用现有订阅或自有模型
+- [pixel-agents](https://github.com/pixel-agents-hq/pixel-agents) 将终端中的 AI coding agent 可视化编排为像素办公室的本地工具，支持 VS Code 插件与独立 CLI
+- [paseo](https://github.com/getpaseo/paseo) 从桌面和移动端编排多个编码代理
+- [Ovis](https://github.com/devswha/ovis) herdr 的浏览器与手机客户端，支持查看和回复 Claude Code、Codex 等智能体会话、切换实时终端、通过 SSH 接入远程电脑及接收推送通知
+- [vibe-kanban](https://github.com/BloopAI/vibe-kanban) 充分释放 Claude Code、Codex 及各类代码智能体十倍效能
+- [hive](https://github.com/morapelker/hive) 项目 / 工作树管理器，与 AI 智能体深度集成，以提升工作效率并高效处理多任务
+- [neovate-desktop](https://github.com/neovateai/neovate-desktop) 一款面向 Claude Code 的原生桌面应用
+- [claudecodeui](https://github.com/siteboon/claudecodeui) 借助 CloudCLI（又名 Claude Code UI），您可以在移动端和网页端使用 Claude Code、Cursor CLI 或 Codex。CloudCLI 是一款免费开源的网页用户界面 / 图形界面，可帮助您远程管理 Claude Code 会话和项目
+- [Aperant](https://github.com/AndyMik90/Aperant) 自主多会话 AI 编程
+- [t3code](https://github.com/pingdotgg/t3code) 面向本机 Coding Agent 的控制台，支持移动端、Web 和桌面端控制 Claude Code、Codex、Cursor、OpenCode 等工具
+
+### 会话与用量
+
+- [ccusage](https://github.com/ccusage/ccusage) 从代码智能体命令行工具读取本地使用数据，并生成日、周、月以及会话维度的统计报告
+- [abtop](https://github.com/graykode/abtop) 类似 htop，但专为 AI 编码智能体打造。可实时监控 Claude Code、Codex CLI 会话、Token 消耗、上下文窗口、速率限制及端口状态
+- [ping-island](https://github.com/erha19/ping-island) MacOS 菜单栏应用，以灵动岛风格集中监控多个 AI 编程助手的会话，支持审批、追问和窗口跳转
+- [codexbar](https://github.com/steipete/codexbar) Token 使用量统计
+- [tokscale](https://github.com/junhoyeo/tokscale) 一款 CLI 工具，用于追踪来自 OpenCode、Claude Code、🦞OpenClaw、Pi、Codex、Gemini、Cursor、AmpCode、Factory Droid、Kimi 等的 Token 使用量
+- [CodeBurn](https://github.com/getagentseal/codeburn) 本地分析 41 种 AI 编码工具的 Token 用量与成本，支持按模型、项目和任务统计
+
+## 学习与方法
+
+- [ai-guide](https://github.com/liyupi/ai-guide) 程序员鱼皮的 AI 资源大全与 Vibe Coding 零基础教程，涵盖工具、提示词、AI 编程、Agent、RAG、MCP 和变现指南
+- [harness-engineering](https://github.com/deusyu/harness-engineering) Harness Engineering 学习指南 — 从概念理解到独立实践的深度学习档案
+- [dictionary-of-ai-coding](https://github.com/mattpocock/dictionary-of-ai-coding) AI 编程术语，通俗解读
+- [learn-claude-code](https://github.com/shareAI-lab/learn-claude-code) 从零构建的极简类 Claude Code 智能体
+- [pi-from-scratch](https://github.com/SaladDay/pi-from-scratch) 用约 600 行 TypeScript 从零实现可读写文件、执行命令的迷你 Pi 编程智能体
+- [claude-code-infrastructure-showcase](https://github.com/diet103/claude-code-infrastructure-showcase) 我的 Claude Code 基础设施示例，包含技能自动激活、钩子与智能体功能
+- [learn-harness-engineering](https://github.com/walkinglabs/learn-harness-engineering) Harness 工程零基础入门教程，从零到一

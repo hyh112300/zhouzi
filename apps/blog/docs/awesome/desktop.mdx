@@ -1,0 +1,289 @@
+# 桌面开发与应用
+
+[应用开发](#应用开发)收录桌面框架、插件与打包工具；[应用与工具](#应用与工具)按用途收录可直接使用的软件。终端与数据库客户端见[运维](/awesome/ops)，代码编辑器见 [IDE](/awesome/ide)。
+
+**按需查找**
+
+| 想找什么 | 直接前往 |
+| --- | --- |
+| 开发桌面应用 | [应用开发](#应用开发) · [跨平台框架](#跨平台框架) |
+| Electron、Tauri 与 Electrobun | [Electron](#electron) · [Tauri](#tauri) · [Electrobun](#electrobun) |
+| 打包发布、系统集成与扩展 | [打包与构建](#打包与构建) · [系统集成](#系统集成) · [扩展开发](#扩展开发) |
+| 截屏录制与媒体处理 | [截屏与录制](#截屏与录制) · [媒体处理](#媒体处理) |
+| 系统、窗口、输入与办公 | [系统管理](#系统管理) · [输入与窗口](#输入与窗口) · [办公自动化](#办公自动化) |
+| 开发辅助、远程与文件传输 | [开发辅助](#开发辅助) · [远程控制](#远程控制) · [文件传输](#文件传输) |
+| 阅读、播放、三维与游戏 | [文档与阅读](#文档与阅读) · [媒体播放](#媒体播放) · [三维建模](#三维建模) · [游戏](#游戏) |
+| 移动设备工具 | [移动设备](#移动设备) |
+
+## 应用开发
+
+### 系统集成
+
+- [libimobiledevice](https://github.com/libimobiledevice/libimobiledevice) 一款用于与 iOS 设备通信的跨平台协议库
+- [Sparkle](https://github.com/sparkle-project/Sparkle) MacOS 的软件更新框架
+
+### Electron
+
+#### 官方资源
+
+- [官网](https://www.electronjs.org/zh/)
+- [electron](https://github.com/electron/electron) electron 仓库
+- [awesome-electron](https://github.com/sindresorhus/awesome-electron) Electron 应用、模板、工具与学习资源精选
+
+#### 项目模板
+
+- [electron-react-boilerplate](https://github.com/electron-react-boilerplate/electron-react-boilerplate)
+- [electron-react-app](https://github.com/guasam/electron-react-app)
+- [electron-shadcn](https://github.com/LuanRoger/electron-shadcn) Electron Forge 结合 shadcn-ui（基于 Vite + TypeScript）
+- [vite-electron-builder](https://github.com/cawa-93/vite-electron-builder)
+- [electron-vite-monorepo](https://github.com/buqiyuan/electron-vite-monorepo) 基于 pnpm、Vue、Vite 构建的 Electron Turborepo 单体仓库脚手架
+- [fast-vite-electron](https://github.com/ArcherGu/fast-vite-electron) 基于 Vite + Electron 搭配 Rolldown，速度超快
+- [reactronite](https://github.com/flaviodelgrosso/reactronite) 一款功能完备、现代化的 Electron 开发模板，用于开发跨平台桌面应用程序
+
+#### 调试与监控
+
+- [electron-unhandled](https://github.com/sindresorhus/electron-unhandled) 捕获 Electron 应用中未处理的错误与 Promise 拒绝异常
+- [@electron/devtron](https://github.com/electron/devtron) 一款 Electron 开发者工具扩展
+- [electron-devtools-installer](https://github.com/MarshallOfSound/electron-devtools-installer) 一种将 Chrome 开发者工具扩展集成到 Electron 中的简便方法
+- [electron-debug](https://github.com/sindresorhus/electron-debug) 为你的 Electron 应用增添实用的调试功能
+- [electron-log](https://github.com/megahertz/electron-log) 适用于 Electron / Node.js/ NW.js 应用的简易日志模块
+- [@sentry/electron](https://github.com/getsentry/sentry-electron) 面向 Electron 应用的 Sentry 错误监控 SDK
+- [@arms/rum-electron](https://npmx.dev/package/@arms/rum-electron) 阿里云 ARMS 的 Electron 真实用户监控 SDK，自动采集崩溃、异常、性能与页面指标
+- [electronmon](https://github.com/catdad/electronmon) 借助简易工具运行、监听并重启 Electron 应用
+- [debugtron](https://github.com/pd4d10/debugtron) 对线上环境中的 Electron 应用进行调试
+- [@electron/fiddle-core](https://github.com/electron/fiddle-core)  可在任意环境、任意版本的 Electron 中运行调试代码片段
+
+#### 构建与发布
+
+- [@electron/get](https://github.com/electron/get) 下载 Electron 发行版制品
+- [update-electron-app](https://github.com/electron/update-electron-app) 自动更新
+- [@electron/rebuild](https://github.com/electron/rebuild) 用于根据当前已安装的 Electron 版本，重新编译原生 Node.js 模块的软件包
+- [electron-updater](https://github.com/electron-userland/electron-builder/tree/master/packages/electron-updater) 自动更新
+- [@electron/osx-sign](https://github.com/electron/osx-sign) 为 macOS 平台的 Electron 应用进行代码签名
+- [@electron/notarize](https://github.com/electron/notarize) 为你的 macOS 版 Electron 应用进行公证
+- [@electron/fuses](https://github.com/electron/fuses) 切换 Electron 安全熔断配置，自定义已打包的 Electron 应用程序
+- [electron-squirrel-startup](https://github.com/mongodb-js/electron-squirrel-startup) 适用于 Electron 应用的 Squirrel.Windows 默认事件处理器
+- [electron-icon-builder](https://github.com/safu9/electron-icon-builder) 一款图标生成工具，用于生成 Electron 打包所需的全部图标文件
+- [electron-builder](https://github.com/electron-userland/electron-builder) 一套一站式解决方案，可打包并构建出可直接分发的 Electron 应用，且开箱即支持自动更新功能
+- [forge](https://github.com/electron/forge) 一套用于打包与发布 Electron 应用的完整工具
+- [@electron/packager](https://github.com/electron/packager) 通过 JavaScript 代码或命令行工具，自定义并打包 Electron 应用
+
+#### 界面与窗口
+
+- [custom-electron-titlebar](https://github.com/AlexTorresDev/custom-electron-titlebar) 借鉴 VS Code 风格的自定义 Electron 标题栏
+- [@electron-uikit/core](https://github.com/alex8088/electron-uikit/tree/main/packages/core) Electron UI 工具包核心。提供用于主进程与渲染进程间通信的 UI 工具包 API
+- [@electron-uikit/contextmenu](https://github.com/alex8088/electron-uikit/tree/main/packages/contextmenu) 右键菜单
+- [electron-context-menu](https://github.com/sindresorhus/electron-context-menu) 右键菜单
+- [@electron-uikit/notification](https://github.com/alex8088/electron-uikit/tree/main/packages/notification) 通知组件
+- [@electron-uikit/toast](https://github.com/alex8088/electron-uikit/tree/main/packages/toast) 轻提示组件
+- [@electron-uikit/titlebar](https://github.com/alex8088/electron-uikit/tree/main/packages/titlebar) 适用于 Electron 应用的标题栏网页组件
+- [electron-liquid-glass](https://github.com/Meridius-Labs/electron-liquid-glass) 适用于 Apple 液态玻璃效果的 Electron 绑定接口
+- [electron-localshortcut](https://github.com/parro-it/electron-localshortcut) 无需借助菜单，直接为浏览器窗口实例添加本地键盘快捷键
+- [menubar](https://github.com/max-mapper/menubar) 用 Electron 快速开发**菜单栏桌面应用**的高阶方案
+- [electron-window-state](https://github.com/mawie81/electron-window-state) 用于保存和恢复 Electron 应用窗口大小与位置的库
+
+#### 运行时与系统集成
+
+- [@electron/remote](https://github.com/electron/remote) 在 Electron 中，将主进程的 JavaScript 对象桥接到渲染进程
+- [electron-serve](https://github.com/sindresorhus/electron-serve) Electron 应用的静态文件服务
+- [doubleshot](https://github.com/Doubleshotjs/doubleshot) 拆分式 Node 后端与 Electron 主进程
+- [@electron-toolkit/preload](https://github.com/alex8088/electron-toolkit/tree/HEAD/packages/preload)
+- [@electron-toolkit/utils](https://github.com/alex8088/electron-toolkit/tree/HEAD/packages/utils)
+- [@ghostery/adblocker-electron](https://github.com/ghostery/adblocker/tree/master/packages/adblocker-electron) 广告拦截器
+  - [@ghostery/adblocker-electron-preload](https://github.com/ghostery/adblocker/tree/HEAD/packages/adblocker-electron-preload)
+- [electron-is](https://github.com/delvedor/electron-is) 一款面向 Electron 的判断工具库
+
+#### 数据与配置
+
+- [electron-store](https://github.com/sindresorhus/electron-store) 为你的 Electron 应用或模块提供简易数据持久化方案
+- [electron-settings](https://github.com/nathanbuchar/electron-settings) 一款适用于 Electron 的轻量持久化用户配置框架
+
+### Tauri
+
+> [awesome-tauri](https://github.com/tauri-apps/awesome-tauri)
+
+- [官网](https://tauri.app/zh-cn/)
+- [tauri](https://github.com/tauri-apps/tauri) tauri 仓库
+
+#### WebView 与插件
+
+- [wry](https://github.com/tauri-apps/wry) 基于 Rust 的跨平台 WebView 库
+- [tauri-plugin-device-info](https://github.com/edisdev/tauri-plugin-device-info) 读取电池、网络、存储、显示与设备信息的跨平台 Tauri 插件
+
+#### 项目模板
+
+- [create-tauri-react](https://github.com/MrLightful/create-tauri-react) 基于 Vite、React、TypeScript 与 Tailwind CSS 的 Tauri 应用模板
+
+### Electrobun
+
+- [官网](https://blackboard.sh/electrobun/docs/)
+- [electrobun](https://github.com/blackboardsh/electrobun) electrobun 仓库
+
+### 打包与构建
+
+- [Pake](https://github.com/tw93/Pake) 一条命令即可将任意网页转为桌面应用
+- [PakePlus](https://github.com/Sjj1024/PakePlus) 打包网页/Vue/React项目为桌面/手机应用
+
+### 跨平台框架
+
+- [Exact](https://github.com/expo/exact) Expo 的跨平台应用运行时，以声明式 Contract 描述界面、以 TypeScript 或 Rust 编写数据逻辑，支持 Web、macOS、iOS 与 Linux，并提供跨平台自动化交互和测试工具，API 尚未稳定
+- [zero-native](https://github.com/vercel-labs/zero-native) 使用 Zig 与网页 UI 开发桌面及移动端应用
+- [wails](https://github.com/wailsapp/wails) 使用 Go 构建精美应用程序
+- [@snap/valdi](https://github.com/Snapchat/Valdi) 用 TypeScript 编写界面并编译为 iOS、Android 与 macOS 原生视图
+- [slint-ui](https://github.com/slint-ui/slint) 面向 Rust、C++、JavaScript 与 Python 的声明式原生 GUI 工具包，支持桌面、移动端与嵌入式设备
+- [@pocketjs/cli](https://www.npmjs.com/package/@pocketjs/cli) 使用 TypeScript、Solid、Vue Vapor 或 Octane 编写跨平台原生界面，运行时以 QuickJS 与 Rust 直接布局和绘制像素，支持桌面、掌机与嵌入式设备
+
+### 扩展开发
+
+- [raycast](https://github.com/raycast/extensions) 扩展 Raycast 所需的一切
+
+## 应用与工具
+
+### 截屏与录制
+
+- [Tendedero](https://github.com/alejandrobujan/tendedero) 原生 macOS 截图与录屏管理工具，将截图、录屏及复制的图片悬挂在屏幕顶部，支持快速复制、标注、预览与拖拽分享
+- [wl-screenrec](https://github.com/rosalyntg/wl-screenrec) 面向 wlroots 系 Wayland 合成器的高性能录屏工具，支持硬件编码
+- [macshot](https://github.com/sw33tLie/macshot) 功能齐全的原生 macOS 截屏录屏工具：支持标注批注、自动脱敏隐私信息、GIF 录制、OCR 图文识别 + 翻译、长滚屏截取、图片美化等诸多功能
+- [HushSnap](https://github.com/tcita/HushSnap) Windows 本地截屏与离线 OCR 工具，支持标注、脱敏和置顶
+- [Kiri](https://github.com/yuxino/Kiri) 跨平台本地截图、录屏与 OCR 工具，支持标注、二维码识别、GIF/MP4 导出和素材管理
+- [Snapzy](https://github.com/duongductrong/Snapzy) 一款开源原生 macOS 截图与录屏应用，可平替 CleanShot X。
+- [ScreenToGif](https://github.com/NickeManarin/ScreenToGif) 🎬 ScreenToGif 可让你录制屏幕上选定区域的内容，进行编辑后保存为 GIF 或视频格式。
+- [Cap](https://github.com/CapSoftware/Cap) 开源版 Loom 替代工具，可录制精美且支持分享的屏幕视频
+- [openscreen](https://github.com/siddharthvaddem/openscreen) 免费创建精美演示视频。开源、无订阅、无水印，且可免费用于商业用途，是 Screen Studio 的替代方案
+- [Recordly](https://github.com/webadderall/Recordly) 这是一款免费开源的 Screen Studio 替代软件，可为你的屏幕录制添加自动缩放、鼠标动画等功能。它基于 OpenScreen 进行了深度修改。
+- [eSearch](https://github.com/xushengfeng/eSearch) 截屏 离线OCR 搜索翻译 以图搜图 贴图 录屏 万向滚动截屏 屏幕翻译
+
+### 系统管理
+
+- [Aerial](https://github.com/pengchujin/aerial-tv) 面向 Android 电视、盒子与投影仪的开源 tvOS 风格启动器，提供无广告应用桌面、应用与信号源管理、手机扫码整理及航拍屏保，支持免 Root 安装与恢复原桌面
+- [cleanyourtv](https://github.com/Gathin23/cleanyourtv) 面向 Android TV 与 Google TV 的精简与桌面定制方案，借助 AI 编程助手通过 Wi-Fi ADB 备份配置、禁用预装广告与遥测服务，并安装 Apple TV 风格启动器，提供恢复脚本，无需 Root
+- [Bulk Crap Uninstaller](https://github.com/BCUninstaller/Bulk-Crap-Uninstaller) Windows 批量卸载工具，支持清理残留、识别孤立应用，并兼容 Microsoft Store、Steam 与多种卸载器
+- [disktree](https://github.com/tobi/disktree) 通过矩形式树图定位磁盘占用，支持审阅后移至回收站或永久删除的跨平台桌面工具
+- [MangoDisk](https://github.com/harry0703/MangoDisk) 面向 macOS、Windows 与 Linux 的开源磁盘清理与空间分析工具，支持缓存、大文件与重复文件清理、应用卸载、启动项管理及系统维护
+- [Czkawka / Krokiet](https://github.com/qarmin/czkawka) 基于 Rust 的跨平台文件去重与清理工具，支持重复文件、相似图片与视频、空目录、大文件、无效符号链接和损坏文件检测，提供 CLI；图形界面推荐 Krokiet，旧 Czkawka GTK 前端止于 12.0 版
+- [Homebrew](https://github.com/Homebrew/brew) MacOS 包管理器
+- [BrewUI](https://github.com/Homebrew/brewui) Homebrew 官方 macOS 图形界面，用于发现、安装、更新和管理软件包
+- [KeepingYouAwake](https://github.com/newmarcel/KeepingYouAwake) 防止你的 Mac 进入休眠状态
+- [vorssaint-utils](https://github.com/vorssaintapp/vorssaint-utils) macOS 菜单栏工具包
+- [Mole](https://github.com/tw93/Mole) 从终端清理、卸载、分析、优化和监控您的 Mac
+- [WailBrew](https://github.com/wickenico/WailBrew) 基于 Go、Wails 和 React 开发的极简风格 Homebrew 图形界面工具。
+- [Thaw](https://github.com/stonerl/Thaw) MacOS 26 菜单栏管理器
+- [OpenLogi](https://github.com/AprilNEA/OpenLogi) 基于 Rust 的本地优先 Logitech Options+ 替代品，支持 macOS、Linux 与 Windows，提供按键映射、DPI 与 SmartShift 调节、应用配置切换及摄像头控制
+- [gpu-unlock](https://github.com/Zagitta/gpu-unlock) 面向部分 NVIDIA Ampere GeForce RTX 30 系显卡的 Linux 内核模块，在 NVIDIA 驱动加载前解除 FP16/BF16 矩阵运算指令发射速率限制，无需修改 NVIDIA 驱动，具体收益取决于显卡型号与负载
+- [apkeep](https://github.com/EFForg/apkeep) 一款用于从多种来源下载 APK 文件的命令行工具
+- [omarchy](https://github.com/basecamp/omarchy) 美观、现代、理念鲜明的 Linux 系统
+- [WeChatDataAnalysis](https://github.com/LifeArchiveProject/WeChatDataAnalysis) 微信 4.x 数据解密与分析桌面工具，支持聊天记录、朋友圈等内容的查询、导出与年度总结
+
+### 沟通与社交
+
+- [Caprine](https://github.com/sindresorhus/caprine) 注重隐私的跨平台 Facebook Messenger 桌面客户端
+
+### 办公自动化
+
+- [hammerspoon](https://github.com/Hammerspoon/hammerspoon) 极其强大的 MacOS 桌面自动化工具，使用 Lua 语言驱动
+- [TaskTick](https://github.com/lifedever/TaskTick) 一款原生 macOS 定时任务管理应用
+- [Google Workspace Cli](https://github.com/googleworkspace/cli) Google Workspace 命令行工具 —— 一款可操作云盘、邮箱、日历、表格、文档、聊天、管理后台等多款服务的命令行程序。基于谷歌发现服务动态构建，内置 AI 智能代理能力
+- [AiToEarn](https://github.com/yikart/AiToEarn) 全平台一键分发
+- [WeChatBridge](https://github.com/freestylefly/WeChatBridge) 原生 macOS 工具，将微信聊天记录转发至 AI Agent 或归档到 Obsidian
+- [dingtalk-workspace-cli](https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli) 钉钉工作台是钉钉官方开源的跨平台命令行工具。它将钉钉全套产品能力整合至统一套件，同时适配人工操作与 AI 智能体使用场景
+- [@larksuite/cli](https://github.com/larksuite/cli) 飞书官方 CLI 工具
+
+### 输入与窗口
+
+- [Hex](https://github.com/anomalyco/hex) 支持 macOS、Windows 与 Linux 的本地语音听写工具，按住快捷键说话后将转写文本粘贴到当前应用，首次下载语音模型后在设备端完成识别
+- [Magpie](https://github.com/Blinue/Magpie) Windows 10/11 通用窗口缩放工具，提供 Anime4K、FSR、CRT 等算法与滤镜，支持全屏和窗口模式
+- [niri](https://github.com/niri-wm/niri) 可滚动平铺窗口的 Wayland 合成器，提供动态工作区与多显示器独立窗口布局
+- [Sway](https://github.com/swaywm/sway) 与 i3 配置兼容的 Wayland 合成器与平铺窗口管理器
+- [alt-tab-macos](https://github.com/lwouis/alt-tab-macos) MacOS 上的 Windows 风格 Alt-Tab 切换
+- [Karabiner-Elements](https://github.com/pqrs-org/Karabiner-Elements) MacOS 键盘自定义工具
+  - [GokuRakuJoudo](https://github.com/yqrashawn/GokuRakuJoudo) 轻松配置 Karabiner
+- [KeyCastr](https://github.com/keycastr/keycastr) 按键可视化工具
+- [Thor](https://github.com/gbammc/Thor) 使用快捷键切换应用
+- [Deck](https://github.com/yuzeguitarist/Deck) MacOS 剪贴板管理的开源桌面应用
+- [espanso](https://github.com/espanso/espanso) 跨平台文本快捷扩展工具
+- [daktilo](https://github.com/orhun/daktilo) 把你的键盘变成一台复古打字机
+- [Wox](https://github.com/Wox-launcher/Wox) 跨平台启动器
+- [Tinycast](https://github.com/abue-ammar/tinycast) 原生 macOS 启动器，提供全局快捷键、剪贴板历史与窗口管理
+- [SuperCmd](https://github.com/SuperCmdLabs/SuperCmd) 强大的 macOS 启动器
+
+### 开发辅助
+
+- [PlotJuggler](https://github.com/PlotJuggler/PlotJuggler) 开源多模态时间序列可视化工具，可交互分析录制或实时数据
+- [GitUp](https://github.com/git-up/GitUp) Git 操作终端
+- [gitify](https://github.com/gitify-app/gitify) 菜单栏显示 Git 通知
+- [massCode](https://github.com/massCodeIO/massCode) 一款面向开发者的免费开源代码片段管理器
+
+### 媒体播放
+
+- [HGhub](https://github.com/Minireel/HGhub) 基于 Rust 与 Tauri 2 的黄果短剧第三方客户端，支持 Windows、macOS 和 Android，提供竖屏播放、搜索与本地收藏，采用 PolyForm Noncommercial 非商业许可
+- [iina](https://github.com/iina/iina) 适用于 macOS 的现代视频播放器
+- [mpv](https://github.com/mpv-player/mpv) 命令行媒体播放器
+- [zyfun](https://github.com/Hiram-Wong/zyfun) 跨平台桌面端视频资源播放器,免费高颜值
+- [pear-desktop](https://github.com/pear-devs/pear-desktop) 音乐播放器扩展插件
+- [DTV](https://github.com/chen-zeong/DTV) 抖音、b站、斗鱼、虎牙跨平台轻量化桌面客户端
+
+### 远程控制
+
+- [voxl](https://github.com/tembo/voxl) Rust 编写的浏览器远程桌面工具，通过 WebSocket 传输 H.264 并用 WebCodecs 解码，支持 Linux X11、macOS 和 Windows 桌面串流，以及远程输入、剪贴板、音频和文件传输
+- [rustdesk](https://github.com/rustdesk/rustdesk) 一款可自建托管的开源远程桌面应用
+- [scrcpy](https://github.com/Genymobile/scrcpy) 显示并控制你的安卓设备
+- [deskreen](https://github.com/pavlobu/deskreen) 将任意带有网页浏览器的设备变成电脑的副屏
+
+### 游戏
+
+- [Mindustry](https://github.com/Anuken/Mindustry) Java 编写的自动化塔防与即时战略游戏，结合资源生产、物流运输与基地防御，支持 Windows、macOS、Linux 和 Android，并提供独立服务端
+- [PlayCover](https://github.com/PlayCover/PlayCover) 在 Apple Silicon Mac 上运行 iOS 应用与游戏的开源工具，支持鼠标、键盘、手柄及自定义触控按键映射
+- [AnyPS5](https://github.com/boykopovar/AnyPS5) 实验性的 PS5 可执行文件移植工具，通过重链接转换为 Linux 或 Windows 原生格式，并提供系统 PRX 库实现与 SPIR-V 着色器重编译，游戏兼容性仍在完善
+- [arnis](https://github.com/louis-e/arnis) 在《我的世界》中高度精细地生成现实世界中的任意地点
+
+### 三维建模
+
+- [SolidCraft](https://github.com/tangency-labs/solidcraft) Rust 构建的开源参数化 3D CAD 应用，支持桌面与浏览器运行，提供约束草图、可编辑特征时间线、STEP/STL 等格式导出及内置 MCP 自动化建模
+- [OpenSCAD](https://github.com/openscad/openscad) 面向程序员的开源脚本式实体 3D CAD 建模软件
+
+### 文件传输
+
+- [Plexo](https://github.com/anmolkapil/plexo) 跨平台下载管理器，聚合多个独立网络连接进行并行下载，支持直链、磁力链接与种子文件、断点续传、浏览器集成、分网络限速及下载调度
+- [localsend](https://github.com/localsend/localsend) 一款**开源、跨平台**的 AirDrop 替代工具
+- [Lynavo Drive](https://github.com/Lynavo/lynavo-drive) 手机到桌面的局域网增量媒体同步工具，支持 iOS、Android、macOS 与 Windows
+- [motrix-next](https://github.com/AnInsomniacy/motrix-next) 一款功能完备的下载管理器
+- [decimen-optical-transfer](https://github.com/bashalarmistalt/decimen-optical-transfer) 仅凭一块屏幕和一枚摄像头，即可在两台设备之间传输文件
+
+### 媒体处理
+
+- [Natron](https://github.com/NatronGitHub/Natron) 开源节点式视频合成与视觉特效工具，支持 Linux、macOS 和 Windows，提供 32 位浮点线性色彩处理、OpenColorIO 色彩管理、OpenFX 插件及无界面渲染
+- [PhotoCraft](https://github.com/storytold/photocraft) 纯 Rust 的开源 Photoshop 重实现，支持图层、蒙版、调整层、PSD/PSB 读写和 GPU 合成，并提供 CLI 与 MCP
+- [LightCraft](https://github.com/storytold/lightcraft) 纯 Rust 的开源 Lightroom 重实现，提供照片图库、RAW 无损编辑、调色、局部蒙版，并支持 CLI 与 MCP
+- [FilmCraft](https://github.com/storytold/filmcraft) 纯 Rust 的开源 Premiere Pro 重实现，提供多轨剪辑、调色、音频、字幕、导出与格式互操作，支持 macOS、Windows、Linux 和 WebAssembly
+- [Compositor](https://github.com/robbietilton/Compositor) 面向 macOS 的开源图像编辑器，提供图层、蒙版、选区与非破坏性变换
+- [ntsc-rs](https://github.com/ntsc-rs/ntsc-rs) 免费开源的 VHS 复古录像带特效，提供独立程序以及插件版本（支持 After Effects、Premiere 和 OpenFX）
+- [gyroflow](https://github.com/gyroflow/gyroflow) 利用陀螺仪数据实现视频防抖
+- [imagekit](https://github.com/hzbd/imagekit) 批量图片处理的命令行工具
+- [pastel](https://github.com/sharkdp/pastel) 一款用于生成、分析、转换和处理颜色的命令行工具
+- [HandBrake](https://github.com/HandBrake/HandBrake) 开源视频转码器
+- [subtitleedit](https://github.com/SubtitleEdit/subtitleedit) 字幕编辑器
+- [caesium-image-compressor](https://github.com/Lymphatus/caesium-image-compressor) Caesium 是一款图片压缩软件，可帮助你存储、发送和分享数码照片，支持 JPG、PNG、WebP 及 TIFF 格式。它能在保留图像整体质量的前提下，快速减小文件大小（如需，也可同时降低分辨率）。
+- [PhotoGIMP](https://github.com/Diolinux/PhotoGIMP) 适配 Photoshop 用户的 GIMP 3 及以上版本补丁
+- [Lap](https://github.com/julyx10/lap) 本地优先的跨平台照片管理器，支持离线浏览与本地 AI 搜索
+- [palmier-pro](https://github.com/palmier-io/palmier-pro) 专为 AI 打造的 macOS 视频编辑器
+- [lossless-cut](https://github.com/mifi/lossless-cut) 无损音视频剪辑界的万能工具
+- [mediago](https://github.com/caorushizi/mediago) 跨平台视频提取工具: 支持流媒体下载、视频下载、m3u8 下载及 B站视频下载
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) 功能齐全的命令行音视频下载工具
+- [RapidRAW](https://github.com/CyberTimon/RapidRAW) 一款美观、非破坏性且由 GPU 加速的 RAW 图像编辑器，专为高性能而打造
+- [wx_channels_download](https://github.com/ltaoo/wx_channels_download) 微信视频号下载器
+
+### 文档与阅读
+
+- [PdfCraft](https://github.com/storytold/pdfcraft) 纯 Rust 的开源 Adobe Acrobat 重实现，支持阅读、整理、合并、拆分、表单与加密 PDF，并提供 CLI 与 MCP
+- [WordCraft](https://github.com/storytold/wordcraft) 纯 Rust 的开源 Microsoft Word 重实现，支持 DOCX 读写、样式排版、表格、修订与 PDF 导出，提供跨平台桌面、WebAssembly、CLI 与 MCP
+- [Easydict](https://github.com/tisfeng/Easydict) 简洁易用的 macOS 词典翻译应用，支持划词翻译、截图 OCR 与多翻译服务结果对照，集成苹果系统词典、OpenAI、Gemini、DeepL 等服务
+- [readest](https://github.com/readest/readest) 电子书阅读器
+- [solomd](https://github.com/zhitongblog/solomd) 一款 Markdown 编辑器——也是连接你 LLM 的桥梁。本地优先、MIT 开源、体积仅约 15 MB
+- [reflect-open](https://github.com/team-reflect/reflect-open) 开源的 Reflect 重写版：一个本地优先、对 AI Agent 友好的 Markdown 笔记应用
+- [tolaria](https://github.com/refactoringhq/tolaria) 用于管理 Markdown 知识库的桌面应用程序
+- [Umi-OCR](https://github.com/hiroi-sora/Umi-OCR) 开源、免费的离线OCR软件
+
+### 移动设备
+
+- [Bark](https://github.com/Finb/Bark) iOS 自定义通知推送应用，通过 HTTP GET 或 POST 请求向 iPhone 发送通知，支持消息分组、自定义图标与声音、加密推送及自建服务器
+- [LiveContainer](https://github.com/LiveContainer/LiveContainer) 在 iOS 设备中运行其他 iOS 应用的启动器，支持多版本应用与独立数据容器

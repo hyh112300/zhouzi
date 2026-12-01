@@ -1,0 +1,306 @@
+# 运维
+
+收录数据库、部署、网络、终端和可观测性等基础设施与运维工具。面向个人或团队业务的应用见[自托管](/awesome/self-hosted)。
+
+**按需查找**
+
+| 想找什么 | 直接前往 |
+| --- | --- |
+| 部署应用与后端平台 | [部署](#部署) · [后端平台](#后端平台) |
+| 虚拟机、沙箱、Docker 与集群 | [虚拟化与容器](#虚拟化与容器) |
+| 数据库、搜索与管理客户端 | [数据库与搜索](#数据库与搜索) |
+| 文件存储、备份与制品仓库 | [存储与文件服务](#存储与文件服务) · [备份](#备份) · [制品仓库](#制品仓库) |
+| 音视频服务、消息队列与服务治理 | [实时音视频](#实时音视频) · [消息队列](#消息队列) · [服务治理](#服务治理) |
+| 网络诊断、组网、DNS、代理与证书 | [网络](#网络) · [证书](#证书) |
+| 指标、日志与网站服务监控 | [监控与可观测性](#监控与可观测性) |
+| 终端、Shell、远程访问与文件命令 | [终端](#终端) |
+
+## 部署
+
+- [coolify](https://github.com/coollabsio/coolify) 一款开源、可自托管的 PaaS 平台，可作为 Vercel、Heroku 和 Netlify 的替代方案，让你轻松在自己的服务器上部署静态站点、数据库、全栈应用以及 280+ 个一键式服务
+- [dokploy](https://github.com/dokploy/dokploy) Vercel、Netlify 和 Heroku 的开源替代方案
+- [1Panel](https://github.com/1Panel-dev/1Panel) VPS 服务器管理面板
+- [SST](https://github.com/anomalyco/sst) 在自有基础设施上构建和部署全栈应用的开发工具，提供 CLI、基础设施组件与资源关联机制，支持 Next.js、Remix、Astro 和 API 项目，并提供 Live 本地开发能力
+- [openship](https://www.npmjs.com/package/openship) 开源自托管部署平台，提供内置 CI/CD、应用构建部署、域名路由与 TLS 管理，并支持桌面端、Web 与 CLI 操作
+
+## 后端平台
+
+- [SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) 集成应用服务端的关系数据库，可在数据库内运行 Rust、C#、TypeScript 或 C++ 业务模块，并向客户端实时同步状态，适用于协作应用与多人游戏，采用 BSL 1.1 授权
+- [InsForge](https://github.com/InsForge/InsForge) 面向编码智能体的开源后端平台，整合数据库、认证、存储、边缘函数、部署与 AI 模型网关，并支持自托管 MCP
+- [Supabase](https://github.com/supabase/supabase) 基于 PostgreSQL 的开源后端开发平台，整合认证、自动生成 API、实时订阅、文件存储、边缘函数与向量检索，支持云托管、自托管及本地开发
+- [Inngest](https://github.com/inngest/inngest) 事件驱动的持久化工作流与后台任务编排平台，支持多语言 SDK、步骤级重试、定时调度、并发控制及执行监控，可使用云服务或自托管，服务端与 CLI 采用 SSPL 并延迟转为 Apache 2.0 授权
+- [Trigger.dev](https://github.com/triggerdotdev/trigger.dev) 开源的后台任务与 AI 工作流构建部署平台，通过 TypeScript / JavaScript SDK 定义长时间运行的任务，支持自动重试、队列与并发控制、定时调度、检查点恢复及实时追踪，可使用云服务或通过 Docker、Kubernetes 自托管
+- [Temporal](https://github.com/temporalio/temporal) 开源的持久化执行与工作流编排平台，通过多语言 SDK 定义工作流、任务与 Worker，支持故障恢复和自动重试，配套 CLI 与 Web 管理界面，本仓库提供可自托管的服务端
+
+## 虚拟化与容器
+
+### 虚拟机与沙箱
+
+- [Quickemu](https://github.com/quickemu-project/quickemu) 面向 Linux 与 macOS 宿主机的 QEMU 虚拟机命令行工具，通过 quickget 自动下载系统镜像并生成配置，快速创建和运行 Windows、macOS、Linux 等虚拟机，支持剪贴板与文件共享、USB 直通及端口转发
+- [firecracker](https://github.com/firecracker-microvm/firecracker) 面向无服务器计算的安全高速微虚拟机
+- [muvm](https://github.com/AsahiLinux/muvm) 基于 libkrun 在 microVM 中运行本机程序，支持图形应用、GPU 加速和跨架构运行
+- [mxc](https://github.com/microsoft/mxc) 沙箱执行容器
+- [clone](https://github.com/unixshells/clone) 用于多租户开发环境与无服务器架构的轻量级虚拟机监控器
+
+### 容器与编排
+
+- [container (Apple)](https://github.com/apple/container) Apple 使用 Swift 开发的 Linux 容器工具，在 Apple silicon Mac 上以轻量虚拟机运行容器，支持 OCI 镜像的构建、运行及仓库推拉，当前要求 macOS 26
+- [colima](https://github.com/abiosoft/colima) 可在 macOS（以及 Linux）系统上极简部署使用的容器运行时
+- [Docker Compose](https://github.com/docker/compose) 通过 Compose 文件定义并一键运行多容器 Docker 应用
+- [rootlesskit](https://github.com/rootless-containers/rootlesskit) 基于用户命名空间的 Linux 原生伪根工具
+- [talos](https://github.com/siderolabs/talos) 一款专为 Kubernetes 打造的现代 Linux 发行版
+- [dpanel](https://github.com/donknap/dpanel) 轻量化 docker 可视化管理面板
+- [watchtower](https://github.com/nicholas-fedor/watchtower) 自动实现 Docker 容器镜像更新
+- [oras](https://github.com/oras-project/oras) OCI 容器镜像仓库客户端——用于管理制品、镜像、软件包等内容
+- [karmada](https://github.com/karmada-io/karmada) 开放、多云、多集群 Kubernetes 编排
+- [containerd](https://github.com/containerd/containerd) 一个开源且可靠的容器运行时
+
+## 数据库与搜索
+
+### 关系与分析数据库
+
+- [PostgreSQL](https://www.postgresql.org) 开源对象关系数据库系统，提供可靠的数据存储、丰富的 SQL 功能与可扩展能力，官网包含下载、官方文档及社区资源
+- [turso](https://github.com/tursodatabase/turso) Turso 是一款进程内 SQL 数据库，兼容 SQLite
+- [DuckDB](https://github.com/duckdb/duckdb) 高性能嵌入式分析型 SQL 数据库
+- [ClickHouse](https://github.com/ClickHouse/ClickHouse) 实时分析数据库管理系统
+- [GreptimeDB](https://github.com/GreptimeTeam/greptimedb) 面向指标、日志与链路追踪的开源列式数据库，基于对象存储统一保存可观测数据，支持 SQL 与 PromQL 查询、OpenTelemetry 与 Prometheus 数据接入，以及单机或分布式部署
+- [rqlite](https://github.com/rqlite/rqlite) 基于 SQLite 打造的轻量容错型数据库
+- [dolt](https://github.com/dolthub/dolt) Dolt 是一款 SQL 数据库，你可以像操作 Git 仓库一样对它执行复刻、克隆、创建分支、合并、推送与拉取操作
+
+### 键值存储
+
+- [TiKV](https://github.com/tikv/tikv) 基于 Rust 与 Raft 的分布式事务键值数据库，提供键值 API 与符合 ACID 的事务 API，支持自动分片、水平扩展和跨地域复制，可作为 TiDB 的存储层
+- [RocksDB](https://github.com/facebook/rocksdb) 基于 LSM 树的高性能嵌入式持久化键值存储引擎，针对闪存优化，支持多线程压缩合并
+
+### 缓存
+
+- [redis](https://github.com/redis/redis) 最快、功能最丰富的缓存、数据结构服务器以及文档和向量查询引擎
+
+### 接口与同步
+
+- [Airbyte](https://github.com/airbytehq/airbyte) 数据集成与 ELT 同步平台，通过连接器将 API、数据库和文件数据同步至数仓、数据湖等目标，支持自建连接器、同步编排及 MCP 管理，可自托管或使用云服务，各组件采用 MIT、ELv2 等不同许可
+- [Electric](https://github.com/electric-sql/electric) PostgreSQL 读路径实时同步引擎，通过 Shapes 实现部分复制，并以 HTTP API 将数据同步到客户端，支持 CDN 分发与多种框架集成
+- [postgrest](https://github.com/PostgREST/postgrest) 适用于所有 Postgres 数据库的 REST 接口
+
+### 向量数据库
+
+- [zvec](https://github.com/alibaba/zvec) 轻量、极速、进程内矢量数据库
+- [qdrant](https://github.com/qdrant/qdrant)
+- [chroma](https://github.com/chroma-core/chroma)
+- [lancedb](https://github.com/lancedb/lancedb)
+- [weaviate](https://github.com/weaviate/weaviate)
+- [milvus](https://github.com/milvus-io/milvus)
+
+### 搜索引擎
+
+- [XERJ](https://github.com/xerj-org/xerj) 面向 AI 应用的 Rust 搜索引擎，以单二进制提供 BM25、向量与混合检索及 MCP 接口，可选 Query-1 模型将问题转为针对已存事实执行的程序，当前为候选发布版本
+- [Quickwit](https://github.com/quickwit-oss/quickwit) 基于 Tantivy 的云原生分布式搜索引擎，面向日志与链路追踪，采用计算存储分离架构，支持对象存储上的全文搜索与聚合、Elasticsearch 兼容 API 及 OpenTelemetry、Jaeger、Grafana 集成
+- [OramaCore](https://github.com/oramasearch/oramacore) 集成全文搜索、向量数据库、LLM 接口与智能体运行时的 AI 搜索引擎
+- [meilisearch](https://github.com/meilisearch/meilisearch) 一款极速搜索引擎 API，为你的网站和应用带来基于人工智能的混合搜索能力
+- [elasticsearch](https://github.com/elastic/elasticsearch) 免费且开源、分布式、RESTful 搜索引擎
+  - [kibana](https://github.com/elastic/kibana) 用于查询、分析、可视化和管理 Elasticsearch 中存储数据的开源界面
+
+### 数据库客户端
+
+- [dbx](https://github.com/t8y2/dbx) 轻量级跨平台数据库客户端、数据库管理工具
+- [dbeaver](https://github.com/dbeaver/dbeaver) 免费通用型数据库工具与 SQL 客户端
+- [VeloxDB](https://github.com/veloxbase/veloxdb) 支持 PostgreSQL、MySQL、SQLite、DuckDB、MongoDB 与 Redis 的跨平台本地数据库客户端
+- [whodb](https://github.com/clidey/whodb) 数据访问与运营智能一体化平台
+
+## 存储与文件服务
+
+- [CubeFS](https://github.com/cubefs/cubefs) 云原生分布式文件与对象存储系统，支持 POSIX、HDFS、S3 和 REST API，提供强一致元数据、多租户隔离、多级缓存及副本或纠删码存储策略
+- [JuiceFS](https://github.com/juicedata/juicefs) 面向云原生环境的 POSIX 兼容分布式文件系统，以对象存储保存数据、数据库保存元数据，支持多客户端共享访问、Hadoop 集成、S3 网关与 Kubernetes CSI
+- [tusd](https://github.com/tus/tusd) tus 断点续传协议的官方 Go 服务端实现，支持大文件上传的暂停与恢复，可存储到本地磁盘、S3 兼容存储和 Google Cloud Storage
+- [Zenko CloudServer](https://github.com/scality/cloudserver) 开源 S3 兼容对象存储服务器，可统一访问本地及多云后端
+- [ZeroFS](https://github.com/Barre/ZeroFS) 将 S3 作为你的主存储
+- [rustfs](https://github.com/rustfs/rustfs) 高性能分布式对象存储系统
+- [seaweedfs](https://github.com/seaweedfs/seaweedfs) 分布式存储系统
+- [minio](https://github.com/minio/minio) 对象存储系统
+
+## 备份
+
+- [databasus](https://github.com/databasus/databasus) 数据库备份系统
+- [rsync](https://github.com/RsyncProject/rsync) 实现快速增量文件传输
+- [rclone](https://github.com/rclone/rclone) 面向云存储的 rsync 命令行工具，支持跨服务商同步文件与目录
+
+## 实时音视频
+
+- [LiveKit](https://github.com/livekit/livekit) 可扩展的分布式 WebRTC SFU，为实时音视频、数据传输与 AI 智能体提供服务端基础设施
+
+## 消息队列
+
+- [Apache Iggy](https://github.com/apache/iggy) 基于 Rust 的持久化消息流平台，支持流、主题、分区和消费者组，提供 QUIC、WebSocket、TCP、HTTP 协议及多语言 SDK
+- [nats](https://github.com/nats-io/nats-server) 云原生和边缘原生的消息传递系统
+
+## 服务治理
+
+- [nacos](https://github.com/alibaba/nacos) 一款易用的动态服务发现、配置管理与服务治理平台，专为构建 AI 云原生应用而设计
+- [istio](https://github.com/istio/istio) 连接、保护、管控与观测服务
+
+## 制品仓库
+
+- [verdaccio](https://www.verdaccio.org) 简单易用，轻量级的npm私服解决方案
+
+## 网络
+
+### 诊断与测试
+
+- [curl](https://github.com/curl/curl) 基于 URL 的命令行数据传输工具与 libcurl 库，支持 HTTP、HTTPS、FTP、SFTP 等协议，可用于接口调试、文件传输与脚本自动化
+- [trippy](https://github.com/fujiapple852/trippy) 网络诊断工具
+- [mangofetch](https://github.com/julesklord/mangofetch) tui/cli 工具，用于抓取网络上的所有资源
+- [NetSonar](https://github.com/sn4k3/NetSonar) 网络 ping 测试及其他实用工具
+- [port-killer](https://github.com/productdevbook/port-killer) 端口管理工具
+- [ipcheck](https://github.com/stormzhang/ipcheck) 网络环境诊断工具，一键检测 IP/DNS/代理/风控/时区，确保 AI 工具流畅运行
+- [sonar](https://github.com/raskrebs/sonar) 用于查看和管理本地端口监听服务的命令行工具
+
+### 组网与 VPN
+
+- [EasyTier](https://github.com/EasyTier/EasyTier) 一款简洁、去中心化的网状 VPN，内置 WireGuard 协议支持
+- [tailcat](https://github.com/tailscale/tailcat) 基于 Tailscale 数据平面的点对点加密网络工具，无需控制面或账号
+- [netbird](https://github.com/netbirdio/netbird) 依托 WireGuard® 搭建安全的叠加网络，接入各类设备，支持单点登录、多因素认证以及精细化访问控制
+- [tailscale](https://github.com/tailscale/tailscale) 使用 WireGuard 和双重认证（2FA）最简单、最安全的方式
+- [headscale](https://github.com/juanfont/headscale) 一款开源、可自建部署的 Tailscale 控制服务器实现版本
+
+### 域名与 DNS
+
+- [numa](https://github.com/razvandimescu/numa) 用 Rust 编写的轻量便携 DNS 解析器 支持 .numa 本地域名、广告拦截、开发者自定义域名覆盖
+- [hosts](https://github.com/ineo6/hosts) GitHub最新hosts。解决GitHub图片无法显示，加速GitHub网页浏览
+- [SwitchHosts](https://github.com/oldj/SwitchHosts) 一个管理 hosts 文件的应用
+- [FreeDomain](https://github.com/DigitalPlatDev/FreeDomain) DigitalPlat 免费域名：面向所有人的免费域名服务
+- [gasmask](https://github.com/2ndalpha/gasmask) MacOS 的 hosts 文件管理器
+- [pi-hole](https://github.com/pi-hole/pi-hole) 互联网广告的 “黑洞” 拦截器
+- [AdGuardHome](https://github.com/AdguardTeam/AdGuardHome) 面向全家设备的开源 DNS 广告与跟踪拦截服务，支持自托管和网络级过滤
+- [Blocky](https://github.com/0xERR0R/blocky) 用于本地网络的轻量 DNS 代理与广告拦截器，支持加密 DNS、规则列表、缓存与 Prometheus 监控
+- [dnsmasq](https://github.com/imp/dnsmasq) 上游 dnsmasq 仓库镜像，提供轻量级 DNS、DHCP、路由器通告和网络启动服务
+- [CoreDNS](https://github.com/coredns/coredns) CNCF 毕业项目，以插件链组合 DNS 功能的灵活 DNS 服务器和转发器
+- [DnsServer](https://github.com/TechnitiumSoftware/DnsServer)
+
+### 代理与隧道
+
+- [Orbien](https://github.com/orbien-org/orbien) 基于 Rust 与 Tokio 的轻量内网穿透工具，支持 TCP、UDP、HTTP、HTTPS 与 SOCKS5 隧道，提供跨平台桌面客户端和服务端 Web 管理界面
+- [v2rayNG](https://github.com/2dust/v2rayNG) Android V2Ray 客户端，支持 Xray 与 v2fly 内核及 VLESS、VMess、Trojan、Shadowsocks 等协议
+- [rathole](https://github.com/rathole-org/rathole) 一款基于 Rust 编写、用于内网穿透的轻量级高性能反向代理工具，可作为 frp 和 ngrok 的替代方案
+- [clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev)
+- [clash-party](https://github.com/mihomo-party-org/clash-party) 科学上网
+- [MySelf](https://github.com/jnlaoshu/MySelf) 汇集 Egern、Stash、Surge、Loon、Quantumult X、Shadowrocket 等代理客户端的自用配置与脚本，仅供参考
+- [frpc-desktop](https://github.com/luckjiawei/frpc-desktop) frp跨平台桌面客户端，可视化配置，轻松实现内网穿透！ 支持所有frp版本
+- [3x-ui](https://github.com/MHSanaei/3x-ui) 支持多协议和多用户的 Xray 管理面板，具备到期天数、流量及 IP 限制功能（支持 Vmess、Vless、Trojan、Shadowsocks、Wireguard、Hysteria、隧道、混合模式、HTTP、TUN 模式）
+- [Sub-Store](https://github.com/sub-store-org/Sub-Store) 面向多种代理客户端的订阅管理、格式转换与聚合服务
+- [untun](https://github.com/unjs/untun) 借助 Cloudflare 快速隧道，将本地 HTTP/HTTPS 服务暴露至公网
+- [pangolin](https://github.com/fosrl/pangolin) 支持身份识别的 VPN 与代理服务，可随时随地远程访问各类资源
+
+### Web 服务器
+
+- [Caddy](https://github.com/caddyserver/caddy) 跨平台、可扩展的 Web 服务器，默认自动配置 HTTPS，支持 HTTP/1.1、HTTP/2 与 HTTP/3
+- [ngx_brotli](https://github.com/google/ngx_brotli) 用于 Brotli 压缩的 NGINX 模块
+
+## 证书
+
+- [acme.sh](https://github.com/acmesh-official/acme.sh) 纯 Unix Shell 编写的 ACME 客户端，用于自动签发、续期和安装 SSL / TLS 证书
+- [certbot](https://github.com/certbot/certbot) EFF 出品的 ACME 客户端，用于从 Let's Encrypt 获取证书并自动为服务器启用 HTTPS
+- [certimate](https://github.com/certimate-go/certimate) 完全开源免费的自托管 SSL 证书 ACME 工具，申请、部署、续期、监控全流程自动化可视化，支持各大主流云厂商
+- [certd](https://github.com/certd/certd) 开源SSL证书管理工具
+
+## 监控与可观测性
+
+### 网络
+
+- [sniffnet](https://github.com/GyulyVGC/sniffnet) 轻松监控你的网络流量
+- [rustnet](https://github.com/domcyrus/rustnet) 面向终端的进程级网络监控工具：实时呈现 TCP、UDP、QUIC 连接，自带深度包检测，默认沙箱隔离运行
+
+### 指标与链路
+
+- [CF-Server-Monitor](https://github.com/huilang-me/CF-Server-Monitor) 基于 Cloudflare Workers、D1 和 Durable Objects 的多服务器监控平台，支持实时指标、离线告警和历史数据查询
+- [prometheus](https://github.com/prometheus/prometheus) 开源系统监控
+- [netdata](https://github.com/netdata/netdata) 实时基础设施监控平台
+- [grafana](https://github.com/grafana/grafana) 开放、可组合的可观测性与数据可视化平台
+- [pinpoint](https://github.com/pinpoint-apm/pinpoint) APM（应用性能管理）工具，适用于大规模分布式系统
+- [signoz](https://github.com/SigNoz/signoz) 基于 OpenTelemetry 的开源可观测性平台，在单一应用内集成日志、链路追踪与指标监控能力
+- [otel-desktop-viewer](https://github.com/CtrlSpice/otel-desktop-viewer) 本地探索 OpenTelemetry traces、metrics 和 logs 的桌面查看器，内置 Collector、DuckDB 与 Svelte Web UI
+
+### 网站与服务
+
+- [OpenStatus](https://github.com/openstatusHQ/openstatus) 开源状态页、事件响应与服务可用性监控平台，支持 YAML、Terraform 配置及 CLI、CI、MCP 集成，可使用托管服务或自托管
+- [umami](https://github.com/umami-software/umami) Umami 是一个现代、注重隐私的分析平台，是 Google Analytics、Mixpanel 和 Amplitude 的开源替代方案
+- [ponghub](https://github.com/WCY-dt/ponghub) 一个开源的服务监控平台，通过 GitHub Actions 去监控服务是否正常在线
+- [gatus](https://github.com/TwiN/gatus) 面向开发者的自动化状态监控页面，支持告警与事件管理
+
+### 进程与日志
+
+- [PM2](https://github.com/Unitech/pm2) 面向 Node.js 与 Bun 应用的生产进程管理器，支持进程守护、自动重启、集群负载均衡、平滑重载、日志管理、终端监控及开机恢复
+- [btop](https://github.com/aristocratos/btop) 交互式终端资源监控工具，实时展示 CPU、内存、磁盘、网络与进程状态，支持鼠标操作和进程管理
+- [glances](https://github.com/nicolargo/glances) 一款系统监控工具，可替代 top、htop
+- [witr](https://github.com/pranshuparmar/witr) 这个进程到底为什么在跑
+- [logdy-core](https://github.com/logdyhq/logdy-core) 带 Web 界面的实时日志查看器，浏览器网页版实时日志尾随
+- [gonzo](https://github.com/control-theory/gonzo) 基于 Go 语言开发的 TUI 日志分析工具
+
+## 终端
+
+### 浏览器与远程访问
+
+- [terminal-browser](https://github.com/zenbu-labs/terminal-browser) 在终端内运行的 Chromium 浏览器，支持 SSH 代理与供智能体交互的 CLI
+- [wetty](https://github.com/butlerx/wetty) 基于 HTTP/HTTPS 在浏览器中运行的终端
+- [@novnc/novnc](https://github.com/novnc/noVNC) VNC 客户端 Web 应用程序
+- [webssh2](https://github.com/billchurch/webssh2) 基于 ssh2、socket.io、xterm.js 与 Express 搭建的网页版 SSH 客户端
+
+### 终端模拟器与客户端
+
+- [Gogh](https://github.com/Gogh-Co/Gogh) 跨 Linux、macOS 与 Cygwin/Mintty 的终端配色方案集合，可应用到 Alacritty、Ghostty、iTerm、Kitty、WezTerm 等终端
+- [ish](https://github.com/ish-app/ish) iOS 上的 Linux Shell
+- [wezterm](https://github.com/wezterm/wezterm)
+- [alacritty](https://github.com/alacritty/alacritty)
+- [rio](https://github.com/raphamorim/rio) 一款硬件 GPU 加速的终端模拟器，可在桌面端与浏览器中运行
+- [ratty](https://github.com/orhun/ratty) 一款GPU 硬件渲染、支持内嵌 3D 图形的终端模拟器
+- [meatshell](https://github.com/jeff141/meatshell) 一个轻量级、低内存占用的 SSH / 终端客户端
+- [electerm](https://www.npmjs.com/package/electerm) 开源跨平台终端与远程连接客户端，支持 SSH、SFTP、FTP、Telnet、串口、RDP、VNC 和 Spice
+- [Navop](https://github.com/feigeCode/navop) 原生跨平台运维工作区，集成数据库、SSH/SFTP、终端、远程桌面、监控与 AI 智能体
+- [kitty](https://github.com/kovidgoyal/kitty)
+- [ghostty](https://github.com/ghostty-org/ghostty) Ghostty 是一款快速、功能丰富、跨平台的终端模拟器，采用平台原生 UI 与 GPU 加速
+- [terax-ai](https://github.com/crynta/terax-ai) 轻量版（仅 7MB）AI 终端模拟器（ADE），基于 Rust、Tauri 与 React 构建
+
+### 会话与 Shell 增强
+
+- [pure](https://github.com/sindresorhus/pure) 简洁、快速的 Zsh 命令行提示符
+- [ohmyzsh](https://github.com/ohmyzsh/ohmyzsh)
+- [zsh](https://github.com/zsh-users/zsh)
+  - [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) Zsh 的 Fish 风格自动建议
+  - [zsh-completions](https://github.com/zsh-users/zsh-completions)
+  - [fast-syntax-highlighting](https://github.com/zdharma-continuum/fast-syntax-highlighting)
+- [zellij](https://github.com/zellij-org/zellij) 自带完备工具集的终端工作区
+- [TUIOS](https://github.com/Gaurav-Gosain/tuios) 面向编码智能体的 Go 终端多路复用与窗口管理器，提供平铺窗格、工作区、可恢复会话和统一收件箱
+- [rmux](https://github.com/Helvesec/rmux) 一款通用型 Rust 多路复用工具，附带类型安全 SDK；可通过代码驱动任意命令行 / 终端界面应用，原生支持 Linux、macOS 与 Windows 系统
+- [starship](https://github.com/starship/starship) 一款极简、极速、可高度自定义的跨 Shell 命令行提示符工具
+- [atuin](https://github.com/atuinsh/atuin) 让你的终端 Shell 焕发奇效
+- [zoxide](https://github.com/ajeetdsouza/zoxide) 更智能的切换目录命令，兼容主流终端
+
+### 文件与数据处理
+
+- [dua-cli](https://github.com/Byron/dua-cli) 基于 Rust 的跨平台磁盘占用分析与清理 CLI，默认并行扫描，提供交互式目录浏览与标记删除，支持缓存和构建产物清理、树形占用报告及 SVG 火焰图
+- [Zstandard](https://github.com/facebook/zstd) 面向实时场景的快速无损压缩算法，提供 C 语言参考库与 zstd 命令行工具，支持可调压缩级别及字典压缩，兼顾压缩率与解压速度
+- [bzip3](https://github.com/iczelia/bzip3) BZip2 的后继压缩工具，针对文本与代码提供高压缩率，支持并行压缩与解压
+- [yazi](https://github.com/sxyazi/yazi) 采用 Rust 编写、基于异步 IO、速度极快的终端文件管理器
+- [bat](https://github.com/sharkdp/bat) 增强版 `cat` 命令行工具，支持语法高亮、Git 修改标记、行号显示与自动分页
+- [fd](https://github.com/sharkdp/fd) 一款简洁、快速、易用的 `find` 命令替代工具
+- [eza](https://github.com/eza-community/eza) 现代化的 `ls` 替代品，支持彩色输出、图标、Git 状态、扩展属性和树形目录显示
+- [lsd](https://github.com/lsd-rs/lsd) 用 Rust 重写并增强的 `ls` 命令，支持彩色输出、图标、树形视图和更多格式化选项
+- [hexyl](https://github.com/sharkdp/hexyl) 命令行十六进制查看器
+- [jaq](https://github.com/01mf02/jaq) 一款复刻 jq 的工具，主打精准、高速与简洁
+- [monolith](https://github.com/Y2Z/monolith) 将网页及 CSS、图片和 JavaScript 等资源嵌入为单个离线 HTML 文件的跨平台 CLI 与库
+- [leaf](https://github.com/RivoLink/leaf) 终端 Markdown 预览工具，拥有类图形界面交互体验
+- [superfile](https://github.com/yorukot/superfile) 一款界面精致、设计前卫的终端文件管理器
+
+### 录制与实用工具
+
+- [Himalaya](https://github.com/pimalaya/himalaya) Rust 编写的邮件管理 CLI，支持 IMAP、SMTP、JMAP、Gmail API 等后端和多账号配置，提供纯文本与 JSON 输出及默认只读的 MCP 服务
+- [t-rec-rs](https://github.com/sassman/t-rec-rs) 一款用 Rust 编写、速度极快的终端录制工具，可生成适用于网页的 GIF 动画
+- [weathr](https://github.com/Veirt/weathr) 一款**带ASCII动画**的终端天气应用
+- [asciinema](https://github.com/asciinema/asciinema) 终端会话录制器、推流器与播放器 📹
+- [freeze](https://github.com/charmbracelet/freeze) 生成代码与终端输出的图像
+- [vhs](https://github.com/charmbracelet/vhs) 命令行版本地视频录制工具
+- [gum](https://github.com/charmbracelet/gum) 打造精致 Shell 脚本的工具
+- [glow](https://github.com/charmbracelet/glow) 在命令行中精美渲染 Markdown 文档
+
+## 资源
+
+- [free-for-dev](https://github.com/ripienaar/free-for-dev) 一份包含免费套餐的SaaS、PaaS、IaaS服务清单，面向运维与基础设施开发人员

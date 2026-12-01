@@ -15,6 +15,14 @@ services:
       - WECHAT_SECRET=${WECHAT_SECRET:-}
       # 腾讯位置服务（Node 端代理 /api/lbs-proxy）
       - TENCENT_LBS_KEY=${TENCENT_LBS_KEY:-}
+      # 在线简历 PDF 下载签名与可选 Turnstile 人机验证
+      - RESUME_SIGNING_SECRET=${RESUME_SIGNING_SECRET:-}
+      - RESUME_PDF_PATH=${RESUME_PDF_PATH:-/app/resume-assets/resume.pdf}
+      - TURNSTILE_SITE_KEY=${TURNSTILE_SITE_KEY:-}
+      - NEXT_PUBLIC_TURNSTILE_SITE_KEY=${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-}
+      - TURNSTILE_SECRET_KEY=${TURNSTILE_SECRET_KEY:-}
+    volumes:
+      - /var/www/resume:/app/resume-assets:ro
     healthcheck:
       test: [CMD-SHELL, "node -e \"require('http').get('http://127.0.0.1:3000',r=>{process.exit(r.statusCode===200?0:1)}).on('error',()=>process.exit(1))\""]
       interval: 30s

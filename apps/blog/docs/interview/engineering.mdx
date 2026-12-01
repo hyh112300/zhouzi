@@ -1,0 +1,64 @@
+# 前端工程化、性能优化与部署实践
+
+聚焦 Vite / Webpack、pnpm Monorepo、前端性能优化与 Nginx / Docker 上线链路。
+
+## 1. Vite vs Webpack 核心差异
+
+| 维度 | Webpack | Vite |
+| --- | --- | --- |
+| 开发态启动 | 全量解析依赖并打包 Bundle 后启动服务，项目大时冷启动慢 | 基于原生 ESM 按需编译，依赖用 **esbuild** 预构建，毫秒级启动 |
+| 热更新（HMR） | 修改文件需重新构建局部依赖图，体量大时变慢 | 精准失效对应 ESM 模块，耗时与项目规模基本解耦 |
+| 生产构建 | Webpack 自身打包 + 插件体系 | 底层使用 Rollup（新版本逐步向 Rolldown 演进），产物更精简 |
+| 兼容历史项目 | 老 Vue 2 / JSP 迁移项目中插件与兼容包极全 | 适合现代 Vue 3 / React 项目；老项目迁移需注意 CJS 插件兼容 |
+
+## 2. pnpm Monorepo 工程化优势
+
+- **硬链接 + 符号链接组织 `node_modules`**：同一依赖多包复用磁盘空间，安装速度快，且从根源上杜绝“幽灵依赖（Phantom Dependencies）”——未在当前包 `package.json` 声明的依赖无法被直接 `import`。
+- **Workspace 协议与任务编排**：通过 `pnpm-workspace.yaml` 划分 `apps/*` 与 `packages/*`（共享类型、ESLint、TS 配置、公共工具），结合 Turborepo 实现并行构建与缓存复用。
+
+## 3. 首屏加载与运行时性能优化清单
+
+### 网络与资源层面
+1. **路由懒加载与代码分割**：按业务模块拆分异步 Chunk，避免登录/首页下载全部后台/次级流程代码。
+2. **资源压缩与缓存策略**：
+   - 开启 Gzip / Brotli 压缩；
+   - HTML 禁缓存（`no-cache`），带 Hash 静态资产设 `Cache-Control: public, max-age=31536000, immutable`；
+   - 图片体积治理（WebP/AVIF + 合理分辨率裁剪，如移动端流程图片 72KB → 19KB）。
+3. **老项目前后端分离重构收益**：将耦合在服务端模板（JSP）里的多页整页刷新迁移为 Vue SPA + 懒加载后，公共静态框架与组件只需加载一次，大幅减少重复 HTML/资源请求。
+
+### 渲染与大数据可视化层面
+- **ECharts 大数据量卡顿优化**：
+  - 开启按需引入组件，减小包体积；
+  - 折线图数据点过多时开启降采样 `sampling: 'lttb'`（保留视觉极值特征的同时大幅减少 SVG/Canvas 绘制点）；
+  - 配合 `dataZoom` 分段查看与切换时间范围动态请求，避免一次性渲染数万点；
+  - 图表实例在组件卸载时调用 `chart.dispose()` 释放内存，防 Resize 监听泄漏。
+- **长列表与复杂对话流**：按需虚拟化或分块渲染，避免流式输出时整棵 Markdown DOM 树高频全量重排。
+
+## 4. Nginx 反向代理与子路径/SSE 关键配置
+
+生产环境将多个前端子应用（如主站 + 博客文档 + AI 子应用）挂在同一域名下时，Nginx 常见核心要点：
+
+```nginx
+# 1. 子应用 SSE 流式直连配置（必须关闭缓冲，否则会卡住一整段才吐出）
+location /deep-research/api/ {
+    proxy_pass http://127.0.0.1:8001/;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_buffering off;
+    proxy_cache off;
+    chunked_transfer_encoding on;
+    proxy_read_timeout 600s;
+    proxy_send_timeout 600s;
+}
+
+# 2. 静态文档站点子路径挂载（VitePress / Rspress cleanUrls）
+location /blog {
+    alias /var/www/blog-dist;
+    try_files $uri $uri.html $uri/index.html =404;
+}
+```
+
+### 常见线上问题排查思路
+- **SSE 响应一坨一坨输出而不是逐字流式**：检查链路中每一层代理（Nginx、BFF、网关）是否未关闭 `proxy_buffering off` 或开启了压缩缓冲。
+- **子路径部署静态资源 404**：检查构建工具的 `base` / `basePath` / `assetPrefix` 与 Nginx `location`、`alias` 末尾斜杠是否一致。
+- **Docker 镜像构建体积与缓存**：使用多阶段构建（`deps` → `builder` → `runner`）配合 Next.js `output: 'standalone'`，只保留运行时最小产物。

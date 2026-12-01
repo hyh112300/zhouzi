@@ -1,0 +1,551 @@
+# Node.js
+
+收录 JavaScript 服务端、命令行与系统集成开发库。通用工具见 [JavaScript](/awesome/javascript)，构建发布工具见[工程化](/awesome/engineering)，部署服务见[运维](/awesome/ops)。
+
+- [awesome-nodejs](https://github.com/sindresorhus/awesome-nodejs)
+
+**按需查找**
+
+| 想找什么 | 直接前往 |
+| --- | --- |
+| 运行环境、模块解析与基础工具 | [运行时与开发基础](#运行时与开发基础) |
+| 智能体、模型 SDK 与 MCP | [AI 开发](#ai-开发) |
+| Web 框架、认证、HTTP 与实时通信 | [Web 服务与网络通信](#web-服务与网络通信) |
+| 数据库驱动、ORM 与存储客户端 | [数据库与存储](#数据库与存储) |
+| 文件监听、文档、图像与音视频处理 | [文件、文档与媒体](#文件文档与媒体) |
+| 终端界面、命令参数、进程与自动化 | [命令行与系统集成](#命令行与系统集成) |
+| 云平台、支付、机器人与 GitHub SDK | [云服务与第三方 SDK](#云服务与第三方-sdk) |
+| 日志、指标与链路追踪 | [日志与可观测性](#日志与可观测性) |
+
+## 运行时与开发基础
+
+### 官方资源
+
+- [官网](https://nodejs.org/zh-cn)
+
+<span id="运行时与模块"></span>
+
+### 编译与执行
+
+- [nexe](https://github.com/nexe/nexe) 将您的 Node.js 应用打包成单个可执行文件
+- [sucrase](https://github.com/alangpierce/sucrase) 面向现代 JS 运行环境、速度远超 Babel 的替代工具
+- [arborium](https://github.com/bearcove/arborium) 一套规范化整合 tree-sitter、tree-sitter-highlight 及各类语法解析库的集成包
+- [tsx](https://github.com/privatenumber/tsx) TypeScript 运行工具
+- [tsrs](https://github.com/oxc-project/tsrs) Rust 实现的 TypeScript 7 编译器与语言服务器，提供类型检查、代码生成及 WebAssembly 支持，以降低内存占用和加快检查为目标
+- [tsc-rs](https://www.npmjs.com/package/tsc-rs) TypeScript 7 编译器的实验性 Rust 移植，提供兼容 `tsc` 参数的类型检查 CLI、语言服务器与 API
+- [vm2](https://github.com/patriksimek/vm2) 虚拟机 / 沙箱
+- [jiti](https://github.com/unjs/jiti) 为 Node.js 提供运行时 TypeScript 与 ESM 支持
+- [Porffor](https://github.com/CanadaHonk/porffor) 将 JavaScript 预先编译为原生可执行文件的 AOT 编译器与运行时
+- [scriptc](https://github.com/vercel-labs/scriptc) Vercel Labs 的实验性 TypeScript 与 JavaScript 原生编译器，利用类型信息生成可执行文件及 WebAssembly，可将支持的 npm 依赖一并编译，原生输出无需安装 Node.js，仅支持部分语言特性与 Node API
+
+### 运行环境
+
+安装与切换 Node.js 版本的工具见[工程化 / 运行时版本管理](/awesome/engineering#运行时版本管理)。
+
+- [deno](https://github.com/denoland/deno)
+  - [fresh](https://github.com/denoland/fresh) 下一代 Web 框架
+  - [std](https://github.com/denoland/std) Deno 标准库
+
+### 模块解析
+
+- [local-pkg](https://github.com/antfu-collective/local-pkg) 轻量本地包解析工具，辅助在 monorepo 与本地开发环境中稳定读取包元信息
+- [pkg-types](https://github.com/unjs/pkg-types) 用于解析处理 package.json、tsconfig.json 的 Node.js 工具库与 TypeScript 类型定义
+- [import-in-the-middle](https://github.com/nodejs/import-in-the-middle) 用于劫持 ESM import 函数的模块
+- [require-in-the-middle](https://github.com/nodejs/require-in-the-middle) 用于劫持 Node.js require 函数的模块
+- [resolve](https://github.com/browserify/resolve) 实现了 node.js 中 `require.resolve()` 算法的功能
+
+### 流处理
+
+- [is-stream](https://github.com/sindresorhus/is-stream) 检测对象是否为 Node.js 流
+- [through2](https://github.com/rvagg/through2) 基于 Node streams2 Transform 封装的轻量工具，省去繁琐的显式子类继承代码
+
+### 包管理
+
+- [ni](https://github.com/antfu-collective/ni) 使用统一命令调用 pnpm/yarn/npm 的轻量依赖安装 CLI
+- [aube](https://github.com/endevco/aube) 一款高性能 Node.js 包管理器
+
+<span id="工具库"></span>
+
+### 通用工具与数据摘要
+
+- [xxhash-addon](https://github.com/ktrongnhan/xxhash-addon) 又一款适用于 Node.js 的 xxhash 扩展模块，速度可达加密模块 MD5 算法的 50 倍
+- [md5-file](https://github.com/kodie/md5-file) 返回指定文件的 MD5 哈希值
+- [i18n](https://github.com/mashpie/i18n-node) 轻量级简单的 Node.js / Express.js 翻译模块
+- [maxmind](https://github.com/runk/node-maxmind) Maxmind 地理位置查询
+- [utf-8-validate](https://github.com/websockets/utf-8-validate) 检查缓冲区是否包含有效的 UTF-8 编码
+- [nub](https://github.com/nubjs/nub) 高速全能 Node.js 工具集
+- [semver](https://github.com/npm/node-semver) Node.js 语义化版本解析库
+- [hosted-git-info](https://github.com/npm/hosted-git-info) 解析 npm 托管仓库 URL，统一提取仓库、版本、分支、提交等元数据以兼容多种协议
+- [node-accept-language](https://github.com/tinganho/node-accept-language)
+
+### 模板与示例
+
+- [clhoria-template](https://github.com/zhe-qi/clhoria-template) Hono 后端模板
+
+## AI 开发
+
+### 智能体框架
+
+- [LangGraph.js](https://github.com/langchain-ai/langgraphjs) 构建有状态、可恢复智能体图的低层编排框架，支持长期记忆与人工介入
+- [mastra](https://github.com/mastra-ai/mastra) 基于现代化 TypeScript 技术栈、用于构建 AI 驱动型应用与智能代理的框架
+- [@voltagent/core](https://github.com/VoltAgent/voltagent) 开源 TypeScript 智能体框架，支持多模型接入、持久记忆、RAG、类型化工具、MCP、多步骤工作流与多智能体协作，可配合 VoltOps 进行可观测性与评测管理
+- [qm](https://github.com/yc-software/qm) 面向工作场景的多智能体协作框架
+- [eve](https://github.com/vercel/eve) 智能体构建框架
+- [flue](https://github.com/withastro/flue) 沙箱智能体框架
+- [open-multi-agent](https://github.com/JackChen-me/open-multi-agent) TypeScript 多智能体框架 — 只需调用一次 runTeam ()，即可从目标直达结果。支持自动任务拆解、并行执行。仅 3 个依赖项，可在所有 Node.js 运行环境中部署
+
+### 模型 SDK 与推理
+
+- [@comfyorg/sdk](https://github.com/Comfy-Org/comfy-typescript-sdk) ComfyUI、Comfy Cloud 与无服务器部署的官方 TypeScript 工作流客户端
+- [@saintno/comfyui-sdk](https://github.com/comfy-addons/comfyui-sdk) ComfyUI 社区 TypeScript SDK，支持工作流构建、多实例队列与实时进度
+- [tokenlens](https://github.com/xn1cklas/tokenlens/tree/HEAD/packages/tokenlens) 带类型定义的模型元数据，以及上下文与开销工具集
+- [@google/genai](https://github.com/googleapis/js-genai) 适用于 Gemini 与 Vertex AI 的 TypeScript/JavaScript 开发工具包
+- [js-tiktoken](https://github.com/dqbd/tiktoken) openai/tiktoken 的 JavaScript 移植版与 JS/WASM 绑定库
+- [ollama](https://github.com/ollama/ollama-js) Ollama JavaScript 库
+- [openai](https://github.com/openai/openai-node) OpenAI API 官方 JavaScript / TypeScript 开发库
+- [@anthropic-ai/sdk](https://github.com/anthropics/anthropic-sdk-typescript) Anthropic API 官方 TypeScript / JavaScript 开发库
+- [@openrouter/ai-sdk-provider](https://github.com/OpenRouterTeam/ai-sdk-provider) Vercel AI SDK 的 OpenRouter 适配器通过 OpenRouter 对话与补全 API，支持数百种大模型
+- [replicate](https://github.com/replicate/replicate-javascript) Replicate 平台的 Node.js 客户端
+- [node-llama-cpp](https://github.com/withcatai/node-llama-cpp) 借助适配 llama.cpp 的 Node.js 绑定程序，在本地设备运行人工智能模型，可在生成阶段对模型输出强制执行 JSON 格式规范
+- [assistant-stream](https://github.com/assistant-ui/assistant-ui/tree/HEAD/packages/assistant-stream) 适用于 AI 助手后端、框架无关的流式原语
+- [kokoro-js](https://github.com/hexgrad/kokoro/tree/main/kokoro.js) 适用于 Kokoro-82M 的推理库
+- [groq-sdk](https://github.com/groq/groq-typescript) Groq API 官方 Node.js/ TypeScript 类库
+- [supermemory](https://github.com/supermemoryai/sdk-ts) 该库可让服务端的 TypeScript 或 JavaScript 代码便捷地调用 Supermemory REST API
+- [eSearch-OCR](https://github.com/xushengfeng/eSearch-OCR) 基于paddleOCR的nodejs库
+- [@aws-sdk/client-bedrock](https://github.com/aws/aws-sdk-js-v3/tree/HEAD/clients/client-bedrock) AWS Bedrock 模型调用客户端
+- [node-edge-tts](https://github.com/SchneeHertz/node-edge-tts) 在 Node.js 中使用微软 Edge 的语音合成（TTS）服务，支持代理与字幕功能
+
+### 协议与工具集成
+
+- [just-bash](https://github.com/vercel-labs/just-bash) 面向智能代理的 Bash 工具
+- [open-connector](https://github.com/oomol-lab/open-connector) OpenConnector 是 Composio 的开源替代方案，用于面向 Agent 的 SaaS 鉴权、工具和集成
+- [@agentclientprotocol/sdk](https://github.com/agentclientprotocol/typescript-sdk) 面向 ACP 客户端与智能体的 TypeScript 开发工具包
+- [@modelcontextprotocol/sdk](https://github.com/modelcontextprotocol/typescript-sdk) 面向模型上下文协议（MCP）服务端与客户端的官方 TypeScript 开发套件
+- [@modelcontextprotocol/ext-apps](https://github.com/modelcontextprotocol/ext-apps) MCP Apps 协议（嵌入 AI 聊天机器人的 UI 标准，由 MCP 服务器提供服务）的规范与 SDK 官方仓库
+- [webmcp-types](https://github.com/webmachinelearning/webmcp) 为网页将 JavaScript 函数与表单暴露给浏览器内 AI 智能体的 WebMCP 类型定义
+- [@struktoai/mirage-node](https://github.com/strukto-ai/mirage) 面向 AI 智能体的统一虚拟文件系统
+- [@ai-hero/sandcastle](https://github.com/mattpocock/sandcastle) 借助 `sandcastle.run()`，在 TypeScript 中编排沙箱化代码智能体
+- [fastmcp](https://github.com/punkpeye/fastmcp) 一款用于构建 MCP 服务器的 TypeScript 框架
+
+## Web 服务与网络通信
+
+<span id="web-服务"></span>
+
+### 框架与依赖注入
+
+- [cordis](https://github.com/cordiverse/cordis) 面向时空可组合性的 TypeScript 插件元框架，用于构建可扩展应用
+- [hono](https://github.com/honojs/hono) 基于网页标准构建的 Web 框架
+  - [@hono/node-server](https://github.com/honojs/node-server) 基于 Node.js 的 Hono 服务端
+  - [@hono/zod-openapi](https://github.com/honojs/middleware/tree/HEAD/packages/zod-openapi)
+  - [@hono/zod-validator](https://github.com/honojs/middleware/tree/HEAD/packages/zod-validator)
+  - [@hono/swagger-ui](https://github.com/honojs/middleware/tree/HEAD/packages/swagger-ui)
+- [fastify](https://github.com/fastify/fastify)
+- [egg](https://www.npmjs.com/package/egg) 基于 Node.js 和 Koa 的企业级 Web 框架，提供内置进程管理、插件体系与框架定制能力
+- [@adonisjs/core](https://github.com/adonisjs/core) 一款优先采用 TypeScript 开发的 Web 框架，用于构建网页应用和 API 服务端
+- [express](https://github.com/expressjs/express) 适用于 Node.js 的高性能、无强制规范、轻量极简 Web 框架
+- [awilix](https://github.com/jeffijoe/awilix) 适用于 Node.js 的功能极为强大的控制反转（IoC）容器
+- [graphql-yoga](https://github.com/graphql-hive/graphql-yoga) 功能完整的 GraphQL 服务器重写版，专注于简易部署、高性能与极佳的开发者体验。
+- [tsed](https://github.com/tsedio/tsed) 一款基于 Express 构建的 Node.js 与 TypeScript 框架，用于使用 TypeScript（或 ES6）编写应用程序。它提供大量装饰器与开发规范，让代码更具可读性、更不易出错
+
+### 认证与安全
+
+- [bcrypt.js](https://github.com/dcodeIO/bcrypt.js) 零依赖、优化的 JavaScript bcrypt 实现，支持 TypeScript
+- [node-casbin](https://github.com/apache/casbin-node-casbin) 适用于 Node.js 和浏览器的访问控制库，支持 ACL、RBAC、ABAC 等授权模型
+- [helmet](https://github.com/helmetjs/helmet) 使用各种 HTTP 头保护 Express 应用的安全
+- [scrypt-kdf](https://github.com/chrisveness/scrypt-kdf) Scrypt 密钥派生函数
+- [jsonwebtoken](https://github.com/auth0/node-jsonwebtoken) 适用于 Node.js 的 JsonWebToken 实现
+- [node-forge](https://github.com/digitalbazaar/forge) 基于 JavaScript 的原生 TLS 实现，以及用于开发加密密集型、网络高负载网页应用的工具
+- [rate-limiter-flexible](https://github.com/animir/node-rate-limiter-flexible) 原子 / 非原子计数器与限流工具，可在任意规模下限制资源访问
+- [express-rate-limit](https://github.com/express-rate-limit/express-rate-limit) 面向 Express 的基础 IP 限流中间件
+- [google-auth-library](https://github.com/googleapis/google-cloud-node-core/tree/HEAD/packages/google-auth-library-nodejs)
+- [xlt-token](https://github.com/xiaoLangtou/xlt-token) xlt-token 是一个为 NestJS 设计的轻量级 token 认证库
+
+### 请求与会话
+
+- [request-ip](https://github.com/pbojinov/request-ip) 一个用于在服务器端获取请求 IP 地址的 Node.js 模块
+- [basic-auth](https://github.com/jshttp/basic-auth) 通用基础认证 Authorization 请求头解析器
+- [formidable](https://github.com/node-formidable/formidable) 最常用、灵活、快速且支持流式解析的多部分表单数据解析器
+- [multer](https://github.com/expressjs/multer) Express 文件上传中间件
+- [@tus/server](https://github.com/tus/tus-node-server) tus 断点续传协议的官方 Node.js 服务端实现，可独立运行或集成现有框架，支持本地磁盘、S3、GCS 与 Azure 存储
+- [cookie](https://github.com/jshttp/cookie) HTTP 服务器 cookie 的解析和序列化
+- [cookie-parser](https://github.com/expressjs/cookie-parser) 解析 HTTP 请求中的 cookies
+- [connect-session-sequelize](https://github.com/mweibel/connect-session-sequelize) 适用于 Express/Connect 的 Sequelize 会话存储
+- [body-parser](https://github.com/expressjs/body-parser) 请求体解析中间件
+- [express-session](https://github.com/expressjs/session) 适用于 Express 的简易会话中间件
+- [cors](https://github.com/expressjs/cors) Node.js 跨域中间件
+- [compression](https://github.com/expressjs/compression) Node.js 压缩中间件
+- [form-data](https://github.com/form-data/form-data) 生成可读的multipart/form-data格式数据流
+- [http-proxy-middleware](https://github.com/chimurai/http-proxy-middleware) 一款极简单行写法的 Node.js HTTP 代理中间件，适配 Connect、Express、Next.js 等多款框架
+- [negotiator](https://github.com/jshttp/negotiator) 适用于 Node.js 的 HTTP 内容协商器
+- [tough-cookie](https://github.com/salesforce/tough-cookie) 适用于 Node.js 的 RFC6265 标准 Cookie 与 CookieJar 实现
+
+### 模板与静态资源
+
+- [ejs](https://github.com/mde/ejs) 嵌入式 JavaScript 模板
+- [sirv](https://github.com/lukeed/sirv) 一款经过性能优化、用于托管静态资源的中间件与命令行工具
+- [serve](https://github.com/vercel/serve) 静态文件托管与目录列表展示
+- [nunjucks](https://github.com/mozilla/nunjucks) 模板引擎，支持模板继承、异步控制等特性
+- [serve-index](https://github.com/expressjs/serve-index) 展示目录列表
+
+### 边缘运行环境
+
+- [cfworker](https://github.com/cfworker/cfworker) 一套专为 Cloudflare Workers 与 Service Worker 优化的工具包合集
+
+### API 契约与文档
+
+- [zod-openapi](https://github.com/samchungy/zod-openapi) 借助 Zod 模式生成 OpenAPI v3.x 接口文档
+- [smithy-typescript](https://github.com/smithy-lang/smithy-typescript) Smithy IDL 的 TypeScript 代码生成器与运行时生态
+
+<span id="网络与协议"></span>
+
+### 实时通信
+
+- [birpc](https://github.com/antfu-collective/birpc) 面向 Node.js 与浏览器的轻量双向 RPC 工具
+- [ssh2](https://github.com/mscdex/ssh2) 适用于 Node.js 的 SSH2 客户端与服务端模块
+- [kafkajs](https://github.com/tulios/kafkajs) 适用于 Node.js 的现代 Apache Kafka 客户端
+- [bufferutil](https://github.com/websockets/bufferutil) WebSocket 缓冲区工具
+- [vscode-jsonrpc](https://github.com/Microsoft/vscode-languageserver-node/tree/HEAD/jsonrpc) VS Code 语言服务器与 VS Code 语言客户端之间通信的基础消息协议
+- [hocuspocus](https://github.com/ueberdosis/hocuspocus) 基于 Yjs CRDT 的 WebSocket 后端，为应用提供无冲突实时协同能力
+- [@roamhq/wrtc](https://github.com/WonderInventions/node-webrtc) 提供 WebRTC M106 的绑定接口
+- [socket.io](https://github.com/socketio/socket.io) 适用于全平台的双向低延迟通信方案
+- [uWebSockets.js](https://github.com/uNetworking/uWebSockets.js) 适用于 Node.js 后端的 μWebSockets
+- [whip](https://github.com/Eyevinn/whip) 用于 WebRTC HTTP 推流协议（WHIP）的客户端与服务端模块
+- [ws](https://github.com/websockets/ws) 一款适用于 Node.js 的 WebSocket 客户端与服务端库，易用性强、速度极快且经过全面测试
+
+### HTTP 与代理
+
+- [content-disposition](https://github.com/jshttp/content-disposition) 创建与解析 HTTP `Content-Disposition` 头的工具库，支持附件与内联类型、Unicode 文件名和扩展参数编码，适用于文件下载与上传头处理
+- [fast-uri](https://github.com/fastify/fast-uri) 零依赖的 RFC 3986 URI 工具箱
+- [is-localhost-ip](https://github.com/tinovyatkin/is-localhost-ip) 检查给定的主机名/DNS 名称或 IPv4/IPv6 地址是否属于本机
+- [whoiser](https://github.com/LayeredStudio/whoiser) 简易好用的域名、顶级域名与 IP 地址 WHOIS 信息查询工具
+- [https-proxy-agent](https://github.com/TooTallNate/proxy-agents/tree/main/packages/https-proxy-agent) 用于 HTTPS 协议的 HTTP (s) 代理 http.Agent 实现
+- [socks-proxy-agent](https://github.com/TooTallNate/proxy-agents/tree/main/packages/socks-proxy-agent) 适用于 HTTP 与 HTTPS 的 SOCKS 代理 http.Agent 实现
+- [got](https://github.com/sindresorhus/got) 一款友好易用且功能强大的 Node.js HTTP 请求库
+- [detect-port](https://github.com/node-modules/detect-port) 用于检测系统可用端口
+- [get-port](https://github.com/sindresorhus/get-port) 获取一个可用的 TCP 端口
+- [gaxios](https://github.com/googleapis/google-cloud-node-core/tree/HEAD/packages/gaxios)
+- [undici](https://github.com/nodejs/undici) 一款为 Node.js 从零构建的 HTTP/1.1 客户端
+- [portfinder](https://github.com/http-party/node-portfinder) 一款简易工具，可查找当前设备上的可用端口或域套接字
+
+## 数据库与存储
+
+### 数据库驱动
+
+- [tedious](https://github.com/tediousjs/tedious) 用于连接 SQL Server 数据库的 Node TDS 模块
+- [@clickhouse/client](https://github.com/ClickHouse/clickhouse-js) ClickHouse 数据库的官方 JavaScript 客户端
+- [@neondatabase/serverless](https://github.com/neondatabase/serverless) 在无服务器函数、Worker 及边缘函数中连接 Neon PostgreSQL 数据库
+- [mysql2](https://github.com/sidorares/node-mysql2) 适用于 Node 的 MySQL 客户端
+- [redis](https://github.com/redis/node-redis) Redis 的 Node.js 客户端
+- [ioredis](https://github.com/redis/ioredis) 功能完整的 Redis Node.js 客户端，支持 Cluster、Sentinel 与管道操作
+- [sqlite3](https://github.com/TryGhost/node-sqlite3) Node.js 的 SQLite3 绑定库
+- [better-sqlite3](https://github.com/WiseLibs/better-sqlite3) 适用于 Node.js 的最快、最简 SQLite3 库
+- [pg](https://github.com/brianc/node-postgres/tree/HEAD/packages/pg) 适用于 Node.js 的非阻塞 PostgreSQL 客户端
+- [postgres](https://github.com/porsager/postgres) 适用于 Node.js、Deno、Bun 以及 CloudFlare 平台的高性能全功能 PostgreSQL 客户端
+  - [pgvector](https://github.com/pgvector/pgvector) Postgres 的开源向量相似度搜索
+- [@aws-sdk/client-dynamodb](https://github.com/aws/aws-sdk-js-v3) AWS SDK v3
+- [weaviate-client](https://github.com/weaviate/typescript-client) 官方 Weaviate TypeScript 客户端
+
+### 对象存储
+
+- [FlyDrive](https://github.com/flydrive-js/core) Node.js 多驱动文件存储库，通过统一 API 操作本地文件系统及 S3、R2、GCS 等云存储
+- [minio](https://github.com/minio/minio-js) 适用于 JavaScript 的 MinIO 客户端 SDK
+- [s3-lite-client](https://github.com/bradenmacdonald/s3-lite-client) 轻量且高性能的 JavaScript S3 客户端
+- [@aws-sdk/client-s3](https://github.com/aws/aws-sdk-js-v3/tree/HEAD/clients/client-s3)
+- [qiniu](https://github.com/qiniu/nodejs-sdk) 七牛云对象存储 SDK
+- [@volcengine/tos-sdk](https://github.com/volcengine/ve-tos-js-sdk) 火山云对象存储 SDK
+- [cos-nodejs-sdk-v5](https://github.com/tencentyun/cos-nodejs-sdk-v5) 腾讯云对象存储 SDK
+- [ali-oss](https://github.com/ali-sdk/ali-oss)  阿里云云对象存储 SDK
+- [esdk-obs-nodejs](https://github.com/huaweicloud/huaweicloud-sdk-nodejs-obs) 华为云对象存储 SDK
+
+### ORM 与查询构建
+
+- [sequelize](https://github.com/sequelize/sequelize) 功能丰富的 ORM
+- [prisma](https://github.com/prisma/orm) 下一代 ORM
+- [mikro-orm](https://github.com/mikro-orm/mikro-orm) 基于数据映射、工作单元与身份映射模式打造的 Node.js TypeScript 对象关系映射框架，支持 MongoDB、MySQL、MariaDB、微软 SQL Server、PostgreSQL 以及 SQLite/libSQL 数据库
+- [typeorm](https://github.com/typeorm/typeorm) 适用于 Node.js 的 TypeScript 与 JavaScript 对象关系映射（ORM）框架，支持 PostgreSQL、MySQL、MariaDB、SQLite、SQL Server、Oracle 等多种数据库
+- [drizzle-orm](https://github.com/drizzle-team/drizzle-orm) ORM
+  - [drizzle-kit](https://github.com/drizzle-team/drizzle-orm/tree/main/drizzle-kit) Drizzle ORM 的命令行迁移工具
+- [knex](https://github.com/knex/knex) 一款适用于 PostgreSQL、MySQL、CockroachDB、SQL Server、SQLite3 及 Oracle 的查询构建器，设计上追求灵活、可移植且使用愉悦。
+
+### 键值存储
+
+- [unstorage](https://github.com/unjs/unstorage) Unstorage 提供异步键值存储 API，具备多驱动挂载、监听及元数据操作等常规特性，内置数十种驱动，且核心体积小巧
+
+### 嵌入式数据库
+
+- [@electric-sql/pglite](https://github.com/electric-sql/pglite) 基于 WebAssembly 的嵌入式 PostgreSQL，可在浏览器、Node.js、Bun 与 Deno 中运行，支持内存、文件系统或 IndexedDB 存储及实时响应式查询
+
+## 文件、文档与媒体
+
+<span id="文件系统"></span>
+
+### 查找与监听
+
+- [fdir](https://github.com/thecodrr/fdir) NodeJS 最快的目录爬取与 glob 匹配库
+- [tinyglobby](https://github.com/SuperchupuDev/tinyglobby) 一个快速、极简的 globby 和 fast-glob 替代品
+- [fast-glob](https://github.com/mrmlnc/fast-glob) 一个适用于 Node.js 的快速高效 glob 库
+- [isbinaryfile](https://github.com/gjtorikian/isBinaryFile) 在 Node.js 中检测文件是否为二进制文件
+- [picomatch](https://github.com/micromatch/picomatch) 一款使用 JavaScript 编写、速度极快且匹配精准的 glob 匹配库
+- [@vscode/ripgrep](https://github.com/microsoft/vscode-ripgrep) 可在 Node 项目中使用 [ripgrep](https://github.com/BurntSushi/ripgrep) 的 npm 模块
+- [ignore](https://github.com/kaelzhang/node-ignore) 用于管理和过滤 .gitignore 规则的工具
+- [readdirp](https://github.com/paulmillr/readdirp) 占用内存与 CPU 资源极低的递归版文件目录读取`fs.readdir`工具
+- [@parcel/watcher](https://github.com/parcel-bundler/watcher) 一款基于原生 C++ 编写的 Node 模块，用于查询和订阅文件系统事件
+- [find-up](https://github.com/sindresorhus/find-up) 通过向上遍历父目录来查找文件或目录
+- [chokidar](https://github.com/paulmillr/chokidar) 精简高效的跨平台文件监听库
+- [minimatch](https://github.com/isaacs/minimatch) 一款基于 JavaScript 实现的 glob 匹配器
+- [glob](https://github.com/isaacs/node-glob) 为 Node.js 提供 glob 模式匹配功能
+- [fast-ignore](https://github.com/fabiospampinato/fast-ignore) 一款高性能的 `.gitignore` 文件解析与处理工具
+
+### 读写与路径
+
+- [tar-fs](https://github.com/mafintosh/tar-fs) tar-stream 的 fs 绑定
+- [read-chunk](https://github.com/sindresorhus/read-chunk) 从文件中读取一个块
+- [del](https://github.com/sindresorhus/del) 删除文件和目录
+- [jsonfile](https://github.com/jprichardson/node-jsonfile) 轻松读写 JSON 文件
+- [rimraf](https://github.com/isaacs/rimraf) 适用于 Node.js 的 rm -rf 风格文件删除工具
+- [atomically](https://github.com/fabiospampinato/atomically) 以原子操作方式可靠地读写文件
+- [fswin](https://github.com/xxoo/node-fswin) 适用于 Windows 系统的 Node.js 文件系统扩展库
+- [fs-extra](https://github.com/jprichardson/node-fs-extra) 为文件系 `fs` 对象提供 `copy`、`remove`、`mkdirs` 等扩展方法
+- [mkdirp](https://github.com/isaacs/node-mkdirp) 递归创建目录
+- [pathe](http://github.com/unjs/pathe) 🛣️ 可直接替换 Node.js path 模块的替代品，确保路径始终被规范化处理
+
+<span id="文件与媒体"></span>
+
+### 文档与数据格式
+
+- [Content Collections](https://github.com/sdorra/content-collections) 将 Markdown、MDX 等内容构建为类型安全的数据集合，支持构建期校验、预处理以及 Next.js、Vite 等框架适配器
+- [csv](https://github.com/adaltas/node-csv) 功能齐全的 CSV 解析器
+- [@opendocsg/pdf2md](https://github.com/opengovsg/pdf2md) 一个 PDF 转 Markdown 转换器
+- [md-to-pdf](https://github.com/simonhaenisch/md-to-pdf) 使用 Node.js 和 Headless Chrome 将 Markdown 文件转换为 PDF 的可定制 CLI 工具
+- [mrmime](https://github.com/lukeed/mrmime) 一款轻量（仅 2.8 千字节）、高性能工具，可通过文件后缀或文件名获取对应的 MIME 类型
+- [rss-parser](https://github.com/rbren/rss-parser) 轻量级 RSS 解析器
+- [hummus](https://github.com/galkahana/HummusJS) 支持 PDF 文件与数据流的创建、修改及解析
+- [html-to-text](https://github.com/html-to-text/node-html-to-text) 高级 HTML 转文本转换器
+- [node-html-parser](https://github.com/taoqf/node-html-parser) 一款极速 HTML 解析器，可生成简化版文档对象模型，并支持基础元素查询功能
+- [node-comment-json](https://github.com/kaelzhang/node-comment-json) 支持解析和序列化带注释的 JSON，保存后注释也会完整保留
+- [iconv-lite](https://github.com/pillarjs/iconv-lite) 纯 JavaScript 实现的字符编码转换工具
+- [plist](https://github.com/TooTallNate/plist.js) 适用于 Node.js 与浏览器的 Apple 属性列表解析 / 构建库，支持 XML、二进制（bplist）以及 OpenStep 格式
+- [ini](https://github.com/npm/ini) JavaScript 版 INI 解析与序列化库
+- [gettext-parser](https://github.com/smhg/gettext-parser) 解析并编译 gettext 的 po 和 mo 文件
+- [sax](https://github.com/isaacs/sax-js) 适用于 JavaScript 的 SAX 风格解析器
+- [xml2js](https://github.com/Leonidas-from-XIV/node-xml2js) XML 转 JavaScript 对象转换器
+- [toml-node](https://github.com/BinaryMuse/toml-node) 适用于 Node.js 与浏览器的 TOML 解析器，兼容解析 TOML v1.1.0 规范
+- [feed](https://github.com/jpmonette/feed) 一款适用于 Node.js 的 RSS、Atom 与 JSON Feed 生成器，让内容聚合简单又直观
+- [marknative](https://github.com/liyown/marknative) 一款 Markdown 渲染引擎，可生成分页式 PNG 与 SVG 输出 — 无需浏览器、无需 Chromium、无需 DOM
+- [chardet](https://github.com/runk/node-chardet) 适用于 NodeJS 的字符编码检测工具
+- [fast-json-stringify](https://github.com/fastify/fast-json-stringify) 比 `JSON.stringify()` 快两倍
+- [officeparser](https://github.com/harshankur/officeParser) 将各类办公文件解析为结构完整的抽象语法树（AST），并能高精度导出多种格式文件
+- [pptx2json](https://github.com/x1-/pptx2json) 将 PPTX 文件解析为 JSON
+- [@kreuzberg/html-to-markdown-node](https://github.com/kreuzberg-dev/html-to-markdown) 高性能且符合 CommonMark 标准的 HTML 转 Markdown 转换器
+
+### 图像与字体
+
+- [skia-canvas](https://github.com/samizdatco/skia-canvas) 基于 Skia 的 Node.js Canvas 实现，支持多线程、GPU 加速和服务端图像生成
+- [image-type](https://github.com/sindresorhus/image-type) 检测 Buffer/Uint8Array 的图像类型
+- [node-vibrant](https://github.com/Vibrant-Colors/node-vibrant) 从图片中提取主色调
+- [@napi-rs/canvas](https://github.com/Brooooooklyn/canvas) 高性能 Skia 画布实现，无任何系统依赖
+- [ipx](https://github.com/unjs/ipx) 高性能、安全且易用的图像优化工具
+- [font-list](https://github.com/oldj/node-font-list) 获取系统中已安装的字体列表
+- [canvas](https://github.com/Automattic/node-canvas) Node canvas 是基于 Cairo 实现的 Node.js 画布库
+- [file-icon](https://github.com/sindresorhus/file-icon) macOS 平台）获取文件或应用程序的图标并导出为 PNG 图片
+- [svg-sprite](https://github.com/svg-sprite/svg-sprite) 海量 SVG 精灵图与堆栈图工具 —— 一款底层 Node.js 模块，可批量处理 SVG 文件，对其进行优化，并生成多种类型的 SVG 精灵图，同时配套输出对应样式表资源
+- [qrcode](https://github.com/soldair/node-qrcode) 二维码生成器
+- [image-size](https://github.com/image-size/image-size) 用于检测图片尺寸的 Node 模块
+- [png-to-ico](https://github.com/steambap/png-to-ico) 将 PNG 转换为 ICO 格式
+- [sharp](https://github.com/lovell/sharp) 高性能 Node.js 图像处理库
+- [imagemin](https://github.com/imagemin/imagemin) 图像压缩
+
+### 压缩归档
+
+- [7zip-min](https://github.com/onikienko/7zip-min) 适用于 Node.js 的最小化跨平台 7-zip 打包/解包工具
+- [yauzl](https://github.com/thejoshwolfe/yauzl) 解压库
+- [adm-zip](https://github.com/cthackers/adm-zip) 压缩&解压缩 ZIP 文件
+- [compressing](https://github.com/node-modules/compressing) 压缩&解压缩
+- [archiver](https://github.com/archiverjs/node-archiver) 用于归档生成的流式接口
+- [tar](https://github.com/isaacs/node-tar) tar for node
+
+### 音视频
+
+- [node-id3](https://github.com/Zazama/node-id3) 纯 JavaScript ID3 标签解析库
+- [hls-parser](https://github.com/kuu/hls-parser) 一款用于读写 HLS 播放列表的简易库
+- [iptv-playlist-parser](https://github.com/freearhey/iptv-playlist-parser) 基础 IPTV 播放列表解析器
+- [ffmpeg-static](https://github.com/eugeneware/ffmpeg-static) 适用于 Mac OSX、Linux 和 Windows 系统的 **FFmpeg 静态二进制文件**
+
+## 命令行与系统集成
+
+<span id="命令行开发"></span>
+
+### 交互界面
+
+- [ink](https://github.com/vadimdemedes/ink) 🌈 适用于交互式命令行应用的 React 框架
+- [inquirer](https://github.com/SBoudrias/Inquirer.js) 一套常用交互式命令行用户界面合集
+- [opentui](https://github.com/anomalyco/opentui) 用于构建终端用户界面的开发库
+- [node-pty](https://github.com/microsoft/node-pty) 在 Node.js 中创建伪终端（pty）
+- [oh-my-logo](https://github.com/shinshin86/oh-my-logo) 在终端中显示带有彩色渐变效果的巨型 ASCII 艺术标识
+- [clack](https://github.com/bombshell-dev/clack) 轻松打造高颜值命令行应用
+
+### 终端输出
+
+- [ora](https://github.com/sindresorhus/ora) 简洁优雅的终端加载动画
+- [chalk](https://github.com/chalk/chalk) 🖍 终端字符串样式处理，专业又好用
+- [gradient-string](https://github.com/bokub/gradient-string)🌈 在终端输出漂亮的渐变色
+- [cli-highlight](https://github.com/felixfbecker/cli-highlight) 终端语法高亮显示
+- [is-unicode-supported](https://github.com/sindresorhus/is-unicode-supported) 检测终端是否支持 Unicode 编码
+- [marked-terminal](https://github.com/mikaelbr/marked-terminal) marked 项目的专属渲染器，可将 Markdown 内容渲染后输出到终端
+- [picocolors](https://github.com/alexeyraspopov/picocolors) 一款体积最小、速度最快的终端输出格式化库，支持 ANSI 颜色渲染
+- [terminal-link](https://github.com/sindresorhus/terminal-link) 在终端中创建可点击的链接
+- [console-table-printer](https://github.com/console-table-printer/console-table-printer) 在控制台打印美观的表格
+- [@colors/colors](https://github.com/DABH/colors.js) 在 Node.js 控制台中输出彩色文本
+- [log-symbols](https://github.com/sindresorhus/log-symbols) 适配不同日志级别的彩色标识符号
+- [qrcode-terminal](https://github.com/gtanner/qrcode-terminal) 在终端中直接渲染二维码
+- [osc-progress](https://github.com/steipete/osc-progress) 终端进度条 的轻量级库
+- [strip-ansi](https://github.com/chalk/strip-ansi) 从字符串中移除 ANSI 转义码
+- [wrap-ansi](https://github.com/chalk/wrap-ansi) 对包含 ANSI 转义码的字符串进行自动换行处理
+
+### 参数解析
+
+- [cac](https://github.com/cacjs/cac) 一款简洁却强大的框架，用于构建命令行应用程序
+- [yargs](https://github.com/yargs/yargs) 解析命令行参数
+- [yargs-parser](https://github.com/yargs/yargs-parser) 💪 为 yargs 提供支持的强大参数解析器
+- [citty](https://github.com/unjs/citty) 优雅型命令行构建工具
+- [commander](https://github.com/tj/commander.js) 让 Node.js 命令行界面的开发变得简单
+
+<span id="系统集成"></span>
+
+### 环境与配置
+
+- [ci-info](https://github.com/watson/ci-info) 获取当前持续集成环境的详细信息
+- [is-ci](https://github.com/watson/is-ci) 检测当前环境是否为 CI 服务器
+- [is-docker](https://github.com/sindresorhus/is-docker) 检查进程是否在 Docker 容器内运行
+- [detect-libc](https://github.com/lovell/detect-libc) 用于检测 Linux 系统所搭载 C 标准库（libc）实现详情的 Node.js 模块
+- [@t3-oss/env-core](https://github.com/t3-oss/t3-env) 简易实现类型安全环境变量
+- [conf](https://github.com/sindresorhus/conf) 为应用或模块提供简洁的配置管理方案
+- [dotenv-cli](https://github.com/entropitor/dotenv-cli) 用于加载 dotenv 配置文件的命令行工具
+- [c12](https://github.com/unjs/c12) 智能配置加载器
+- [systeminformation](https://github.com/sebhildebrandt/systeminformation) 系统信息库
+- [@dotenvx/dotenvx](https://github.com/dotenvx/dotenvx) 一款安全版 dotenv—— 由 dotenv 原作者开发
+- [dotenv](https://npmx.dev/package/dotenv) 为 Node.js 项目从 .env 文件中加载环境变量
+
+### 进程与 Shell
+
+- [shelljs](https://github.com/shelljs/shelljs) Node.js 便携式 Unix Shell 命令
+- [shx](https://github.com/shelljs/shx) Node.js 便携式 Shell 命令
+- [open](https://github.com/sindresorhus/open) 跨平台地打开 URL、文件、可执行程序等
+- [fix-path](https://github.com/sindresorhus/fix-path) 修复 macOS 与 Linux 系统下图形界面应用启动时的 $PATH 环境变量问题
+- [tinypool](https://github.com/tinylibs/tinypool) 极简轻量的 Node.js 工作线程池实现（仅 38KB）
+- [tinyexec](https://github.com/tinylibs/tinyexec) 基于 child_process 封装的轻量高层接口
+- [execa](https://github.com/sindresorhus/execa) 面向人类的进程执行工具
+- [shell-env](https://github.com/sindresorhus/shell-env) 从终端 Shell 中获取环境变量
+- [zx](https://github.com/google/zx) 一款用于编写更优质脚本的工具
+- [spawn-rx](https://github.com/anaisbetts/spawn-rx) child_process.spawn 的 Observable 版与 Promise 版实现
+- [kill-port](https://github.com/tiaanduplessis/kill-port) 终止指定端口上运行的进程
+
+### Git
+
+- [dugite](https://github.com/desktop/dugite) 用于在 Node 应用中操作 Git 的简洁易用绑定库
+- [isomorphic-git](https://github.com/isomorphic-git/isomorphic-git) 一款适用于 Node.js 与浏览器环境的纯 JavaScript 版 Git 实现
+- [simple-git](https://github.com/steveukx/git-js/tree/main/simple-git) 一款轻量级接口，可在任意 Node.js 应用中运行 Git 命令
+
+### 原生模块
+
+- [node-gyp](https://github.com/nodejs/node-gyp) Node.js 原生插件构建工具
+- [node-addon-api](https://github.com/nodejs/node-addon-api) 用于在 C++ 中调用 Node-API 的模块
+- [native-keymap](https://github.com/Microsoft/node-native-keymap) 获取操作系统底层键盘布局和键位映射
+- [nan](https://github.com/nodejs/nan) Node.js 原生抽象层
+- [node-pre-gyp](https://github.com/mapbox/node-pre-gyp) 用于便捷部署 C++ 原生插件二进制包的 Node.js 工具
+- [uiohook-napi](https://github.com/SnosMe/uiohook-napi)
+- [registry-js](https://github.com/desktop/registry-js) 一款简洁、设计风格明确的 Windows 注册表操作库
+
+### 桌面能力
+
+- [clipboardy](https://github.com/sindresorhus/clipboardy) 访问系统剪贴板（复制 / 粘贴）
+
+<span id="任务调度与同步"></span>
+
+### 工作流与任务调度
+
+- [inngest](https://www.npmjs.com/package/inngest) Inngest 官方 TypeScript / JavaScript SDK，用于定义事件触发与定时执行的持久化工作流，支持步骤级重试与并发控制，配合 Inngest 云服务或自托管服务端使用
+- [@dbos-inc/dbos-sdk](https://github.com/dbos-inc/dbos-transact-ts) 基于 PostgreSQL 的 TypeScript 持久化工作流 SDK，自动记录步骤并在故障后恢复，提供任务队列、定时调度与事件处理
+- [pg-boss](https://github.com/timgit/pg-boss) 基于 PostgreSQL 的 Node.js 后台任务队列，支持事务内创建任务、并发处理、定时与延迟调度、自动重试及死信队列，无需额外部署消息代理
+- [BullMQ](https://github.com/taskforcesh/bullmq) 基于 Redis 的分布式后台任务队列，提供 Node.js / TypeScript API，支持任务优先级、延迟与重复调度、并发控制、限流、去重及父子任务依赖，并提供 Python、Rust 等语言实现
+- [node-schedule](https://github.com/node-schedule/node-schedule) 任务调度器
+- [cron-parser](https://github.com/harrisiirak/cron-parser) 用于解析 crontab 指令的 Node.js 库
+
+### 异步钩子与脚本编排
+
+- [hookable](https://github.com/unjs/hookable) 异步钩子
+- [npm-run-all2](https://github.com/bcomnes/npm-run-all2) 一款可并行或串行执行多条 npm 脚本的命令行工具
+- [wait-on](https://github.com/jeffbski/wait-on) 等待文件、端口、套接字和 HTTP (S) 资源变为可用状态
+- [concurrently](https://github.com/open-cli-tools/concurrently) 并行运行命令
+
+### 浏览器自动化
+
+- [chrome-capture](https://github.com/paulirish/chrome-capture) Chrome 标签页录制 CLI 与 JavaScript 库，使用 Chrome 153+ 的原生录制接口输出带可选标签页音频的 AV1 MP4，支持 Playwright、Puppeteer 和 CDP，无需 FFmpeg
+- [puppeteer](https://github.com/puppeteer/puppeteer) 适用于 Chrome 和 Firefox 的 JavaScript API
+- [@sparticuz/chromium](https://github.com/Sparticuz/chromium) 无服务器平台专用 Chromium
+
+## 云服务与第三方 SDK
+
+<span id="第三方服务-sdk"></span>
+
+### 基础设施 SDK
+
+- [dockerode](https://github.com/apocas/dockerode) 基于 Node.js 封装的 Docker 远程接口模块
+
+### 通信与机器人
+
+- [Satori](https://github.com/satorijs/satori) 通用即时通信协议与 TypeScript 开发套件，通过适配器统一接入 Discord、Telegram、飞书、钉钉等平台，支持消息事件与多账号管理
+- [@wecom/aibot-node-sdk](https://github.com/WecomTeam/aibot-node-sdk) 企业微信 AI 机器人官方 Node.js SDK
+- [koishi](https://github.com/koishijs/koishi) 跨平台、可扩展的 TypeScript 聊天机器人框架，支持 QQ、Telegram、Discord、飞书等平台和插件市场
+- [dingtalk-stream](https://github.com/open-dingtalk/dingtalk-stream-sdk-nodejs) 钉钉支持 Stream 模式接入事件推送、机器人收消息以及卡片回调，该 SDK 实现了 Stream 模式
+- [node-telegram-bot-api](https://github.com/yagop/node-telegram-bot-api) 适用于 NodeJS 的 Telegram 机器人接口
+- [wechaty](https://github.com/wechaty/wechaty) 面向聊天机器人开发者的对话式RPA软件开发工具包
+- [@snazzah/davey](https://github.com/Snazzah/davey) Discord DAVE 协议 / 组件
+- [@whiskeysockets/baileys](https://github.com/WhiskeySockets/Baileys) 基于 Socket 实现的、适用于 WhatsApp Web 的 TS/JavaScript 接口
+- [discord-api-types](https://github.com/discordjs/discord-api-types) 与 Discord API 保持同步的类型定义，按 API 版本进行版本管理
+- [grammy](https://github.com/grammyjs/grammY) Telegram 机器人框架
+  - [@grammyjs/transformer-throttler](https://github.com/grammyjs/transformer-throttler) 为 grammY 提供频率限制功能
+
+### 云平台与支付
+
+- [yahoo-finance2](https://github.com/gadicc/yahoo-finance2) 雅虎财经非官方 API，配套命令行工具、MCP 服务与智能体技能
+- [@larksuiteoapi/node-sdk](https://github.com/larksuite/node-sdk) 飞书开放 Node.js SDK
+- [convex](https://github.com/get-convex/convex-backend/tree/HEAD/npm-packages/convex) 适用于 Convex 的 TypeScript 后端 SDK、客户端库和 CLI
+- [@neteasecloudmusicapienhanced/api](https://github.com/NeteaseCloudMusicApiEnhanced/api-enhanced) 全网最全的网易云音乐 API 接口
+- [@vercel/sdk](https://github.com/vercel/sdk) 具备类型安全特性的 TypeScript 开发工具包，可用于调用 Vercel 提供的 REST 接口
+- [ethers.js](https://github.com/ethers-io/ethers.js) 基于 JavaScript 实现的完整以太坊库与钱包工具
+- [app-store-server-api](https://github.com/agisboye/app-store-server-api) 适用于 App Store 服务器 API 的 Node.js 客户端
+- [@workos-inc/node](https://github.com/workos/workos-node) 用于对接 WorkOS API 的官方 Node 软件开发工具包
+- [aws-sdk](https://github.com/aws/aws-sdk-js)  AWS SDK v2
+- [resend](https://github.com/resend/resend-node) Resend 官方 Node.js 软件开发工具包
+- [stripe](https://github.com/stripe/stripe-node) 适用于 Stripe API 的 Node.js 库
+- [google-cloud-node](https://github.com/googleapis/google-cloud-node)
+
+### GitHub
+
+- [octokit](https://github.com/octokit/octokit.js) 面向浏览器、Node.js 与 Deno 的 GitHub 全功能 SDK，覆盖 REST、GraphQL、GitHub App、Webhooks 与 OAuth
+- [@octokit/core](https://github.com/octokit/core.js) 适配 GitHub REST 和 GraphQL 接口、支持扩展的客户端
+  - [@octokit/plugin-paginate-graphql](https://github.com/octokit/plugin-paginate-graphql.js)
+  - [@octokit/plugin-paginate-rest](https://github.com/octokit/plugin-paginate-rest.js)
+  - [@octokit/plugin-rest-endpoint-methods](https://github.com/octokit/plugin-rest-endpoint-methods.js)
+- [@octokit/rest](https://github.com/octokit/rest.js) 适用于 JavaScript 的 GitHub REST API 客户端
+
+## 日志与可观测性
+
+- [logtape](https://github.com/dahlia/logtape) 零依赖、不打扰式日志库，适用于 Deno、Node.js、Bun、浏览器和边缘函数
+- [why-is-node-running](https://github.com/mafintosh/why-is-node-running) Node 在运行但不知道原因
+- [morgan](https://github.com/expressjs/morgan) 适用于 Node.js 的 HTTP 请求日志记录中间件
+- [prometheus-api-metrics](https://github.com/PayU/prometheus-api-metrics) 使用 Prometheus 对 Node.js 微服务进行 API 和进程监控
+- [stack-trace](https://github.com/felixge/node-stack-trace) 获取 V8 栈追踪信息，并以 CallSite 对象数组形式返回
+- [otel](https://github.com/kubiks-inc/otel) 专为 TypeScript 可观测性打造的一站式遥测开发工具包
+- [consola](https://github.com/unjs/consola) 🐨 适用于 Node.js 和浏览器的优雅控制台日志器
+- [signale](https://github.com/klaudiosinani/signale) 高度可配置的日志库
+- [winston](https://github.com/winstonjs/winston) 一款适用于几乎所有场景的日志工具
+  - [winston-daily-rotate-file](https://github.com/winstonjs/winston-daily-rotate-file) 每日生成轮换日志文件
+- [pino](https://github.com/pinojs/pino) 🌲 极速、纯原生 JSON 日志库
+  - [pino-pretty](https://github.com/pinojs/pino-pretty) Pino 日志行基础美化工具
+- [roarr](https://github.com/gajus/roarr) 适用于 Node.js 与浏览器的 JSON 日志库，支持结构化上下文、环境变量配置和外部传输
+- [evlog](https://github.com/HugoRCD/evlog) 好用易懂的日志系统。支持宽事件、结构化错误，告别混乱无序
+- [opentelemetry-js](https://github.com/open-telemetry/opentelemetry-js) OpenTelemetry JavaScript 客户端
+  - [@opentelemetry/exporter-jaeger](https://github.com/open-telemetry/opentelemetry-js/blob/main/doc/3.x/migration-guide.md) 已弃用，支持于 2024 年 3 月结束，3.x 已移除；保留供旧项目参考，新项目使用 OTLP exporter
+- [universal-analytics](https://github.com/peaksandpies/universal-analytics) 一款用于对接谷歌通用分析服务与测量协议的 Node 模块
