@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <!--<?- GENERATOR ?>-->
+    <!--<?- HEAD ?>-->
+    <script>
+      document.addEventListener('touchstart', function (e) {
+        if (e.touches.length > 1) e.preventDefault()
+      }, { passive: false })
+      document.addEventListener('gesturestart', function (e) {
+        e.preventDefault()
+      }, { passive: false })
+    </script>
+  </head>
+
+  <body>
+    <div id="__rspress_root"><!--<?- DOC_CONTENT ?>--></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

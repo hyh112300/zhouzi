@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import { Header } from '@/components/layout/Header'
+import { MobileZoomGuard } from '@/components/layout/MobileZoomGuard'
 import { SmoothScrollProvider } from '@/components/layout/SmoothScrollProvider'
 import { ThemeProvider } from '@/components/layout/ThemeProvider'
 import { Footer } from '@/components/sections/Footer'
@@ -22,6 +23,9 @@ const jetbrainsMono = JetBrains_Mono({
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  viewportFit: 'cover',
   themeColor: '#0A0A0B',
 }
 
@@ -71,6 +75,7 @@ export default function RootLayout({
         className={`${inter.variable} ${jetbrainsMono.variable} font-body bg-bg-primary text-text-primary antialiased`}
       >
         <ThemeProvider>
+          <MobileZoomGuard />
           <SmoothScrollProvider>
             <Header />
             <main className="relative">{children}</main>

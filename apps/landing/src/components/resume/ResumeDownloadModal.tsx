@@ -325,7 +325,7 @@ export function ResumeDownloadModal({
                                 value={answer}
                                 onChange={e => setAnswer(e.target.value)}
                                 placeholder="输入数字答案"
-                                className="w-full rounded-lg border border-border bg-bg-primary px-3 py-2 text-sm text-text-primary outline-none transition-colors focus:border-accent"
+                                className="w-full rounded-lg border border-border bg-bg-primary px-3 py-2 text-base text-text-primary outline-none transition-colors focus:border-accent"
                               />
                             </div>
                             <p className="text-[11px] text-text-tertiary">

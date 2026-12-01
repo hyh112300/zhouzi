@@ -43,6 +43,8 @@
 
 html {
   scroll-behavior: smooth;
+  touch-action: pan-x pan-y;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -50,6 +52,7 @@ body {
   color: var(--color-text-primary);
   font-family: var(--font-body);
   overflow-x: hidden;
+  touch-action: pan-x pan-y;
 }
 
 /* ─── Light Theme ─── */

@@ -22,6 +22,11 @@ export default defineConfig({
   sitemap: {
     siteUrl: 'https://zhouzi.icu/blog',
   },
+  builderConfig: {
+    html: {
+      template: path.join(__dirname, 'index.html'),
+    },
+  },
   llms: true,
   themeConfig: {
     socialLinks: [
