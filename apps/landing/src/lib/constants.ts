@@ -16,22 +16,23 @@ export const SOCIAL = {
 } as const
 
 export const SECTION_CHAPTERS: SectionChapter[] = [
-  { id: 'intro', index: '01', code: 'INTRO', label: '控制台' },
-  { id: 'about', index: '02', code: 'ABOUT', label: '工程画像' },
-  { id: 'skills', index: '03', code: 'STACK', label: '能力矩阵' },
-  { id: 'experience', index: '04', code: 'CAREER', label: '履历对比' },
-  { id: 'projects', index: '05', code: 'WORKS', label: '核心项目' },
-  { id: 'notes', index: '06', code: 'NOTES', label: '沉淀与联系' },
+  { id: 'intro', index: '01', code: 'INTRO', label: '简介' },
+  { id: 'about', index: '02', code: 'ABOUT', label: '关于' },
+  { id: 'skills', index: '03', code: 'STACK', label: '技术栈' },
+  { id: 'experience', index: '04', code: 'CAREER', label: '经历' },
+  { id: 'projects', index: '05', code: 'WORKS', label: '项目' },
+  { id: 'blog', index: '06', code: 'BLOG', label: '知识库' },
+  { id: 'contact', index: '07', code: 'CONTACT', label: '联系' },
 ]
 
 export const NAV_ITEMS: NavItem[] = [
-  { id: 'about', label: '画像', href: '/#about' },
-  { id: 'skills', label: '能力', href: '/#skills' },
-  { id: 'experience', label: '履历', href: '/#experience' },
+  { id: 'about', label: '关于', href: '/#about' },
+  { id: 'skills', label: '技能', href: '/#skills' },
+  { id: 'experience', label: '经历', href: '/#experience' },
   { id: 'projects', label: '项目', href: '/#projects' },
-  { id: 'notes', label: '联系', href: '/#notes' },
   { label: '在线简历', href: '/resume' },
   { label: '知识库', href: '/blog/' },
+  { id: 'contact', label: '联系', href: '/#contact' },
 ]
 
 export const SKILLS: Skill[] = [
