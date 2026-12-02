@@ -28,11 +28,12 @@ export async function GET(req: Request) {
   }
 
   const fileBuffer = await readFile(pdfPath)
+  const utf8Filename = encodeURIComponent('霍英豪-前端开发工程师.pdf')
   return new NextResponse(fileBuffer, {
     status: 200,
     headers: {
       'Content-Type': 'application/pdf',
-      'Content-Disposition': 'attachment; filename="Zhouzi-Frontend-Resume.pdf"',
+      'Content-Disposition': `attachment; filename="Zhouzi-Frontend-Resume.pdf"; filename*=UTF-8''${utf8Filename}`,
       'Cache-Control': 'no-store',
     },
   })

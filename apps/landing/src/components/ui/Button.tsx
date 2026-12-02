@@ -20,20 +20,20 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         className={cn(
           'group relative inline-flex items-center justify-center rounded-lg font-medium transition-all duration-300',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary',
+          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary',
           'disabled:pointer-events-none disabled:opacity-50',
           {
             primary:
-              'bg-accent text-bg-primary hover:bg-accent-hover active:scale-[0.98]',
+              'bg-accent text-white hover:bg-accent-hover active:scale-[0.98] shadow-sm',
             ghost:
-              'text-text-secondary hover:text-text-primary hover:bg-white/5',
+              'text-text-secondary hover:text-text-primary hover:bg-text-primary/[0.06]',
             outline:
-              'border border-border text-text-primary hover:bg-white/5 hover:border-accent',
+              'border border-border-light bg-bg-surface/50 text-text-primary hover:bg-text-primary/[0.05] hover:border-accent/60',
           }[variant],
           {
             sm: 'h-8 px-3 text-sm',
             md: 'h-10 px-4 text-sm',
-            lg: 'h-12 px-6 text-base',
+            lg: 'h-11 px-5 text-sm md:text-base',
           }[size],
           className,
         )}

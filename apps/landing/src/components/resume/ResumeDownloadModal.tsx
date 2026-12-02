@@ -208,7 +208,7 @@ export function ResumeDownloadModal({
 
       const link = document.createElement('a')
       link.href = data.downloadUrl
-      link.download = 'Zhouzi-Frontend-Resume.pdf'
+      link.download = '霍英豪-前端开发工程师.pdf'
       document.body.appendChild(link)
       link.click()
       link.remove()

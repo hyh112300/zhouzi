@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import { Header } from '@/components/layout/Header'
 import { MobileZoomGuard } from '@/components/layout/MobileZoomGuard'
+import { ScrollCoordinatorProvider } from '@/components/layout/ScrollCoordinator'
 import { SmoothScrollProvider } from '@/components/layout/SmoothScrollProvider'
 import { ThemeProvider } from '@/components/layout/ThemeProvider'
 import { Footer } from '@/components/sections/Footer'
@@ -26,7 +27,10 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   viewportFit: 'cover',
-  themeColor: '#0A0A0B',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f5efe6' },
+    { media: '(prefers-color-scheme: dark)', color: '#0c0d10' },
+  ],
 }
 
 export const metadata: Metadata = {
@@ -64,22 +68,38 @@ export const metadata: Metadata = {
   },
 }
 
+const THEME_INIT_SCRIPT = `(() => {
+  try {
+    const stored = localStorage.getItem('theme-mode');
+    const sysLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+    const theme = (stored === 'light' || stored === 'dark') ? stored : (sysLight ? 'light' : 'dark');
+    const root = document.documentElement;
+    root.classList.toggle('dark', theme === 'dark');
+    root.classList.toggle('light', theme === 'light');
+  } catch {}
+})();`
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
   return (
-    <html lang="zh-CN" className="dark" suppressHydrationWarning>
+    <html lang="zh-CN" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body
         className={`${inter.variable} ${jetbrainsMono.variable} font-body bg-bg-primary text-text-primary antialiased`}
       >
         <ThemeProvider>
           <MobileZoomGuard />
           <SmoothScrollProvider>
-            <Header />
-            <main className="relative">{children}</main>
-            <Footer />
+            <ScrollCoordinatorProvider>
+              <Header />
+              <main className="relative">{children}</main>
+              <Footer />
+            </ScrollCoordinatorProvider>
           </SmoothScrollProvider>
         </ThemeProvider>
       </body>

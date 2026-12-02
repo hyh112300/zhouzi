@@ -1,32 +1,42 @@
 @import 'tailwindcss';
 
-/* ─── Design System Tokens ─── */
+/* ─── Design System Tokens (Anodized Obsidian Dark + Ceramic Light) ─── */
 @theme {
-  /* Brand Colors - Warm Gold Accent */
-  --color-accent: #d4a853;
-  --color-accent-hover: #e8c06a;
-  --color-accent-muted: rgba(212, 168, 83, 0.12);
-  --color-accent-glow: rgba(212, 168, 83, 0.06);
+  /* Brand Colors - Restrained Terracotta & Mineral Verdigris */
+  --color-accent: #d97745;
+  --color-accent-hover: #e88e5e;
+  --color-accent-muted: rgba(217, 119, 69, 0.14);
+  --color-accent-glow: rgba(217, 119, 69, 0.08);
 
-  /* Background - layered dark for depth */
-  --color-bg-primary: #0a0a0b;
-  --color-bg-secondary: #0e0e11;
-  --color-bg-surface: #131316;
-  --color-bg-elevated: #19191d;
-  --color-border: rgba(255, 255, 255, 0.06);
-  --color-border-light: rgba(255, 255, 255, 0.1);
+  --color-signal: #2fa39b;
+  --color-signal-muted: rgba(47, 163, 155, 0.14);
 
-  /* Text - maximum contrast */
-  --color-text-primary: #ffffff;
-  --color-text-secondary: #a1a1aa;
-  --color-text-tertiary: #71717a;
+  /* Background - layered mineral slate */
+  --color-bg-primary: #0c0d10;
+  --color-bg-secondary: #101217;
+  --color-bg-surface: #15181f;
+  --color-bg-elevated: #1c2029;
+  --color-border: rgba(236, 234, 228, 0.09);
+  --color-border-light: rgba(236, 234, 228, 0.18);
 
-  --color-glass: rgba(14, 14, 17, 0.85);
+  /* Text - warm ivory contrast */
+  --color-text-primary: #eceae4;
+  --color-text-secondary: #9c9990;
+  --color-text-tertiary: #67655e;
+
+  --color-glass: rgba(12, 13, 16, 0.82);
+
+  /* Hardware Console Bezel */
+  --color-bezel-hi: #343944;
+  --color-bezel: #22262f;
+  --color-bezel-lo: #12141a;
+  --color-bezel-edge: rgba(236, 234, 228, 0.16);
+  --color-groove: #07080b;
 
   /* Typography */
-  --font-display: 'Inter Display', system-ui, sans-serif;
+  --font-display: 'Inter Display', 'Inter', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Animations */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -42,7 +52,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   touch-action: pan-x pan-y;
   -webkit-text-size-adjust: 100%;
 }
@@ -51,34 +60,44 @@ body {
   background-color: var(--color-bg-primary);
   color: var(--color-text-primary);
   font-family: var(--font-body);
-  overflow-x: hidden;
+  overflow-x: clip;
   touch-action: pan-x pan-y;
+  transition: background-color 0.4s ease, color 0.3s ease;
 }
 
-/* ─── Light Theme ─── */
+/* ─── Light Theme (Warm Ceramic Architectural Paper) ─── */
 .light {
-  --color-accent: #c49a3f;
-  --color-accent-hover: #b88a30;
-  --color-accent-muted: rgba(196, 154, 63, 0.12);
-  --color-accent-glow: rgba(196, 154, 63, 0.06);
+  --color-accent: #c25e33;
+  --color-accent-hover: #a84c25;
+  --color-accent-muted: rgba(194, 94, 51, 0.12);
+  --color-accent-glow: rgba(194, 94, 51, 0.07);
 
-  --color-bg-primary: #f8f8f6;
-  --color-bg-secondary: #ffffff;
-  --color-bg-surface: #ffffff;
+  --color-signal: #1c857e;
+  --color-signal-muted: rgba(28, 133, 126, 0.12);
+
+  --color-bg-primary: #f5efe6;
+  --color-bg-secondary: #ede4d6;
+  --color-bg-surface: #fbf8f3;
   --color-bg-elevated: #ffffff;
-  --color-border: rgba(0, 0, 0, 0.08);
-  --color-border-light: rgba(0, 0, 0, 0.12);
+  --color-border: rgba(43, 41, 38, 0.12);
+  --color-border-light: rgba(43, 41, 38, 0.24);
 
-  --color-text-primary: #1a1a1a;
-  --color-text-secondary: #6b6b6b;
-  --color-text-tertiary: #999999;
+  --color-text-primary: #24221f;
+  --color-text-secondary: #5e5951;
+  --color-text-tertiary: #8c8478;
 
-  --color-glass: rgba(255, 255, 255, 0.85);
+  --color-glass: rgba(245, 239, 230, 0.85);
+
+  --color-bezel-hi: #e8d8c7;
+  --color-bezel: #c9b29b;
+  --color-bezel-lo: #937b65;
+  --color-bezel-edge: rgba(255, 255, 255, 0.5);
+  --color-groove: #261f1b;
 }
 
 /* ─── Scrollbar ─── */
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 5px;
 }
 
 ::-webkit-scrollbar-track {
@@ -86,43 +105,39 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 2px;
+  background: rgba(236, 234, 228, 0.12);
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(236, 234, 228, 0.24);
 }
 
 .light ::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.15);
+  background: rgba(43, 41, 38, 0.16);
 }
 
 .light ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(43, 41, 38, 0.28);
 }
 
 /* ─── Selection ─── */
 ::selection {
-  background: var(--color-accent-muted);
-  color: var(--color-accent);
-}
-
-.light ::selection {
-  color: #ffffff;
+  background: var(--color-signal-muted);
+  color: var(--color-text-primary);
 }
 
 /* ─── Glass Effect ─── */
 .glass {
   background: var(--color-glass);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--color-border);
 }
 
 /* ─── Section Container ─── */
 .section-container {
-  max-width: 72rem;
+  max-width: 74rem;
   margin: 0 auto;
   padding: 0 2rem;
 }
@@ -133,6 +148,39 @@ body {
   }
 }
 
+/* ─── Architectural Instrument Textures ─── */
+.instrument-grid {
+  background-image:
+    linear-gradient(var(--color-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+.bezel-shell {
+  background:
+    radial-gradient(120% 180% at 14% -30%, rgba(255, 255, 255, 0.22), transparent 44%),
+    linear-gradient(154deg, var(--color-bezel-hi) 0%, var(--color-bezel) 45%, var(--color-bezel-lo) 100%);
+  border: 1px solid var(--color-bezel-edge);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.28),
+    0 24px 48px -28px rgba(0, 0, 0, 0.55);
+}
+
+.light .bezel-shell {
+  background:
+    radial-gradient(120% 180% at 14% -30%, rgba(255, 255, 255, 0.55), transparent 44%),
+    linear-gradient(154deg, var(--color-bezel-hi) 0%, var(--color-bezel) 45%, var(--color-bezel-lo) 100%);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.44),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.16),
+    0 28px 44px -30px rgba(59, 43, 31, 0.35);
+}
+
 /* ─── Text Gradient ─── */
 .text-gradient {
   background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-hover) 100%);
@@ -140,6 +188,7 @@ body {
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -153,7 +202,7 @@ body {
 
 /* ─── Focus Visible ─── */
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-signal);
   outline-offset: 2px;
 }
 

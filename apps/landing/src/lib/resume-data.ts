@@ -19,7 +19,7 @@ export interface ResumeWorkItem {
 export const RESUME_PROFILE = {
   name: '肘子（Zhouzi）',
   title: '前端开发工程师',
-  meta: '4 年+ 前端经验 · 本科 · 电子信息工程 · 北京',
+  meta: '4 年+ 前端经验 · 本科 · 电子信息工程 · 南京 / 苏州 / 杭州',
   email: 'hyh112300@163.com',
   github: 'https://github.com/hyh112300',
   githubHandle: 'github.com/hyh112300',
@@ -117,7 +117,7 @@ export const RESUME_PROFILE = {
         '派驻国有大行与城商行一线研发团队，承担微信银行与内部协同平台的前端开发、缺陷攻坚及前后端分离架构升级。',
       projects: [
         {
-          name: '某城商行理财经理一体化工作平台',
+          name: '北京银行「掌上银行家」一体化工作平台',
           role: '核心前端开发',
           period: '2024.12 – 2025.06',
           stack: ['Vue', 'Element UI', 'ECharts', 'uni-App', 'WebSocket'],
