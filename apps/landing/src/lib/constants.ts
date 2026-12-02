@@ -128,7 +128,7 @@ export const SKILLS: Skill[] = [
   {
     name: '多步状态机重构',
     category: 'ai-engineering',
-    summary: '拆解高耦合实名认证与信贷链路，落地路由 replace 栈治理与回退下游状态清理。',
+    summary: '拆解高耦合实名认证与信贷链路，落地通用流程外壳与回退 Vuex 下游状态清理。',
     projectIds: ['app-h5', 'wechat-loan'],
   },
 
@@ -136,7 +136,7 @@ export const SKILLS: Skill[] = [
   {
     name: 'Vite / Webpack',
     category: 'tools',
-    summary: '推动构建配置治理、按需懒加载与认证图片资源体积大幅压降（72KB → 19KB）。',
+    summary: '推动构建配置治理、按需懒加载与多品牌打包发布，支撑十余个版本稳定交付。',
     projectIds: ['ai-workbench', 'app-h5', 'wechat-loan'],
   },
   {
@@ -171,7 +171,7 @@ export const EXPERIENCES: Experience[] = [
       '主力负责多品牌 App 内嵌 H5 主站重构，并从 0 到 1 主导 AI 智能体工作台及深度研究 Web 应用的前端工程化上线。',
     metrics: [
       { label: '报告前端导出', value: '~1s' },
-      { label: '认证图片压缩', value: '72→19KB' },
+      { label: '生产稳定', value: '0 事故' },
       { label: '跨端容器兼容', value: '3 端' },
     ],
     highlights: [
@@ -306,10 +306,10 @@ export const PROJECTS: Project[] = [
     role: '主力维护与核心重构',
     period: '2025.07 — 2026.11',
     description:
-      '一套代码支撑多品牌与 iOS / Android / 鸿蒙容器的核心 H5 主站；主导实名认证拆分重构、回退下游状态清理、多端 WebView 桥接兼容与路由栈治理。',
+      '一套代码支撑多品牌与 iOS / Android / 鸿蒙容器的核心 H5 主站；主导实名认证拆分重构、回退下游状态清理、多登录方式收敛与多端 WebView 桥接兼容。',
     tags: ['Vue 2', 'Vuex', 'mand-mobile', 'WebView Bridge'],
     metrics: [
-      { label: '资源压缩', value: '72→19KB' },
+      { label: '生产交付', value: '0 事故' },
       { label: '兼容容器', value: '3 端' },
     ],
   },

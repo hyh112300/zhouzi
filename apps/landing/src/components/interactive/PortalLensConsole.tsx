@@ -500,7 +500,7 @@ function paintScenarios(
         { name: '03-04 绑卡/人脸', status: isRolledBack ? '已清空 null' : 'token: ok', statusColor: isRolledBack ? '#fca5a5' : '#6ee7de', purged: isRolledBack },
       ]
     : [
-        { name: '01 OCR 上传', status: 'img: 19KB ✓', statusColor: '#6ee7de', purged: false },
+        { name: '01 OCR 上传', status: 'ocr: ok ✓', statusColor: '#6ee7de', purged: false },
         { name: '02 信息快照', status: isRolledBack ? '正在重新编辑 ↺' : 'snapshot: ok', statusColor: isRolledBack ? '#f3a67e' : '#6ee7de', purged: false },
         { name: '03 银行卡识别', status: isRolledBack ? 'state: null (已清)' : 'card: 6222****', statusColor: isRolledBack ? '#fca5a5' : '#6ee7de', purged: isRolledBack },
         { name: '04 人脸核验', status: isRolledBack ? 'token: null (已清)' : 'faceToken: ok', statusColor: isRolledBack ? '#fca5a5' : '#6ee7de', purged: isRolledBack },
@@ -537,7 +537,7 @@ function paintScenarios(
   truthCtx.fillText(
     isRolledBack
       ? '下游第 3、4 步数据与路由历史已清理，杜绝回退改证后的脏状态提交'
-      : '正常通过态：四个步骤数据完整校验，图片体积由 72KB 压缩至 19KB',
+      : '正常通过态：四个步骤数据完整校验，支持多角色与证件类型平滑提交',
     pad,
     h - pad - 6,
   )
