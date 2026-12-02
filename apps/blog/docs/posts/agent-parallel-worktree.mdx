@@ -1,0 +1,112 @@
+---
+date: 2026-12-02
+authors: ['zhouzi']
+description: '用 Git Worktree 隔离工作目录、索引和分支，让多个 Agent 真正并行开发。'
+tags: ['AI Coding', 'Claude Code', 'Git Worktree']
+sidebar: false
+pageType: doc-wide
+---
+
+# 多 Agent 并发开发：用 Git Worktree 隔离工作区
+
+单 Agent 的问题是串行：改代码、跑构建、人工 Review 只能排队。多开几个终端又会互相踩，问题主要出在三层：
+
+| 冲突层次            | 表现                                             | Worktree 能否解决    |
+| ------------------- | ------------------------------------------------ | -------------------- |
+| **工作目录**        | 两个 Agent 改同一个文件，后写入的覆盖先写入的    | ✅ 各自独立目录      |
+| **Git 索引与 HEAD** | 一个在暂存、提交，另一个在切分支，暂存区互相污染 | ✅ 独立 index/branch |
+| **任务上下文**      | 两边看不到对方的改动和假设，合并时才发现冲突     | ❌ 只能靠任务拆分    |
+
+前两个 Worktree 直接解决；第三个是协作问题，工具帮不上忙。
+
+## Worktree 隔离了什么
+
+Worktree 不是复制仓库。它共享同一个 `.git` 对象库，只额外提供一套工作目录和索引：
+
+- **共享**：提交历史、远端配置、Git hooks；
+- **独立**：工作目录、`index`、`HEAD` 和分支；
+- **不隔离**：`node_modules`、构建产物、开发端口、`.env`、数据库等外部服务。
+
+创建成本很低，但要接受每个 Worktree 各装一份依赖。
+
+## Claude Code 用法
+
+```bash
+# 创建独立工作区和分支
+claude -w feat-a
+
+# 在 tmux / iTerm2 分屏里打开（--tmux 需配合 --worktree）
+claude -w feat-b --tmux
+
+# 后台跑，不占终端
+claude --bg -w feat-c
+claude agents        # 查看后台会话
+claude attach <id>   # 接回终端
+claude logs <id>     # 查看输出
+claude stop <id>     # 停止但保留会话
+claude rm <id>       # 删除会话，Worktree 安全时一并清理
+```
+
+会话退出时会提示保留还是删除 Worktree。子 Agent 也可以指定 Worktree 隔离，做实验或并行 Review 时不影响主工作区。
+
+## 任务怎么拆
+
+判断能不能并发只看一件事：**改动文件集合是否重叠**。
+
+- 按模块拆，不按步骤拆。「A 改主页、B 写文章、C 修调试页」可以并发；「A 写类型、B 写组件」有先后依赖，没有意义。
+- 一个 Agent 一个可验证目标，提示词写清边界：
+
+```text
+目标：给联系模块补一个邮箱复制交互
+允许改动：apps/landing/src/components/contact/**
+验收：pnpm --filter @zhouzi/landing lint && pnpm --filter @zhouzi/landing build
+约束：不要改 package.json、pnpm-lock.yaml 和共享组件
+```
+
+- 共享契约先落 `main`。类型、接口、设计 token 这类会被多个任务引用的东西，先提交再分发，否则每个 Agent 都会自己发明一套。
+- 文件有重叠就串行。别指望合并时自动解决。
+
+## 流程
+
+```bash
+# 1. 主仓干净，基线必须是通过的
+git status && git pull
+pnpm lint && pnpm build
+
+# 2. 建 Worktree，分配任务
+claude -w feat-a
+
+# 3. 各自安装依赖，错开端口
+pnpm --filter @zhouzi/blog dev -- --port 3002
+
+# 4. Agent 自验：lint / test / build
+
+# 5. 逐个 Review，串行合并
+git -C .claude/worktrees/feat-a diff main...feat-a
+git merge --no-ff feat-a
+git -C .claude/worktrees/feat-b rebase main
+
+# 6. 清理
+git worktree remove .claude/worktrees/feat-a
+git worktree prune
+```
+
+合并一个就跑一次构建，冲突要在刚产生时解决，别攒到最后。
+
+## 踩坑
+
+| 坑点                    | 处理方式                                                |
+| ----------------------- | ------------------------------------------------------- |
+| **锁文件冲突**          | 依赖变更集中到一个任务，其他任务禁止改 `pnpm-lock.yaml` |
+| **`node_modules` 多份** | 接受磁盘成本，用 pnpm store 硬链接减少重复下载          |
+| **端口冲突**            | 每个 Worktree 分配独立端口                              |
+| **`.env` 缺失**         | 建好后手动补齐，或维护一份模板                          |
+| **共享数据库/缓存**     | 只允许一个任务操作，破坏性迁移串行执行                  |
+
+## 什么时候别用
+
+- 任务很小：改文案、修样式，建和清理工作区比干活还费时间。
+- 改动高度重叠：并发只会把冲突推迟到合并阶段。
+- 没有验证手段：没测试、没构建、没页面可跑，Agent 改完你判断不了对错。
+
+Worktree 负责隔离，人负责拆分和收口。真正决定并发上限的，是任务能不能切干净、合并能不能保持可验证的节奏。
