@@ -6,37 +6,11 @@ import { Badge } from '@/components/ui/Badge'
 import { Container } from '@/components/ui/Container'
 import { Section } from '@/components/ui/Section'
 
-const RECENT_POSTS: BlogPost[] = [
-  {
-    title: 'AI 流式对话、消息流重构与 Markdown 防闪烁',
-    description:
-      '基于 LangGraph / 智能体实战，拆解按轮次/步骤聚合建模、流式 Markdown 渲染抖动与滚动锚定解法。',
-    date: '2026-12-01',
-    href: '/blog/interview/ai-streaming',
-    tags: ['SSE', 'AI Agent', 'Markdown'],
-    readingTime: '实战沉淀',
-  },
-  {
-    title: 'Vue 2 / Vue 3 核心原理与多步业务状态治理',
-    description:
-      '对比 defineProperty 与 Proxy 响应式机制，以及长流程实名认证拆解与 Vuex 下游状态清理经验。',
-    date: '2026-12-01',
-    href: '/blog/interview/vue',
-    tags: ['Vue 2/3', '状态管理', '面试梳理'],
-    readingTime: '面试笔记',
-  },
-  {
-    title: '重新整理我的知识库与技术沉淀',
-    description:
-      '从 VitePress 迁移至 Rspress，整合前端核心面试笔记、AI 工程实战复盘与全栈精选资源导航。',
-    date: '2026-12-01',
-    href: '/blog/posts/ai-coding-roadmap',
-    tags: ['知识库', 'AI Engineering', 'Rspress'],
-    readingTime: '工程规划',
-  },
-]
+interface BlogEntryProps {
+  posts: BlogPost[]
+}
 
-export function BlogEntry() {
+export function BlogEntry({ posts }: BlogEntryProps) {
   return (
     <Section id="blog">
       <Container>
@@ -59,14 +33,18 @@ export function BlogEntry() {
         </div>
 
         <div className="grid gap-5 md:grid-cols-3">
-          {RECENT_POSTS.map(post => (
-            <a key={post.title} href={post.href} className="block h-full">
+          {posts.map(post => (
+            <a key={post.href} href={post.href} className="block h-full">
               <article className="group flex h-full flex-col justify-between rounded-xl border border-border bg-bg-surface/55 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-border-light">
                 <div>
                   <div className="flex items-center justify-between gap-3 text-xs text-text-tertiary">
                     <div className="flex items-center gap-2">
-                      <time dateTime={post.date}>{post.date}</time>
-                      <span>·</span>
+                      {post.date && (
+                        <>
+                          <time dateTime={post.date}>{post.date}</time>
+                          <span>·</span>
+                        </>
+                      )}
                       <span>{post.readingTime}</span>
                     </div>
                     <ArrowUpRight className="h-3.5 w-3.5 text-text-tertiary transition-colors group-hover:text-accent" />

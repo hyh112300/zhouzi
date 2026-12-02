@@ -8,6 +8,8 @@
     "type": "section-header",
     "label": "文章"
   },
+  "uses-2026",
+  "ai-coding-retrospective",
   "ai-coding-roadmap",
   "mobile-debug",
   "open-app-cache"

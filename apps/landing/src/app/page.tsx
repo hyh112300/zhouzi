@@ -7,6 +7,7 @@ import { Experience } from '@/components/sections/Experience'
 import { Hero } from '@/components/sections/Hero'
 import { Projects } from '@/components/sections/Projects'
 import { Skills } from '@/components/sections/Skills'
+import { getLatestBlogModulePosts } from '@/lib/blog-posts'
 
 export const metadata: Metadata = {
   alternates: {
@@ -15,6 +16,8 @@ export const metadata: Metadata = {
 }
 
 export default function HomePage() {
+  const latestPosts = getLatestBlogModulePosts()
+
   return (
     <>
       <AmbientBackdrop />
@@ -23,7 +26,7 @@ export default function HomePage() {
       <Skills />
       <Experience />
       <Projects />
-      <BlogEntry />
+      <BlogEntry posts={latestPosts} />
       <Contact />
     </>
   )
