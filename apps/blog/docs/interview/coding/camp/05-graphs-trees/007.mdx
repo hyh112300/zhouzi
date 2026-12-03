@@ -1,0 +1,153 @@
+---
+date: 2026-12-03
+description: '迷宫是一张无向图，包含 n 个房间（编号 0 到 n-1）和若干双向通道 edges。 玩家 A 从房间 startA 出发，每回合可以移动到相邻房间，或者留在'
+tags: ['算法', 'CAMP题库', 'BFS']
+---
+
+# 巡逻相遇
+
+> 分值 200 ｜ 进阶 ｜ BFS
+
+## 题意
+
+迷宫是一张无向图，包含 n 个房间（编号 0 到 n-1）和若干双向通道 edges。
+玩家 A 从房间 startA 出发，每回合可以移动到相邻房间，或者留在当前房间原地等待。玩家 B 从 patrolPath 的第一个房间出发，按固定单程路径 patrolPath 逐格巡逻，走到末端后沿原路折返走回起点，如此持续往返巡逻（若单程路径只有 1 个房间，则 B 始终停留在原地）。
+从第 1 回合结束后开始判定相遇（第 0 回合初始状态不计为相遇，即使两人起点相同，也必须到后续回合结束时同处一室才算相遇）。请计算两人最早在第几回合结束后在同一个房间相遇；如果永远无法相遇，返回 -1。
+数据范围：1 ≤ n ≤ 1000，通道数为 0 到 10000；房间编号均在 0 到 n-1 之间；patrolPath 长度为 1 到 1000，且路径中相邻两个房间之间保证存在输入通道。
+
+## 输入
+
+• n：迷宫中的房间总数量
+• edges：无向通道列表，每项为 [u, v]，表示房间 u 与房间 v 之间有双向通道
+• startA：玩家 A 的起始房间编号
+• patrolPath：玩家 B 的单程巡逻路径房间序列，走到末端后将沿原路折返持续往返
+
+## 输出
+
+返回从第 1 回合起，玩家 A 与玩家 B 最早在某回合结束后位于同一房间的回合数；永远无法相遇时返回 -1。
+
+## 示例
+
+**示例 1**
+
+````text
+2
+0,1
+0
+1
+----
+1
+````
+
+玩家 B 的巡逻路径只有房间 1，一直停留在房间 1；玩家 A 从房间 0 出发，第 1 回合走到房间 1，回合结束时两人同在房间 1，最早相遇回合数为 1。
+
+**示例 2**
+
+````text
+4
+0,1 1,2 2,3
+0
+3,2
+----
+3
+````
+
+玩家 B 按 3→2→3→2 往返：第 1 回合末在 2，第 2 回合末在 3，第 3 回合末回到 2。玩家 A 从 0 出发最短 2 步可达房间 2（此时 B 在 3），A 在房间 2 等待 1 回合后，于第 3 回合结束时与 B 在房间 2 相遇。
+
+**示例 3**
+
+````text
+1
+
+0
+0
+----
+1
+````
+
+只有 1 个房间且无任何通道，玩家 A 与 B 初始同在房间 0。因第 0 回合不计为相遇，第 1 回合两人都留在房间 0 并于回合末相遇，因此最早相遇回合数为 1。
+
+## 思路
+
+**问题抽象**
+
+在无权无向图中，玩家 A 从起点出发到任意可达点 v 的可达时间集合是区间 [dist(startA, v), +∞)，而玩家 B 按确定周期在路径上移动，要求找出最早的正整数回合 t，使得 B 在 t 时刻的位置落入 A 在 t 时刻的可达集合中。
+
+**核心思路**
+
+先从 startA 出发做一次广度优先搜索（BFS），求出 A 到图中每个房间的最短距离 dist。由于 A 可以原地等待，只要回合数 t ≥ dist[v]（且 v 可达），A 就能保证在第 t 回合结束时停在房间 v。另一方面，设 B 的巡逻路径长度为 L：当 L = 1 时周期 P = 1，否则往返一次的周期为 P = 2L - 2。记 B 的路径中所有对 A 可达房间的最大最短距离为 D，那么从第 1 回合依次模拟检查到第 D + P 回合，用相位下标公式直接定位 B 在第 t 回合所在房间（无需复制展开周期数组），第一个满足 dist[posB(t)] ≤ t 的回合即为最早相遇时间。
+
+**算法步骤**
+
+1. 根据 edges 构建无向图邻接表（C 使用链式前向星），从 startA 开始执行 BFS，计算到每个房间的最短距离 dist[0..n-1]（不可达设为 -1）。
+
+2. 扫描 patrolPath 中的所有房间，找出其中 dist[v] != -1 的最大距离 D；若 patrolPath 中没有任何房间对 A 可达，直接返回 -1。
+
+3. 计算 B 的巡逻周期：若路径长度 L == 1 则 P = 1，否则 P = 2 × L - 2。
+
+4. 让回合数 t 从 1 递增遍历到 D + P：计算相位 r = t % P，若 r &lt; L 则 B 的位置为 patrolPath[r]，否则为 patrolPath[P - r]。
+
+5. 若 B 当前位置 v 满足 dist[v] != -1 且 dist[v] ≤ t，立即返回 t；若循环结束仍未返回，则输出 -1。
+
+**正确性说明**
+
+因为 A 每步可移动 1 格或等待，到达某可达房间 v 的最小正回合数要么是 dist[v]（dist[v] ≥ 1），要么是在起点等待后的 1 回合（当 dist[v] = 0 且 t ≥ 1）。只要巡逻路径上存在至少一个 A 可达的房间，在所有可达位置都能到达的时刻 D 之后，再经历一个完整周期 P，B 必会再次经过每一个可达位置，此时 A 早已抵达并等待在对应房间，故一定能在 D + P 回合内相遇；按 t 从 1 递增首次命中即为全局最小回合数。若路径上无任何可达房间，两人永远无法相遇。
+
+**复杂度分析**
+
+设房间数为 n（n ≤ 1000）、通道数为 M（M ≤ 10000）、巡逻路径长度为 L（L ≤ 1000）。六种语言均使用邻接表建图与 BFS 遍历，耗时 O(n + M)；扫描路径求 D 耗时 O(L)；巡逻模拟上限 D + P 不超过 (n - 1) + 2L，用相位下标公式 O(1) 查询每回合位置，耗时 O(n + L)。整体时间复杂度均为 O(n + M + L)，空间复杂度均为 O(n + M)（无需额外分配 O(L) 的周期数组）。
+
+**边界与易错点**
+
+1. 必须从第 1 回合结束后开始判断相遇，t = 0 时即使 startA 与 patrolPath[0] 相同也不能直接返回 0。
+
+2. 玩家 B 到达路径末端后是“原路折返”而不是直接瞬移回起点，例如长度为 3 的路径 [a, b, c] 周期序列为 a, b, c, b, a...，周期是 2L - 2 = 4。
+
+3. 切勿忘记 A 可以原地等待：只要 A 能提前到达巡逻路线上的某个房间并停留，就能等到 B 经过该房间完成相遇。
+
+## 参考代码（JavaScript，带注释）
+
+````js
+function getMinMeet(n, edges, startA, patrolPath) {
+  const graph = Array.from({ length: n }, () => []);
+  for (const [left, right] of edges) {
+    graph[left].push(right);
+    graph[right].push(left);
+  }
+  const distance = Array(n).fill(-1);
+  distance[startA] = 0;
+  // 从 A 出发 BFS 求各房间距离
+  const queue = [startA];
+  for (let head = 0; head < queue.length; head += 1) {
+    const room = queue[head];
+    for (const nextRoom of graph[room]) {
+      if (distance[nextRoom] !== -1) continue;
+      distance[nextRoom] = distance[room] + 1;
+      queue.push(nextRoom);
+    }
+  }
+  const pathLen = patrolPath.length;
+  if (pathLen === 0) return -1;
+  let maximum = -1;
+  for (const room of patrolPath) {
+    if (distance[room] > maximum) maximum = distance[room];
+  }
+  if (maximum < 0) return -1;
+  // 巡逻路径往返，一轮周期 = 2L-2
+  const cycleLength = pathLen === 1 ? 1 : pathLen * 2 - 2;
+  const limit = maximum + cycleLength;
+  for (let turn = 1; turn <= limit; turn += 1) {
+    // 把时刻映射回路径下标（往返折返）
+    const offset = turn % cycleLength;
+    const pathIndex = offset < pathLen ? offset : cycleLength - offset;
+    const value = distance[patrolPath[pathIndex]];
+    // 距离 ≤ 时刻即可相遇
+    if (value >= 0 && value <= turn) return turn;
+  }
+  return -1;
+}
+
+module.exports = {
+  getMinMeet: getMinMeet
+};
+````

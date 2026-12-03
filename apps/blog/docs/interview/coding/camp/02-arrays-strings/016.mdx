@@ -1,0 +1,165 @@
+---
+date: 2026-12-03
+description: '在进行设备系统调优时，采集了一组终端设备的综合档位值 profiles，并给出一个非负目标档位差 diff。请统计其中有多少组不同的无序档位值组合，使得两个档位'
+tags: ['算法', 'CAMP题库', '哈希计数', '数组', '频次统计']
+---
+
+# 终端设备档位差异统计
+
+> 分值 100 ｜ 基础 ｜ 哈希计数 · 数组 · 频次统计
+
+## 题意
+
+在进行设备系统调优时，采集了一组终端设备的综合档位值 profiles，并给出一个非负目标档位差 diff。请统计其中有多少组不同的无序档位值组合，使得两个档位值的绝对差恰好等于 diff。
+注意：
+• 只按档位数值去重，不按设备下标计数。例如 profiles = [1, 1, 3, 3] 且 diff = 2 时，只能计为 1 组 (1, 3)。
+• 当 diff = 0 时，只有某个档位值在数组中出现至少两次，才可以组成一组 (x, x)。
+数据范围：
+• 1 ≤ profiles.length ≤ 100000
+• -2147483648 ≤ profiles[i] ≤ 2147483647，0 ≤ diff ≤ 2147483647
+• 计算两个档位差值时可能超出 32 位有符号整数范围，需使用 64 位整数比较。
+
+## 输入
+
+• profiles：记录各终端设备综合档位值的整数列表（请勿修改原数组内容）
+• diff：非负整数，目标档位绝对差值
+
+## 输出
+
+返回一个整数，表示绝对差恰好等于 diff 的不同无序档位值组合数量。
+
+## 示例
+
+**示例 1**
+
+````text
+1,5,3,4,2
+2
+----
+3
+````
+
+满足绝对差为 2 的不同档位组合有 (1, 3)、(3, 5) 和 (2, 4)，共 3 组。
+
+**示例 2**
+
+````text
+8,8,8,10,10,12
+0
+----
+2
+````
+
+档位 8 和 10 均出现了至少两次，各自可形成一组差值为 0 的组合；档位 12 只出现一次，无法形成组合，因此共 2 组。
+
+**示例 3**
+
+````text
+-5,-3,-1,1
+2
+----
+3
+````
+
+满足绝对差为 2 的不同档位组合为 (-5, -3)、(-3, -1) 和 (-1, 1)，共 3 组。
+
+## 思路
+
+**问题抽象**
+
+在可包含重复元素的整数数组中，统计满足两数绝对差等于给定非负整数 diff 的不同无序数值对个数。
+
+**核心思路**
+
+主参考方案（Python、Java、C、C++、JavaScript）先复制数组并按数值升序排序，将“数值相同”与“差值为 diff”转化为线性扫描问题：当 diff == 0 时统计出现次数不少于 2 的不同数值个数；当 diff > 0 时对去重后的有序数值使用双指针查找差恰好为 diff 的组合。Go 参考实现则采用备选的哈希频次方案，先统计各档位值出现次数，再直接查询每个不同档位值对应的目标值是否存在。
+
+**算法步骤**
+
+1. 排序去重 + 双指针方案（Python、Java、C、C++、JavaScript）：复制输入数组并升序排序；若 diff == 0，按相同数值分段统计每段长度，将长度不少于 2 的段数累加作为结果。
+
+2. 若 diff > 0，对有序数组去重得到严格递增序列 unique，再用双指针 left 和 right（初始分别为 0 和 1）向右移动：用 64 位整数计算差值 gap = unique[right] - unique[left]，若 gap &lt; diff 则右移 right；若 gap > diff 则右移 left；若 gap == diff 则计数加一并同时右移两个指针（若 left == right 则再右移 right）。
+
+3. 哈希频次方案（Go）：遍历输入用哈希表 counts 统计各档位值的出现次数；若 diff == 0 则统计 counts 中次数不少于 2 的键数量；若 diff > 0 则枚举 counts 中的每个键 value，若 value + diff 也存在于 counts 中则答案加一。
+
+**正确性说明**
+
+排序后相同数值聚集在一起，使得频次统计和去重只需单次遍历。当 diff > 0 时，每个符合条件的无序数值对 (a, b)（a &lt; b）都有唯一的较小值 a 与较大值 b，去重后严格递增序列的双指针单调推进，不会遗漏任何满足 b - a == diff 的值对，也不会重复计数；哈希频次方案通过集合键去重并以 value + diff 唯一匹配 (value, value + diff)，同样准确无重漏。
+
+**复杂度分析**
+
+设数组长度为 n（n ≤ 100000）。排序去重 + 双指针方案（Python、Java、C、C++、JavaScript）排序耗时 O(n log n)，线性扫描耗时 O(n)，总时间复杂度为 O(n log n)，复制与去重数组空间复杂度为 O(n)。Go 哈希频次版本只需建表与遍历不同键，期望时间复杂度为 O(n)，空间复杂度为 O(n)。
+
+**边界与易错点**
+
+1. 输入数组可能包含 32 位整数极值（如 -2147483648 与 2147483647），两数相减会超出 32 位有符号整数范围，差值计算必须使用 64 位整数。
+
+2. diff == 0 时同一个数值出现 3 次以上仍只计 1 组，不能按组合数 C(k, 2) 累加。
+
+3. 按题意不要直接原地修改传入的 profiles 数组。
+
+## 参考代码（JavaScript，带注释）
+
+````js
+/**
+ * 统计档位差等于 diff 的不同值对。
+ * 按值去重计数，不按数组下标组合计数；
+ * 数组为 0 基。
+ */
+function countProfilePairs(profiles, diff) {
+    if (diff < 0) {
+        return 0;
+    }
+  
+    // 排序便于去重与双指针
+    const ordered = profiles.slice().sort((left, right) => left - right);
+    const unique = [];
+    let answer = 0;
+  
+    // 排序后去重；diff === 0 时统计出现至少两次的不同档位值数量
+    // 按值去重
+    for (let index = 0; index < ordered.length; ) {
+        let end = index + 1;
+        while (end < ordered.length && ordered[end] === ordered[index]) {
+            end += 1;
+        }
+        // diff=0：同值出现 ≥2 次算一对
+        if (diff === 0 && end - index >= 2) {
+            answer += 1;
+        }
+        unique.push(ordered[index]);
+        index = end;
+    }
+  
+    if (diff === 0) {
+        return answer;
+    }
+  
+    // diff > 0 时在严格递增数组上双指针查找差恰好为 diff 的组合
+    // diff>0：严格递增序列上双指针
+    let left = 0;
+    let right = 1;
+    while (right < unique.length) {
+        const gap = unique[right] - unique[left];
+        // 差值偏小 → 右指针右移
+        if (gap < diff) {
+            right += 1;
+        // 差值偏大 → 左指针右移
+        } else if (gap > diff) {
+            left += 1;
+        // 命中 → 同时右移
+        } else {
+            answer += 1;
+            left += 1;
+            right += 1;
+        }
+        if (left === right) {
+            right += 1;
+        }
+    }
+    return answer;
+}
+
+module.exports = {
+  countProfilePairs: countProfilePairs
+};
+````

@@ -1,3 +1,10 @@
 [
-  "0001"
+  "0001",
+  {
+    "type": "dir",
+    "name": "camp",
+    "label": "CAMP 题库",
+    "collapsible": true,
+    "collapsed": false
+  }
 ]

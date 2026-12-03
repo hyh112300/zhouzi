@@ -1,0 +1,176 @@
+---
+date: 2026-12-03
+description: '设计一个能量管理系统，用于记录和查询能源的生产与消耗。输入列表 commands 按顺序包含多条生产或消耗记录，且最后一条固定为查询命令。 记录规则如下： • '
+tags: ['算法', 'CAMP题库', '字符串', '版本比较', '加权计算']
+---
+
+# 设计能量管理系统
+
+> 分值 100 ｜ 基础 ｜ 字符串 · 版本比较 · 加权计算
+
+## 题意
+
+设计一个能量管理系统，用于记录和查询能源的生产与消耗。输入列表 commands 按顺序包含多条生产或消耗记录，且最后一条固定为查询命令。
+记录规则如下：
+• 每条生产或消耗记录按输入顺序自动获得一个从 1 开始递增的版本号（第 1 条为版本 1，第 2 条为版本 2，以此类推）。
+• 生产记录格式：AddProductionRecord,能量类型,生产量,起始时间,终止时间（能量类型为 wind、solar 或 grid）。
+• 消耗记录格式：AddConsumptionRecord,消耗量,起始时间,终止时间。
+• 查询命令格式：QueryNetEnergy,版本号,查询起始时间,查询终止时间。
+计算规则：
+• 查询版本号为整数 v 时，仅统计前 v 条记录；若版本号为字符 A，则统计全部记录。
+• 所有时间段均按连续左闭右开区间 [start, end) 处理，长度为 end - start（不加 1）。
+• 对每条有效记录，其对查询时段的贡献等于 能量值 × 时间交集长度 / 该记录总时长（生产为正，消耗为负）。若没有交集或查询区间长度为 0，则贡献为 0。
+• 最终净能量为所有有效记录贡献之和并四舍五入为整数；当结果的小数部分绝对值恰好为 0.5 时，向远离 0 的方向取整（例如 2.5 取 3，-2.5 取 -3）。
+数据范围：
+• commands 长度不超过 1000，输入均合法
+• 生产量与消耗量均为 [0, 2147483647] 内的整数，时间戳为 [0, 2147483647] 内的秒级整数
+• 每条记录满足 起始时间 &lt; 终止时间，查询满足 查询起始时间 ≤ 查询终止时间
+• 数值版本号 v 在 0 到记录总数之间；多条分数累加过程中需保留精确分数或高精度，仅在最后统一取整，最终结果保证在 32 位有符号整数范围内。
+
+## 输入
+
+• commands：按顺序排列的命令字符串列表，前若干条为生产或消耗记录，最后一条为查询命令
+
+## 输出
+
+返回一个整数，表示查询截至指定版本、在指定时间段内经最终取整后的净能量。
+
+## 示例
+
+**示例 1**
+
+````text
+AddProductionRecord,wind,500,1640000000,1640001000
+AddConsumptionRecord,100,1640000000,1640000600
+AddConsumptionRecord,200,1640000251,1640001251
+QueryNetEnergy,3,1640000000,1640001000
+----
+250
+````
+
+查询版本为 3、时间段为 [1640000000, 1640001000)，取前 3 条记录：版本 1 完全落在查询区间内，生产贡献 +500；版本 2 完全落在查询区间内，消耗贡献 -100；版本 3 重叠长度为 1640001000 - 1640000251 = 749，总时长 1000，消耗贡献 -200 × 749 / 1000 = -149.8。净能量为 500 - 100 - 149.8 = 250.2，四舍五入后返回 250。
+
+**示例 2**
+
+````text
+AddProductionRecord,wind,1000,1640000000,1640000500
+QueryNetEnergy,1,1640001000,1640002000
+----
+0
+````
+
+查询版本为 1、时间段为 [1640001000, 1640002000)。版本 1 的时间段 [1640000000, 1640000500) 与查询时间段没有交集，因此净能量为 0。
+
+**示例 3**
+
+````text
+AddConsumptionRecord,5,0,2
+QueryNetEnergy,A,0,1
+----
+-3
+````
+
+只有一条消耗记录，总时长为 2，与查询窗口 [0, 1) 的交集长度为 1，精确贡献为 -5 × 1 / 2 = -2.5。小数部分绝对值恰为 0.5，向远离 0 的方向取整得到 -3。
+
+## 思路
+
+**问题抽象**
+
+给定带顺序版本号的时间区间加权记录与末行区间查询，求截至指定版本号内各记录在查询时段按时长占比加权的代数和并按规则取整。
+
+**核心思路**
+
+主流程分为四个步骤：先解析末尾 QueryNetEnergy 获取版本上限与查询窗口 [qStart, qEnd)（parseQuery）；遍历截至该版本的记录并求与查询窗口的交集时长（overlap）；将带符号的有理数贡献 amount × overlap / (end - start) 精确通分累加到总分数（addFraction）；最后执行一次半数向远离 0 方向的取整（roundAway）。
+
+**算法步骤**
+
+1. parseQuery：解析最后一条 QueryNetEnergy 命令，确定最大生效记录数 limit（若为 A 则取全部记录数）与查询区间 [qStart, qEnd)。
+
+2. overlap：遍历前 limit 条记录，解析能量值 amount 与起止时间 [start, end)，计算交集长度 overlap = max(0, min(end, qEnd) - max(start, qStart))；若 overlap == 0 则跳过。
+
+3. addFraction：区分生产（正号）与消耗（负号），将有理数 ±(amount × overlap) / (end - start) 精确累加到总分数 numerator / denominator 中。Python 使用 Fraction、Go 使用 math/big.Rat 自动约分；Java 与 JavaScript 使用 BigInteger / BigInt 通分；C 与 C++ 在底层工具区封装 2^32 进制高精度大整数（支持加、减、标量乘、比较）完成通分累加。
+
+4. roundAway：所有有效记录累加完成后，求 |numerator| 除以 denominator 的整数商 q 与余数 r；若 2r ≥ denominator 则商进 1，再恢复总分数符号并返回整数结果。
+
+**正确性说明**
+
+每条记录的贡献只取决于其自身与查询区间的重叠比例，总净能量满足线性叠加性。使用精确有理数或大整数通分相加直到最后一步才取整，彻底消除了多条记录累加过程中的浮点舍入误差与提前取整偏差。
+
+**复杂度分析**
+
+设有效记录数为 r（r ≤ 999）、输入总字符数为 L、精确累加过程中分数的最大二进制位数为 B。C/C++ 采用通分累加且不约分，每条记录时长小于 2^31，因此通分分母至多为 (2^31)^999 &lt; 2^30969，分子绝对值不超过 999 × (2^31)^1000 &lt; 2^31010（即 B ≤ 31010 位，约 970 个 32 位 limb，远小于工具区预设的 4096-limb 容量上界）。大整数乘除与加减每次约耗时 O(B²)，整体时间上界为 O(L + r B²)，保存解析结果与高精度分数需 O(L + r + B) 空间。
+
+**边界与易错点**
+
+1. 区间时长直接等于 end - start，不能在闭区间思维下额外加 1。
+
+2. 当版本号为 0 或查询起止时间相等（零长度窗口）时，结果直接为 0。
+
+3. 半数（小数部分恰为 ±0.5）向远离 0 的方向取整时，负数情况（如 -2.5 取 -3）必须与正数对称处理。
+
+4. 不可对每条记录分别取整后再相加，也不能用普通浮点数直接累加以免出现 0.5 边界判错。
+
+## 参考代码（JavaScript，带注释）
+
+````js
+/**
+ * 按指定版本和查询时间窗精确计算净能量，并在所有贡献累加后按绝对值 0.5 向
+ * 远离零的规则取整。
+ * version 为 A 时使用所有记录，否则只使用前 version 条记录。
+ * 实现不得在累加贡献或取整前使用浮点近似；
+ * 时间戳以 64 位整数处理。
+ */
+function calculateNetEnergy(commands) {
+    // 1. 查询解析：获取生效记录数上限与查询时间窗 [qStart, qEnd)
+    // 最后一行是查询：版本、起止时间
+    const query = commands[commands.length - 1].split(",");
+    // A 表示用全部记录，否则只用前 version 条
+    const limit = query[1] === "A" ? commands.length - 1 : Number(query[1]);
+    const qStart = BigInt(query[2]);
+    const qEnd = BigInt(query[3]);
+  
+    // 2. 记录贡献计算与精确分数累加
+    // 用分数 numerator/denominator 精确累加
+    let numerator = 0n;
+    let denominator = 1n;
+    for (const command of commands.slice(0, limit)) {
+        const fields = command.split(",");
+        const isProduction = fields[0] === "AddProductionRecord";
+        const offset = isProduction ? 2 : 1;
+  
+        const rawAmount = BigInt(fields[offset]);
+        const start = BigInt(fields[offset + 1]);
+        const end = BigInt(fields[offset + 2]);
+  
+        // 取记录与查询窗口的交集
+        const overlapStart = start > qStart ? start : qStart;
+        const overlapEnd = end < qEnd ? end : qEnd;
+        const overlap = overlapEnd > overlapStart ? overlapEnd - overlapStart : 0n;
+        // 记录自身时长
+        const duration = end - start;
+  
+        const absAmount = rawAmount < 0n ? -rawAmount : rawAmount;
+        // 发电记为 +，用电记为 −
+        const termSign = isProduction ? (rawAmount < 0n ? -1n : 1n) : (rawAmount < 0n ? 1n : -1n);
+        // 通分后累加本条的贡献
+        const term = denominator * absAmount * overlap * termSign;
+        numerator = numerator * duration + term;
+        denominator *= duration;
+    }
+  
+    // 3. 最终取整：小数绝对值 >= 0.5 时向远离 0 方向进位
+    // 最后按符号处理，实现「0.5 远离零」取整
+    const sign = numerator < 0n ? -1n : 1n;
+    const absoluteNumerator = numerator < 0n ? -numerator : numerator;
+    let answer = absoluteNumerator / denominator;
+    // 余数达到半个分母就进位
+    if (2n * (absoluteNumerator % denominator) >= denominator) {
+        answer += 1n;
+    }
+    return Number(sign * answer);
+}
+
+module.exports = {
+  calculateNetEnergy: calculateNetEnergy
+};
+````

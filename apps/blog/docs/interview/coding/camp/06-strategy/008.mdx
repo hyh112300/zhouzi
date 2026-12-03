@@ -1,0 +1,143 @@
+---
+date: 2026-12-03
+description: '某电力公司使用无人机对 n 座电力塔进行巡检，每座电力塔的位置由二维坐标 [x, y] 表示，记录在数组 towers 中。 无人机从位于坐标 (0, 0) 的'
+tags: ['算法', 'CAMP题库', '状态压缩DP', '旅行商问题', '位运算']
+---
+
+# 无人机巡检航线规划
+
+> 分值 200 ｜ 进阶 ｜ 状态压缩DP · 旅行商问题 · 位运算
+
+## 题意
+
+某电力公司使用无人机对 n 座电力塔进行巡检，每座电力塔的位置由二维坐标 [x, y] 表示，记录在数组 towers 中。
+无人机从位于坐标 (0, 0) 的基地出发，需要按任意顺序访问全部 n 座电力塔完成巡检，访问完最后一座电力塔后即结束任务，无需返回基地。两点 (x1, y1) 与 (x2, y2) 之间的飞行距离按曼哈顿距离计算，即 |x1 - x2| + |y1 - y2|。请规划巡检顺序，计算并返回无人机完成全部巡检所需的最短总飞行距离。
+数据范围：1 ≤ n ≤ 15，towers 的长度为 n，每座电力塔坐标满足 0 ≤ x, y ≤ 200。
+
+## 输入
+
+• n：待巡检的电力塔数量
+• towers：电力塔坐标列表，每项 [x, y] 表示一座电力塔的横纵坐标
+
+## 输出
+
+返回无人机从基地 (0, 0) 出发访问全部电力塔的最短总曼哈顿距离。
+
+## 示例
+
+**示例 1**
+
+````text
+3
+1 2
+3 1
+2 3
+----
+8
+````
+
+设 3 座电力塔分别为 A(1, 2)、B(3, 1)、C(2, 3)，基地为 O(0, 0)。按 O -> A -> C -> B 的顺序巡检，各段曼哈顿距离依次为 3、2、3，总距离为 3 + 2 + 3 = 8，为所有巡检顺序中的最小值。 若令 A(1, 2)、B(3, 1)、C(2, 3) 分别对应二进制第 0、1、2 位，则最优转移路径对应的 DP 状态依次为：dp[001][A] = 3 -> dp[101][C] = 5 -> dp[111][B] = 8。
+
+**示例 2**
+
+````text
+2
+1 1
+2 2
+----
+4
+````
+
+设两座电力塔为 A(1, 1)、B(2, 2)，从基地 O(0, 0) 按 O -> A -> B 顺序巡检，总距离为 2 + 2 = 4。
+
+## 思路
+
+**问题抽象**
+
+无人机从基地坐标 (0, 0) 出发，需访问全部 n 座电力塔（1 ≤ n ≤ 15），访问完最后一座电力塔后直接结束任务，无需返回基地。两点间距离按曼哈顿距离 |x1 - x2| + |y1 - y2| 计算，求完成全部巡检的最短总飞行距离。
+
+**核心思路**
+
+由于电力塔数量 n ≤ 15，可通过状态压缩动态规划（Bitmask DP）求解最短哈密顿路径。用一个 n 位二进制整数 mask 表示已访问的电力塔集合（第 i 位为 1 代表第 i 座塔已访问），令 dp[mask][last] 表示“已访问集合为 mask，且最后停在第 last 座塔”时的最短距离。按 mask 从小到大枚举状态转移，最后在全集状态 (1 &lt;&lt; n) - 1 的所有终点中取最小值。
+
+以示例 1 为例，设 A(1,2)、B(3,1)、C(2,3) 分别对应第 0、1、2 位：从基地直飞 A 得 dp[001][A] = 3；接着从 A 飞向 C 得 dp[101][C] = dp[001][A] + dist(A, C) = 3 + 2 = 5；最后从 C 飞向 B 得 dp[111][B] = dp[101][C] + dist(C, B) = 5 + 3 = 8。
+
+**算法步骤**
+
+1. 预处理任意两座电力塔之间的曼哈顿距离矩阵 distance[i][j]。
+
+2. 初始化大小为 2ⁿ × n 的状态数组 dp 为无穷大（部分语言实现中将其展平为长度 2ⁿ · n 的一维数组，下标为 mask * n + last）。
+
+3. 对每座塔 i（0 ≤ i &lt; n），初始化从基地直飞第 i 座塔的距离：dp[1 &lt;&lt; i][i] = |x_i| + |y_i|。
+
+4. 按 mask 从 1 到 2ⁿ - 1 递增枚举状态，状态转移有两种等价写法：
+
+• 顺推写法（Java/C/C++/JS/Go）：枚举当前所在塔 last，若 dp[mask][last] 可达，则遍历所有未访问的塔 target（可用 lowbit 技巧 pending & -pending 逐个取出未访问位），用 dp[mask][last] + distance[last][target] 更新 dp[mask | (1 &lt;&lt; target)][target]。
+
+• 前驱反推写法（Python）：枚举当前最后到达的塔 last，去掉当前位得到前驱集合 previous_mask = mask ^ (1 &lt;&lt; last)（非零时），枚举 previous_mask 中的前驱塔 previous，计算 dp[mask][last] = min(dp[previous_mask][previous] + distance[last][previous])。
+
+5. 在全集状态 mask = (1 &lt;&lt; n) - 1 下遍历所有终点 i，返回 dp[(1 &lt;&lt; n) - 1][i] 的最小值。
+
+**正确性说明**
+
+在任意时刻，后续未访问电力塔的最优巡检路线仅取决于“已访问集合 mask”与“当前所处位置 last”，与此前访问这些塔的具体先后次序无关。由于每次状态转移都会将新的二进制位从 0 置为 1，新状态掩码值严格大于原掩码值，按 mask 升序递推可保证每个状态在被用于扩展（或反推）时所依赖的子状态均已求得全局最短距离。
+
+**复杂度分析**
+
+共有 2ⁿ · n 个状态，每个状态最多涉及 n 次转移，时间复杂度为 O(n² · 2ⁿ)，空间复杂度为 O(n · 2ⁿ)。在 n ≤ 15 时运算量约为 7.3 × 10⁶ 次基本操作，效率充裕。
+
+**边界与易错点**
+
+• 访问完最后一座电力塔即结束任务，不需要加上从终点返回原点 (0, 0) 的距离。
+
+• 距离按曼哈顿距离 |x1 - x2| + |y1 - y2| 计算，不能使用欧氏距离。
+
+• 每次贪心选择最近的未访问电塔可能陷入局部最优，必须通过状态压缩 DP 搜索全局最优路线。
+
+## 参考代码（JavaScript，带注释）
+
+````js
+/**
+ * 从基地 (0,0) 出发访问所有电力塔，按曼哈顿距离求最短巡检总距离。
+ * 距离为 |x1-x2|+|y1-y2|；
+ * 不能使用欧氏距离，也不要求返程。
+ */
+function minimumInspectionDistance(n, towers) {
+    // 状态压缩：2^n 个已访问集合
+    const size = 1 << n;
+    const infinity = 1000000000;
+    // 将二维表 dp[mask][last] 展平为一维下标 mask * n + last
+    // dp[mask][last] 展平成 mask*n+last
+    const dp = new Int32Array(size * n);
+    dp.fill(infinity);
+    const distance = towers.map((a) => towers.map((b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1])));
+    for (let i = 0; i < n; i++) {
+        // 只访问一个塔的状态：从基地直接过去
+        dp[(1 << i) * n + i] = Math.abs(towers[i][0]) + Math.abs(towers[i][1]);
+    }
+    // 枚举状态 → 最后一站 → 未访问的下一站
+    for (let mask = 1; mask < size; mask++) {
+        for (let last = 0; last < n; last++) {
+            const current = dp[mask * n + last];
+            if (current === infinity) continue;
+            // pending 为尚未访问电塔的掩码；lowbit (pending & -pending) 提取最低位 1，31 - clz32(bit) 得到其下标
+            // lowbit 枚举未访问集合
+            for (let pending = (size - 1) ^ mask; pending; pending &= pending - 1) {
+                const bit = pending & -pending;
+                const target = 31 - Math.clz32(bit);
+                const index = (mask | bit) * n + target;
+                dp[index] = Math.min(dp[index], current + distance[last][target]);
+            }
+        }
+    }
+    let answer = infinity;
+    for (let i = 0; i < n; i++) {
+        answer = Math.min(answer, dp[(size - 1) * n + i]);
+    }
+    return answer;
+}
+
+module.exports = {
+  minimumInspectionDistance: minimumInspectionDistance
+};
+````

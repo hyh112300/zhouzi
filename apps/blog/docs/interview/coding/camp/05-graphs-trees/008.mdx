@@ -1,0 +1,166 @@
+---
+date: 2026-12-03
+description: '给定每个文件的软行数上限 splitLine 以及由整行 SQL 文本构成的列表 sqlText，请按顺序把 sqlText 切分装入若干文件中，计算最终需要的'
+tags: ['算法', 'CAMP题库', '并查集']
+---
+
+# 按事务切分 SQL
+
+> 分值 100 ｜ 基础 ｜ 并查集
+
+## 题意
+
+给定每个文件的软行数上限 splitLine 以及由整行 SQL 文本构成的列表 sqlText，请按顺序把 sqlText 切分装入若干文件中，计算最终需要的文件总数量：
+1. 不可跨行拆分：sqlText 的每个元素代表一整行（哪怕该行只有分号或为空语句也计为 1 行），整行不可被拆分到不同文件中。
+2. 事务标签识别：一行内可以有多条以英文分号分隔的语句。将每条语句去除首尾普通空格后，若其以 [Tn] 开头（其中 n 为十进制非负整数，除 0 外不带前导零），则该行关联到事务 Tn。
+3. 事务同文件与传递合并：带有相同事务标签 [Tn] 的所有行必须放入同一个文件；如果同一行中同时出现多个不同的事务标签，这些事务所属的行将传递合并为一个更大的事务关联组，组内所有行必须同处一个文件。没有任何事务标签的行各自独立成 1 行的组。
+4. 顺序装箱规则：将各个事务关联组按该组在 sqlText 中首次出现的行号从早到晚依次放入文件。如果当前文件还能装下整个组（当前已用行数 + 该组总行数 ≤ splitLine），则放入当前文件；否则开启一个新文件再放入。每个文件的上限为软上限：若单个事务关联组自身的总行数已经超过 splitLine，则允许该组作为整体单独占用一个文件。
+若 splitLine 不在合法范围内，或 sqlText 为空，返回 0。
+数据范围：1 ≤ splitLine ≤ 10000；sqlText 行数为 0 到 10000，所有行字符总数不超过 1000000；标签编号 n 为 0 到 1000000000 的十进制整数（除 0 外无前导零），且输入保证 [Tn] 形式标签仅出现在语句开头。
+
+## 输入
+
+• splitLine：每个文件容纳行数的软上限
+• sqlText：SQL 文本行列表，每项为一整行 SQL 文本
+
+## 输出
+
+返回按事务关联组与顺序装箱规则切分后的文件总数量；若 splitLine 非法或 sqlText 为空，返回 0。
+
+## 示例
+
+**示例 1**
+
+````text
+2
+A;
+B;
+----
+1
+````
+
+两行语句均无事务标签，各自构成 1 行的独立组。文件上限为 2，第 1 行放入后占 1 行，第 2 行放入后共 2 行未超限，因此只需 1 个文件。
+
+**示例 2**
+
+````text
+3
+[T1]A;[T2]B;
+[T1]C;
+[T2]D;
+----
+1
+````
+
+第 1 行同时出现标签 T1 和 T2，将第 2 行的 T1 与第 3 行的 T2 传递合并为同一个 3 行的事务关联组。该组行数恰好等于上限 3，可整体装入 1 个文件。
+
+**示例 3**
+
+````text
+2
+[T1]A;
+B;
+[T1]C;
+[T1]D;
+----
+2
+````
+
+第 0、2、3 行都含 [T1]，合并为首次出现在第 0 行、共 3 行的事务关联组；第 1 行无标签，独立为首次出现在第 1 行、共 1 行的普通组。按首次出现顺序先将 3 行的 [T1] 组单独装入第 1 个文件（超过软上限 2 时独占且不可再装后续组），再为 1 行的普通组新开第 2 个文件，共需 2 个文件。
+
+## 思路
+
+**问题抽象**
+
+这是一个“连通分量合并 + 在线顺序装箱”问题：通过共享的事务标签把有约束关系的文本行合并成若干不可拆分的块，再保持各块首次出现的相对顺序依次装入容量为 splitLine 的箱子中。
+
+**核心思路**
+
+把每行的行号（0 到 N - 1）看作并查集的节点。Python / Java / C++ / JavaScript / Go 五种语言借助哈希映射 firstRow 记录每个合法事务标签首次出现的行号，之后再次遇到同一标签时将当前行与 firstRow[tag] 合并；而 C 语言不借助哈希库，将全部识别出的标签出现记录收集到结构体数组 SqlTagRow 中按 (tag, row) 排序，再将相邻相同标签所在行合并。
+
+合并结束后，按每个事务关联组在 sqlText 中首次出现的行号从小到大顺序装入文件（Python / Java / C / C++ / JS 始终以较小行号作为并查集代表元，从而可直接按行号下标扫描；Go 按 rank 合并并显式记录首行后对组按首行排序）。
+
+**算法步骤**
+
+1. 若 splitLine 小于 1 或大于 10000，或者 sqlText 长度为 0，直接返回 0。
+
+2. 初始化长度为 N 的并查集（多数语言合并时取较小行号为根，Go 按秩合并并额外维护各组的最小行号）。
+
+3. 逐行扫描 i 从 0 到 N - 1，按英文分号切分当前行各条语句、去除首尾空格后提取合法的 [Tn] 标签：哈希映射方案查表 firstRow[tag] 并合并当前行与首次行号；C 方案将每条 (tag, row) 存入 tags 数组，扫描完后 qsort 排序并将相邻相同标签所在行合并。
+
+4. 统计每个事务关联组包含的总行数 groupSize，并按各组首次出现的最小行号升序排列。
+
+5. 初始化文件数 files = 0 和当前文件已用行数 used = 0，依次处理每个事务关联组（设行数为 sz）：若是首个组或 used + sz > splitLine，则 files 加 1 并令 used = sz；否则令 used += sz。
+
+6. 返回 files。
+
+**正确性说明**
+
+只要两行带有相同标签，无论通过哈希首次行号直接合并，还是排序后把相邻相同标签合并，它们最终都处于同一连通分量；若同一行带有多个标签，该行又把这些标签所在的集合连接起来，因此并查集得到的连通分量恰好是所有“必须同文件”约束的传递闭包。题目规定必须按组首次出现的行号顺序优先放入当前文件（不允许打乱顺序凑箱），在该顺序下能装则装、装不下再新开文件得到的切分方案唯一且文件数正确。
+
+**复杂度分析**
+
+设 SQL 总字符数为 C（C ≤ 1000000）、行数为 N（N ≤ 10000）、合法标签出现总次数为 T、不同标签数为 U。
+
+Python / Java / C++ / JavaScript / Go（哈希映射 + 并查集）：扫描全部字符解析语句耗时 O(C)；借助哈希映射对 T 次标签出现做查表与并查集合并耗时 O(T log N)（Go 采用按秩合并并显式排序至多 N 个组，耗时 O((N + T) · α(N) + N log N)）；空间复杂度为 O(N + U) 个并查集与标签映射条目（另加去重标签字符串本身长度）。
+
+C（收集全部标签出现记录后排序合并）：同样需 O(C) 解析输入；由于按标签每次出现分配 SqlTagRow 并复制标签字符串，调用 qsort 对 T 条记录排序耗时 O(T log T)（含标签字符串比较），加并查集合并后总时间复杂度为 O(C + N + T log T + T log N)，辅助空间复杂度为 O(N + T)（正比于标签出现总次数 T，而非去重标签数 U）。
+
+**边界与易错点**
+
+1. 容量限制的单位是数组行数（一行计 1），不是分号拆开后的 SQL 语句条数；空语句行也占 1 行。
+
+2. 一行内的多个事务标签具有传递性，必须合并所有关联行，不能按单一标签单独统计。
+
+3. 单个事务关联组的总行数即使超过 splitLine 也绝对不能拆散，它会在开启新文件后独自占用一个文件，且后续较小的组不能再塞进这个已超限的文件。
+
+4. 不得把关联组按行数重新排序做最优装箱，必须严格按照各组首次出现的行号顺序处理。
+
+## 参考代码（JavaScript，带注释）
+
+````js
+function splitSQL(splitLine, sqlText) {
+  if (splitLine < 1 || splitLine > 10000 || sqlText.length === 0) return 0;
+  const parent = Array.from({ length: sqlText.length }, (_, index) => index);
+  // 并查集：同一事务的行合并
+  const find = (node) => {
+    if (parent[node] !== node) parent[node] = find(parent[node]);
+    return parent[node];
+  };
+  const firstRow = new Map();
+  sqlText.forEach((row, rowIndex) => {
+    // 按分号切语句
+    for (const raw of row.split(";")) {
+      const statement = raw.replace(/^ +/, "");
+      if (!statement.startsWith("[") || !statement.includes("]")) continue;
+      const tag = statement.slice(1, statement.indexOf("]"));
+      // 只认 T 开头的合法事务号
+      if (!(/^T(?:0|[1-9][0-9]{0,9})$/.test(tag) && Number(tag.slice(1)) <= 1000000000)) continue;
+      if (firstRow.has(tag)) {
+        const left = find(firstRow.get(tag));
+        const right = find(rowIndex);
+        // 同一事务的行并到同一个根
+        if (left !== right) parent[Math.max(left, right)] = Math.min(left, right);
+      } else firstRow.set(tag, rowIndex);
+    }
+  });
+  const sizes = Array(sqlText.length).fill(0);
+  // 统计每个连通块的行数
+  for (let row = 0; row < sqlText.length; row += 1) sizes[find(row)] += 1;
+  let files = 0;
+  let current = 0;
+  for (const size of sizes) {
+    if (size === 0) continue;
+    // 贪心装箱：超一行就换文件
+    if (current === 0 || current + size > splitLine) {
+      files += 1;
+      current = size;
+    } else current += size;
+  }
+  return files;
+}
+
+module.exports = {
+  splitSQL: splitSQL
+};
+````

@@ -1,0 +1,136 @@
+---
+date: 2026-12-03
+description: '一条线性灯带由 16 盏灯组成，每盏灯只显示 R 或 G，且首尾两盏灯（下标 0 和 15）并不相连。每一秒所有灯按以下规则同步更新： • 两端的灯（下标 0 '
+tags: ['算法', 'CAMP题库', '逻辑分析']
+---
+
+# 红绿灯带
+
+> 分值 100 ｜ 基础 ｜ 逻辑分析
+
+## 题意
+
+一条线性灯带由 16 盏灯组成，每盏灯只显示 R 或 G，且首尾两盏灯（下标 0 和 15）并不相连。每一秒所有灯按以下规则同步更新：
+• 两端的灯（下标 0 和 15）在更新后固定变为 R；
+• 中间位置的灯（下标 1 到 14），仅当上一秒其左右相邻两盏灯颜色相同时变为 G，否则变为 R。
+给定灯带的初始状态 colors 和更新次数 steps，请输出执行 steps 次同步更新后的灯带状态。由于总状态数有限，可以通过记录状态历史来检测循环周期并跳过重复周期。
+数据范围：colors 为长度固定为 16 且仅含 R 和 G 的字符串；1 ≤ steps ≤ 10000000。
+
+## 输入
+
+• colors：长度为 16 的初始灯带状态字符串，仅包含字符 R 和 G。
+• steps：需要执行的同步更新秒数。
+
+## 输出
+
+返回经过 steps 次同步更新后的 16 字符 R/G 状态字符串。
+
+## 示例
+
+**示例 1**
+
+````text
+RGRGRGRGRGRGRGRG
+1
+----
+RGGGGGGGGGGGGGGR
+````
+
+两端下标 0 和 15 固定变为 R；中间每盏灯的左右相邻灯在初态下刚好同色（R 的两侧均为 G，G 的两侧均为 R），因此全部变为 G，结果为 RGGGGGGGGGGGGGGR。
+
+**示例 2**
+
+````text
+RRRRRRRRRRRRRRRR
+3
+----
+RRRGGGGGGGGGGRRR
+````
+
+第 1 秒全 R 变为 RGGGGGGGGGGGGGGR；第 2 秒下标 1 和 14 因左右异色变为 R，得到 RRGGGGGGGGGGGGRR；第 3 秒下标 2 和 13 也因左右异色变为 R，最终得到 RRRGGGGGGGGGGRRR。
+
+**示例 3**
+
+````text
+RRGRRGRRGRRGRRGR
+10000000
+----
+RRGRRGRRGRRGRRGR
+````
+
+该 16 位状态在单步同步更新后所有位置均保持不变（循环周期为 1），检测到重复后直接取模跳过剩余周期，即使 steps = 10000000 也能立即得到结果 RRGRRGRRGRRGRRGR。
+
+## 思路
+
+**问题抽象**
+
+在长度固定为 16 的有限状态自动机上执行最多一千万次同步状态转移，求第 steps 步的最终状态。
+
+**核心思路**
+
+因为只有 16 盏灯且每盏灯只有 2 种颜色，灯带的全部可能状态最多只有 2^16 = 65536 种。由于每次状态转移完全确定，只要步数超过 65536 次，必然会重新遇到曾经出现过的某个状态并进入循环。用哈希表（或 65536 长度的数组记录 16 位整数状态）记录每个状态首次出现的步数，一旦发现重复即可算出循环周期，直接对剩余步数取模跳过完整周期。
+
+**算法步骤**
+
+1. 令当前状态 state 为初始字符串，初始化已访问状态表 seen，当前步数 time = 0。
+
+2. 当 time &lt; steps 时，检查 state 是否已存在于 seen 中：若不存在，记录 seen[state] = time；若已存在，说明找到了周期 cycle = time - seen[state]，将剩余步数直接缩减为 (steps - time) % cycle，清空后续跳转逻辑并仅再模拟这些剩余步数后结束。
+
+3. 单步同步转移：创建新状态 next，将下标 0 和 15 固定设为 R；对下标 1 到 14，判断旧状态 state[i-1] 是否等于 state[i+1]，相等则置 G，不等则置 R。
+
+4. 令 state = next 并将 time 加 1，继续下一轮迭代直至完成全部步数。
+
+**正确性说明**
+
+单步更新严格基于上一秒的完整旧状态计算下一秒的新状态，避免了同一轮内前面的修改污染后面邻居的判断。由于转移函数是确定性的（同一状态永远转移到同一个后继状态），当某状态在 time 步重复其在 firstTime 步的样子时，此后每隔 cycle = time - firstTime 步就会回到完全相同的状态。因此跳过整数个周期对最终结果毫无影响，执行剩余模数步后必然精准抵达第 steps 步状态。
+
+**复杂度分析**
+
+时间复杂度为 O(16 × min(steps, 65536))。由于 16 盏灯的合法状态总数至多为 65536，无论 steps 多大（如 10000000），都只需模拟遇到重复前的状态及不足一个周期的余数步，避免逐次执行一千万步。
+
+空间复杂度为 O(65536)，用于记录已出现过的状态及其首次出现的时刻。
+
+**边界与易错点**
+
+每一步更新必须全部读取上一秒的旧状态来生成新状态，绝不能原地从左到右直接覆盖原字符串。
+
+灯带是线性而非环形的，下标 0 和 15 互不相邻且每次更新后都强制变为 R，不能保持原色。
+
+检测到循环时，务必注意记录的是“更新前”的状态和对应时刻，剩余需模拟的步数为 (steps - time) % cycle，不要算错余数或循环起点导致差一步。
+
+## 参考代码（JavaScript，带注释）
+
+````js
+function lightStripTransform(colors, steps) {
+  let state = colors;
+  // 状态 → 首次出现时刻，用于查环
+  const seen = new Map();
+  let time = 0;
+  const update = (value) =>
+    [...value]
+      .map((_, index) => {
+        // 两端固定变 R
+        if (index === 0 || index === 15) return "R";
+        // 左右同色才亮 G
+        return value[index - 1] === value[index + 1] ? "G" : "R";
+      })
+      .join("");
+  // 跑到步数上限或发现重复状态就停
+  while (time < steps && !seen.has(state)) {
+    // 记录当前状态的出现时刻
+    seen.set(state, time);
+    state = update(state);
+    time += 1;
+  }
+  if (time < steps) {
+    // 剩余步数对周期取模，直接跳过整段循环
+    const remaining = (steps - time) % (time - seen.get(state));
+    for (let index = 0; index < remaining; index += 1) state = update(state);
+  }
+  return state;
+}
+
+module.exports = {
+  lightStripTransform: lightStripTransform
+};
+````

@@ -1,0 +1,120 @@
+---
+date: 2026-12-03
+description: '给定一个包含 n 个整数的数组 values 和一个整数 k，请将数组中的所有元素重新排列，统计一共可以生成多少个满足受限条件的、互不相同的新序列。 受限条件为'
+tags: ['算法', 'CAMP题库', '递归回溯']
+---
+
+# 受限序列重排
+
+> 分值 100 ｜ 基础 ｜ 递归回溯
+
+## 题意
+
+给定一个包含 n 个整数的数组 values 和一个整数 k，请将数组中的所有元素重新排列，统计一共可以生成多少个满足受限条件的、互不相同的新序列。
+受限条件为：重排后的新序列中，下标为 k - 1 的元素与下标为 k 的元素数值不能相同（下标从 0 开始计数）。若原数组中包含相同数值的元素，完全相同的重排序列只统计一次；如果无法构造出任何满足条件的序列，则返回 0。
+数据范围：2 &lt;= n &lt;= 15（n 为 values 的长度）；1 &lt;= k &lt;= n - 1；1 &lt;= values[i] &lt;= 100。注意：满足条件的排列数量最高可达 15!，请使用 64 位整数保存和返回结果。
+
+## 输入
+
+• n：数组的长度
+• k：受限位置参数，要求重排后下标 k - 1 与下标 k 处的元素数值不同
+• values：待重排的初始整数数组
+
+## 输出
+
+返回重排后满足受限条件的不同序列个数；若无法构造出合法序列则返回 0。
+
+## 示例
+
+**示例 1**
+
+````text
+3
+1
+2 2 3
+----
+2
+````
+
+原数组 [2, 2, 3] 去重后的不同排列共有 [2, 2, 3]、[2, 3, 2] 和 [3, 2, 2] 三种。
+由于 k = 1，要求下标 0 与下标 1 的元素不能相同，只有 [2, 3, 2] 和 [3, 2, 2] 满足条件，因此返回 2。
+
+## 思路
+
+**问题抽象**
+
+给定长度为 n 的整数数组 values（可能包含重复元素），将所有元素重新排列，完全相同的序列只统计一次。唯一限制是重排后下标 k - 1 与下标 k 两个位置上的元素数值不能相同，求满足条件的不同序列总数。
+
+**核心思路**
+
+除下标 k - 1 和 k 外，其余 n - 2 个位置没有任何限制，因此合法序列数只取决于这两个受限位置分别填入哪两个不同数值。先统计每个不同数值出现的次数（重数），再枚举填入下标 k - 1 和 k 的有序数值对 (left, right)（满足 left != right）。固定这两个位置后，剩余 n - 2 个位置的填法数即为剩余多重集合的全排列数，可通过逐类组合数连乘求出。
+
+**算法步骤**
+
+1. 统计原数组中每个不同数值的出现次数。
+
+2. 两重循环枚举下标 k - 1 放入的数值 left 和下标 k 放入的数值 right，仅处理 left != right 的有序对。
+
+3. 将 left 和 right 的剩余可用次数各减 1，此时还剩 remaining = n - 2 个空位待填。
+
+4. 依次遍历每种不同数值，设当前数值还剩 c 个，则从剩余空位中选出 c 个位置的方案数为 C(remaining, c)；将其累乘到当前方案数 ways 中，并令 remaining -= c。
+
+5. 将 ways 累加到总答案中，回溯恢复 left 和 right 的计数。
+
+**正确性说明**
+
+任意合法重排序列在下标 k - 1 和 k 处必然对应唯一的一对有序不同数值 (left, right)，不同有序对所生成的序列集合互不相交。固定这两个位置的数值后，其余 n - 2 个位置的不同排列方式等价于依次为每种剩余数值分配空位，组合数乘积恰好等于多重集全排列数 (n - 2)! / ∏(count[v]!)，不重不漏。
+
+**复杂度分析**
+
+设不同数值的种类数为 d（d ≤ n ≤ 15）。共枚举 d(d - 1) 个有序数值对，每对遍历 d 种数值并计算组合数（总步数不超过 n - 2），时间复杂度为 O(d² · n)；仅需记录各数值及其频次，空间复杂度为 O(d)。
+
+**边界与易错点**
+
+• 下标 k - 1 和 k 是两个有先后次序的位置，枚举时 (x, y) 与 (y, x) 属于不同排列，必须按有序对分别统计。
+
+• 若数组中所有元素全部相同（即 d = 1），不存在满足 left != right 的数值对，直接返回 0。
+
+• 当 n = 15 且元素互不相同时，结果最高可达 15! = 1307674368000，超出 32 位整数范围，需全程使用 64 位整数（JavaScript 使用 BigInt）。
+
+## 参考代码（JavaScript，带注释）
+
+````js
+/**
+ * 统计多重集合的不同排列中，指定相邻两格取值不同的排列数。
+ * 只检查下标 k-1 和 k 这一对位置；
+ * 其他相邻位置没有额外限制。
+ * 返回值使用 64 位整数；
+ * JavaScript Node 的方法返回 BigInt。
+ */
+function countRestrictedReorders(n, k, values) {
+  const counts = new Map();
+  for (const value of values) counts.set(value, (counts.get(value) || 0) + 1);
+  const keys = [...counts.keys()], multiplicities = keys.map(key => counts.get(key));
+  // 组合数 C(total, picked)，用 BigInt 逐步乘除
+  function choose(total, picked) {
+      const take = Math.min(picked, total - picked); let result = 1n;
+      for (let step = 1; step <= take; step++) result = result * BigInt(total - take + step) / BigInt(step);
+      return result;
+  }
+  let answer = 0n;
+  for (let left = 0; left < keys.length; left++) {
+      // 枚举 k-1 位置的取值 left 与 k 位置的取值 right
+      multiplicities[left]--;
+      for (let right = 0; right < keys.length; right++) if (right !== left) {
+          multiplicities[right]--;
+          let remaining = n - 2, ways = 1n;
+          // 剩下 n-2 个位置按剩余重数做多重集排列
+          for (const count of multiplicities) { ways *= choose(remaining, count); remaining -= count; }
+          answer += ways;
+          multiplicities[right]++;
+      }
+      multiplicities[left]++;
+  }
+  return answer;
+}
+
+module.exports = {
+  countRestrictedReorders: countRestrictedReorders
+};
+````

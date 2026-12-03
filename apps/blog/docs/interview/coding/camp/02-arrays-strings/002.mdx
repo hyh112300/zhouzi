@@ -1,0 +1,199 @@
+---
+date: 2026-12-03
+description: '给定一组语义化版本字符串列表，请先校验所有版本是否合法，再选出最高版本；只要列表中存在任意一个非法版本，结果就返回空字符串。 合法版本格式为 MAJOR.MIN'
+tags: ['算法', 'CAMP题库', '模拟']
+---
+
+# 选出最高版本
+
+> 分值 100 ｜ 基础 ｜ 模拟
+
+## 题意
+
+给定一组语义化版本字符串列表，请先校验所有版本是否合法，再选出最高版本；只要列表中存在任意一个非法版本，结果就返回空字符串。
+合法版本格式为 MAJOR.MINOR.PATCH[-PRE][+BUILD]（不包含任何空格）：
+• MAJOR、MINOR、PATCH：均为 0 到 2147483647 之间的整数，除单独的 0 外不得有前导零。
+• PRE（先行版，可选，以 - 引导）与 BUILD（构建信息，可选，以 + 引导）：均以点号 . 分隔为若干标识符段。每个标识符段非空，只包含英文字母（A-Z、a-z）、数字（0-9）或连字符 -，且不能以连字符开头或结尾；其中 PRE 的纯数字段也必须在 0 到 2147483647 之间。
+比较规则：
+1. 依次按数值大小比较 MAJOR、MINOR、PATCH。
+2. 核心三段相同时比较 PRE：有 PRE 的版本大于无 PRE 的版本；若都有 PRE 则逐段比较，纯数字段优先级低于非纯数字段，两段均为纯数字时按整数数值比较，两段均非纯数字时按字符编码字典序比较；若公共前缀段全部相同，段数多者更大。
+3. PRE 也相同时比较 BUILD：有 BUILD 的版本大于无 BUILD 的版本；若都有 BUILD 则沿用与 PRE 相同的逐段比较规则。
+4. 所有比较字段均相等时，保留列表中先出现的原始版本字符串。
+数据范围：版本数量为 1 到 100 个，每个版本字符串长度不超过 1024 且不含空格。
+
+## 输入
+
+• versions：待校验并比较的版本字符串列表。
+
+## 输出
+
+全部版本均合法时返回最高版本的原始字符串；只要存在任意非法版本，返回空字符串。
+
+## 示例
+
+**示例 1**
+
+````text
+1.2.0,1.10.0
+----
+1.10.0
+````
+
+主版本号同为 1，次版本号按数值比较 10 大于 2，因此最高版本为 1.10.0。
+
+**示例 2**
+
+````text
+1.0.0,1.0.0-alpha
+----
+1.0.0-alpha
+````
+
+核心版本同为 1.0.0，按照本题比较规则，有先行版的版本大于无先行版的版本，因此返回 1.0.0-alpha。
+
+**示例 3**
+
+````text
+1.0.0,2.0.0.
+----
+
+````
+
+2.0.0. 末尾的点号产生了空分段，格式非法；只要存在任意非法版本，即返回空字符串。
+
+## 思路
+
+**问题抽象**
+
+对给定版本字符串列表进行严格的格式解析与合法性校验，若全部合法则按自定义全序关系求最大值，遇到并列最大时取先出现者。
+
+**核心思路**
+
+先对每个版本执行确定性的结构拆解：先按最多一个 + 号拆出构建信息 BUILD，再按核心部分的第一个 - 号拆出先行版 PRE，剩余部分必须恰好由点号分成三段无前导零的非负整数。任意版本解析失败立即返回空字符串。全部合法后，按题面给出的优先级构造统一比较器，线性扫描一遍即可找出答案。
+
+**算法步骤**
+
+1. 逐个遍历版本数组中的每个独立元素，先检查非空、不含空格且 + 号最多出现一次；若有 + 号则分离出右侧的 BUILD，注意 + 号前后均不可为空。
+
+2. 在左侧部分查找第一个 - 号，若存在则将其右侧作为 PRE（不可为空），左侧作为核心版本部分。
+
+3. 将核心版本按点号拆分为恰好 3 段，检查每段均为纯数字、除 0 外无前导零且数值不超过 2147483647。
+
+4. 对存在的 PRE 与 BUILD 按点号拆段，校验每段非空、仅含字母数字或连字符、不以连字符起止，并检查 PRE 中的纯数字段是否超过 2147483647。
+
+5. 全部版本合法后，以首个版本作为当前最佳答案，依次将后续版本与当前最佳比较，仅当候选版本严格大于当前最佳时才替换，最终返回最佳原始字符串。
+
+**正确性说明**
+
+拆分顺序先处理 + 再处理第一个 -，保证先行版内部允许出现的连字符不会被误拆，构建信息内部也同样保留。校验步骤完整覆盖了字符集、空段、连字符位置、前导零与整数上界等所有约束。比较器严格按照核心版本、PRE、BUILD 的优先级及分段比较规则实现，线性扫描时仅在严格更大时更新，从而保证了并列最高时保留首次出现者。
+
+**复杂度分析**
+
+设所有输入版本字符串的总长度为 S。解析阶段与核心版本比较共耗时 O(S)；在按单次标识符比较为 O(1)（或如 C、C++、Go 通过下标跳过前导零按字符长度与字典序比较）的估计模型下，总时间复杂度为 O(S)。若语言实现在比较超长纯数字 BUILD 时将其转为大整数（如 Python、Java、JavaScript），还会受到大整数十进制转换成本的影响。
+
+空间复杂度为 O(S)，用于保存解析后的核心数值及各标识符分段。
+
+**边界与易错点**
+
+本题规则明确规定“有 PRE 大于无 PRE”“有 BUILD 大于无 BUILD”，并且 BUILD 也参与大小比较，切忌直接套用常见的标准语义化版本习惯。
+
+纯数字段与纯数字段比较时必须按整数数值大小比（如 10 大于 2），不能直接按字符串比较；当 BUILD 中的纯数字段数值相等（如 01 与 1）导致整体并列最高时，应保留先出现的原始版本字符串。
+
+核心版本号或标识符中的末尾点号、连续点号或逗号等非法字符都会导致解析失败；数组中的每个元素必须独立校验，不能先把所有元素拼接后再按逗号切分。只要存在任意非法版本，就必须直接返回空字符串。
+
+## 参考代码（JavaScript，带注释）
+
+````js
+function maximumSemanticVersion(versions) {
+  // 解析并校验预发布/构建标识段
+  const identifiers = (value, bounded) => {
+    if (value === null) return [];
+    const result = value.split(".");
+    if (
+      result.some(
+        (token) =>
+          token === "" ||
+          !/^[A-Za-z0-9-]+$/u.test(token) ||
+          token.startsWith("-") ||
+          token.endsWith("-") ||
+          // 预发布里的纯数字段不能超过 2^31-1
+          (bounded && /^\d+$/u.test(token) && Number(token) > 2147483647)
+      )
+    )
+      return null;
+    return result;
+  };
+  const parse = (raw) => {
+    // 只允许出现一个 +
+    if ((raw.match(/\+/gu) || []).length > 1) return null;
+    const plus = raw.indexOf("+");
+    const left = plus < 0 ? raw : raw.slice(0, plus);
+    const buildRaw = plus < 0 ? null : raw.slice(plus + 1);
+    if (buildRaw === "") return null;
+    // 按第一个 - 切出 core 与 pre
+    const dash = left.indexOf("-");
+    const coreRaw = dash < 0 ? left : left.slice(0, dash);
+    const preRaw = dash < 0 ? null : left.slice(dash + 1);
+    const coreParts = coreRaw.split(".");
+    if (
+      // core 必须恰好三段
+      coreParts.length !== 3 ||
+      coreParts.some(
+        (value) =>
+          !/^\d+$/u.test(value) ||
+          // 禁止前导零（0 本身除外）
+          (value.length > 1 && value.startsWith("0")) ||
+          Number(value) > 2147483647
+      )
+    )
+      return null;
+    const pre = identifiers(preRaw, true);
+    const build = identifiers(buildRaw, false);
+    return pre === null || build === null
+      ? null
+      : { raw, core: coreParts.map(Number), preRaw, pre, buildRaw, build };
+  };
+  // 逐段比较标识符：数字当数比，字母按字典序
+  const compareParts = (left, right) => {
+    for (let index = 0; index < Math.min(left.length, right.length); index += 1) {
+      const a = left[index];
+      const b = right[index];
+      const numericA = /^[0-9]+$/.test(a), numericB = /^[0-9]+$/.test(b);
+      if (numericA !== numericB) return numericA ? -1 : 1;
+      const x = numericA ? BigInt(a) : a, y = numericB ? BigInt(b) : b;
+      // 先比数值/字典序，不同则返回
+      const difference = x < y ? -1 : x > y ? 1 : 0;
+      if (difference !== 0) return difference;
+    }
+    // 前缀相同则短的小
+    return Math.sign(left.length - right.length);
+  };
+  const compare = (left, right) => {
+    for (let index = 0; index < 3; index += 1) {
+      if (left.core[index] !== right.core[index])
+        return Math.sign(left.core[index] - right.core[index]);
+    }
+    // 有预发布标识的版本更低
+    if ((left.preRaw !== null) !== (right.preRaw !== null)) return left.preRaw !== null ? 1 : -1;
+    if (left.preRaw !== null) {
+      const value = compareParts(left.pre, right.pre);
+      if (value !== 0) return value;
+    }
+    // 构建标识不参与优先级，仅做一致性校验
+    if ((left.buildRaw !== null) !== (right.buildRaw !== null))
+      return left.buildRaw !== null ? 1 : -1;
+    return left.buildRaw === null ? 0 : compareParts(left.build, right.build);
+  };
+  const values = versions.map(parse);
+  // 任一版本非法就返回空串
+  if (values.some((value) => value === null)) return "";
+  let best = values[0];
+  // 线性打擂找最大版本
+  for (const value of values.slice(1)) if (compare(value, best) > 0) best = value;
+  return best.raw;
+}
+
+module.exports = {
+  maximumSemanticVersion: maximumSemanticVersion
+};
+````

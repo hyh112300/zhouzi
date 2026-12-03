@@ -1,0 +1,116 @@
+---
+date: 2026-12-03
+description: '已知未来连续 priceRecords 个小时的逐时电价列表 prices，需要从中选出一段恰好连续 hours 小时的充电窗口，使该窗口内的电价总和最小。如果'
+tags: ['算法', 'CAMP题库', '滑动窗口']
+---
+
+# 错峰充电
+
+> 分值 100 ｜ 基础 ｜ 滑动窗口
+
+## 题意
+
+已知未来连续 priceRecords 个小时的逐时电价列表 prices，需要从中选出一段恰好连续 hours 小时的充电窗口，使该窗口内的电价总和最小。如果存在多个总价相同的最优窗口，返回最早出现的 0 基起始下标。
+数据范围：1 ≤ hours ≤ priceRecords ≤ 24，每小时电价为 1 到 100 之间的整数。
+
+## 输入
+
+• priceRecords：未来电价记录的总小时数。
+• hours：需要连续充电的小时数。
+• prices：按时间顺序排列的逐时电价列表。
+
+## 输出
+
+返回电价总和最小的最早连续充电窗口的 0 基起始下标。
+
+## 示例
+
+**示例 1**
+
+````text
+4
+2
+4 1 2 3
+----
+1
+````
+
+长度为 2 的连续窗口共有 3 个：[4, 1] 总价 5、[1, 2] 总价 3、[2, 3] 总价 5。最低总价为 3，对应的起始下标是 1。
+
+**示例 2**
+
+````text
+5
+3
+1 1 1 1 1
+----
+0
+````
+
+所有连续 3 小时窗口的电价总和都是 3，存在多个并列最优解时返回最早的起始下标 0。
+
+## 思路
+
+**问题抽象**
+
+在长度固定的非负整数数组中，寻找长度为 hours 的连续子数组，使其元素之和最小；和相同时取起始下标最小者。
+
+**核心思路**
+
+因为窗口长度 hours 固定不变，窗口每次向右滑动一格时，只需在当前窗口和的基础上加上新进入右端的元素、减去滑出左端的元素即可在常数时间内完成更新。遍历过程中仅在出现严格更小的窗口和时才更新最优起始下标，从而保证并列最小时保留最早位置。
+
+**算法步骤**
+
+1. 先累加前 hours 个电价（下标 0 到 hours - 1），作为初始窗口和 windowSum。
+
+2. 将最优总价 bestSum 初始化为 windowSum，最优起始下标 bestStart 初始化为 0。
+
+3. 令右端点下标 right 从 hours 递增到 priceRecords - 1：执行 windowSum = windowSum + prices[right] - prices[right - hours]。
+
+4. 若 windowSum 严格小于 bestSum，则更新 bestSum = windowSum，并更新 bestStart = right - hours + 1。
+
+5. 扫描结束后返回 bestStart。
+
+**正确性说明**
+
+初始时窗口覆盖下标 [0, hours - 1]。之后每次 right 加 1，恰好加入 prices[right] 并移除旧窗口最左侧的 prices[right - hours]，因此 windowSum 始终精确等于区间 [right - hours + 1, right] 的电价之和。所有合法的连续窗口都被依次检查一遍，且仅在严格小于时替换 bestSum 和 bestStart，保证最终得到的一定是最小总价的最早起始下标。
+
+**复杂度分析**
+
+时间复杂度为 O(n)，其中 n 为电价记录数 priceRecords，每个元素至多进入和离开窗口各一次。
+
+空间复杂度为 O(1)，只使用常数个累加和与下标变量。
+
+**边界与易错点**
+
+比较新窗口和与当前最优和时必须使用严格小于（&lt;），如果误写成小于等于（≤），会在总价相同时返回较晚的下标。
+
+题目要求的是 0 基起始下标，滑动到右端点 right 时，对应的起点是 right - hours + 1，不要忘记加 1。
+
+注意必须选择恰好连续的 hours 个小时，不能少选也不能断开选择。
+
+## 参考代码（JavaScript，带注释）
+
+````js
+function bestChargingStart(priceRecords, hours, prices) {
+  let total = 0;
+  // 第一个窗口的和
+  for (let i = 0; i < hours; i += 1) total += prices[i];
+  let best = total;
+  let answer = 0;
+  for (let start = 1; start <= priceRecords - hours; start += 1) {
+    // 滑动窗口：进一个、出一个
+    total += prices[start + hours - 1] - prices[start - 1];
+    // 严格更小才更新，保留最早的起点
+    if (total < best) {
+      best = total;
+      answer = start;
+    }
+  }
+  return answer;
+}
+
+module.exports = {
+  bestChargingStart: bestChargingStart
+};
+````

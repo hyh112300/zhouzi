@@ -1,0 +1,140 @@
+---
+date: 2026-12-03
+description: '给定电网同时运行功率上限 maxPower 和一组工作模式 modes。每个工作模式表示为 [start, end, power]，代表该模式在左闭右开时间区间'
+tags: ['算法', 'CAMP题库', '递归回溯']
+---
+
+# 功率超限调整
+
+> 分值 200 ｜ 进阶 ｜ 递归回溯
+
+## 题意
+
+给定电网同时运行功率上限 maxPower 和一组工作模式 modes。每个工作模式表示为 [start, end, power]，代表该模式在左闭右开时间区间 [start, end) 内持续占用固定功率 power。特别地，当 start = end 时，该模式不占用任何时刻，允许直接保留。
+多个模式在同一时刻运行时，它们的功率相加。你可以永久删除任意数量的模式，使剩余模式在任意时刻的累加总功率都不超过 maxPower。请计算最少需要删除多少个工作模式。
+数据范围：1 &lt;= modes.length &lt;= 22，0 &lt;= start &lt;= end &lt;= 1000000000，0 &lt;= power &lt;= 1000000000，0 &lt;= maxPower &lt;= 1000000000。注意：多个模式叠加时的总功率可能超出 32 位整数范围，请使用 64 位整数累加。
+
+## 输入
+
+• maxPower：电网允许的最大同时运行功率上限
+• modes：工作模式二维数组，每行 [start, end, power] 依次表示开始时间、结束时间和占用功率
+
+## 输出
+
+返回一个整数，表示使任意时刻总功率都不超过 maxPower 所需删除的最少工作模式数量。
+
+## 示例
+
+**示例 1**
+
+````text
+10
+0,10,5 0,10,5
+----
+0
+````
+
+两个模式均在区间 [0, 10) 内运行，叠加功率为 5 + 5 = 10，未超过功率上限 10，无需删除任何模式，返回 0。
+
+**示例 2**
+
+````text
+10
+0,10,11
+----
+1
+````
+
+唯一模式在区间 [0, 10) 内功率为 11，超过上限 10，必须删除该模式，返回 1。
+
+**示例 3**
+
+````text
+1
+0,100,1 1,101,1 2,102,1
+----
+2
+````
+
+三个模式的起止端点各不相同，但在时间区间 [2, 100) 内同时运行。由于功率上限为 1，最多只能保留其中 1 个模式，必须删除 2 个。
+
+## 思路
+
+**问题抽象**
+
+给定电网功率上限 maxPower 和 n 个工作模式（n &lt;= 22），每个模式 [start, end, power] 在左闭右开时间区间 [start, end) 内占用功率 power。求最少需要删除多少个工作模式，才能使剩余模式在任意时刻的叠加总功率都不超过 maxPower。
+
+**核心思路**
+
+“最少删除多少个模式”等价于“最多保留多少个模式”。由于时间轴跨度高达 10^9 但模式总数 n &lt;= 22，所有区间的起止端点最多只有 2n 个。先对全部端点排序去重做坐标离散化，相邻端点构成的每个基础时间段内总功率恒定；再通过回溯搜索（DFS）枚举每个模式“保留”或“删除”：若当前已选数量加上剩余未决策模式数不超过已知最大保留数 best，则直接做最优性剪枝；若某模式覆盖的所有基础时间段加上其功率后均不超过 maxPower，则尝试保留该模式并递归，回溯恢复后再尝试不保留分支。
+
+Python 参考实现额外引入了两项剪枝加速：第一，将离散化三元组 (left, right, power) 排序，并在决策“不保留”当前模式时跳过后面所有与当前模式完全相同的连续条目（同一类相同模式中保留任意 c 个的结果对称等价，仅保留靠前的 c 个即可覆盖所有可能计数）；第二，对每个总功率超限且涵盖模式集合不重复的基础时间段，预先按后缀起始下标 i 存好覆盖该段的升序功率表 bounds/suffix[i]，搜索到下标 i 时，单独考察该基础段剩余容量 maxPower - load[segment] 按功率从小到大贪心最多能再装入的模式数 fits（忽略其余基础段的限制只会让可装入数量更大或相等，是一个合法乐观上界），若即便把不覆盖该段的其余后续模式全部保留也无法超过 best（即 selected + (n - i - len(suffix[i])) + fits &lt;= best），则立即剪枝。
+
+**算法步骤**
+
+1. 收集所有模式的 start 和 end 端点，排序去重得到离散化坐标数组 points，并将每个模式映射为离散区间下标 [left, right) 与功率 power（Python 实现还会将三元组排序并预处理超载去重基础段的后缀升序功率表 bounds）。
+
+2. 维护基础时间段负载数组 load（初值为 0）与最多保留模式数 best = 0，调用递归函数 search(i, selected)。
+
+3. 剪枝判断：若 selected + (n - i) &lt;= best 直接返回；Python 实现还会遍历 bounds 中各超载基础段，计算当前剩余容量 maxPower - load[segment] 在 suffix[i] 中按升序最多可装入的模式数 fits，若 selected + (n - i - len(suffix[i])) + fits &lt;= best 则提前剪枝。
+
+4. 若 i == n，用 selected 更新 best 并返回。
+
+5. 检查第 i 个模式覆盖的基础段 [left, right)：若每一段都满足 load[j] + power &lt;= maxPower，则将 [left, right) 段负载加上 power，递归 search(i + 1, selected + 1)，返回后减去 power 恢复现场。
+
+6. 尝试不保留分支：Java/C/C++/JS/Go 递归进入 i + 1；Python 则跳过后续所有与 spans[i] 完全相同的模式直接进入 skip，搜索结束后返回最少删除数 n - best。
+
+**正确性说明**
+
+左闭右开区间的叠加功率仅在端点处发生跳变，离散化后的相邻端点基础段完整刻画了所有时刻的负载状态。对于基本剪枝，即便后续模式全部选上也不超过 best 时必然无法刷新最优解；对于 Python 的分段容量上界剪枝，忽略其他基础段约束并按功率升序贪心填充单一基础段，得到的 fits 必不小于该基础段上真实可追加保留的最大模式数，因此乐观上界合法不漏解；对于相同模式的跳过剪枝，若某种相同模式在最优解中保留了 c 个，只需在它们首次出现时保留前 c 个再一起跳过剩余拷贝，必能覆盖所有本质不同的选择。故两种实现均准确求得最大保留数 best，n - best 即为最少删除数。
+
+**复杂度分析**
+
+• Java / C / C++ / JavaScript / Go（基础回溯剪枝实现）：离散化耗时 O(n log n)（C 端点冒泡/选择排序耗时 O(n^2)），每次递归检查覆盖段最多耗时 O(n)，最坏时间复杂度为 O(2^n × n)；空间复杂度为 O(n)，用于存储离散端点、基础段负载与递归栈。
+
+• Python（分段容量上界剪枝实现）：基础段不超过 2n 个，对每个去重超载段构建全部 n + 1 个后缀的升序功率表耗时 O(n^3 log n)、占用 O(n^3) 空间；每个搜索节点至多遍历 O(n) 个基础段并扫描 O(n) 个剩余功率值，最坏时间上界为 O(2^n × n^2 + n^3 log n)（实际剪枝效率远高于最坏界）。
+
+**边界与易错点**
+
+• 运行区间为左闭右开 [start, end)，因此离散化后覆盖的基础段下标范围是 [left, right)，即 j 从 left 遍历到 right - 1，端点相接的两个模式（如 [0, 5) 与 [5, 10)）不发生重叠。
+
+• 当 start == end 时，left == right，内层循环不执行，该模式不占用任何时刻负载，可无条件保留。
+
+• 回溯从“保留当前模式”分支返回后，必须将 [left, right) 段的负载原样减去 power，避免污染“不保留”分支。
+
+## 参考代码（JavaScript，带注释）
+
+````js
+function minimum_removed_modes(maxPower, modes) {
+  // 坐标离散化
+  const points = [...new Set(modes.flatMap(row => [row[0], row[1]]))].sort((a,b) => a-b);
+  const index = new Map(points.map((value,i) => [value,i]));
+  const spans = modes.map(([start,end,power]) => [index.get(start),index.get(end),power]);
+  const load = Array(points.length).fill(0), n = modes.length;
+  let best = 0;
+  // 枚举删除哪些模式（分支定界）
+  function search(i, selected) {
+    // 上界剪枝：剩下的全选也超不过当前最优就返回
+    if (selected + n - i <= best) return;
+    if (i === n) { best = selected; return; }
+    const [left,right,power] = spans[i];
+    let valid = true;
+    // 逐段检查加上它是否超限
+    for (let j=left;j<right;j++) if (load[j]+power>maxPower) { valid=false;break; }
+    if (valid) {
+      // 选：加上负载后下探，回溯时撤销
+      for (let j=left;j<right;j++) load[j]+=power;
+      search(i+1,selected+1);
+      for (let j=left;j<right;j++) load[j]-=power;
+    }
+    // 不选：直接跳过
+    search(i+1,selected);
+  }
+  // 最少删除 = 总数 - 最多保留
+  search(0,0); return n-best;
+}
+
+module.exports = {
+  minimum_removed_modes: minimum_removed_modes
+};
+````

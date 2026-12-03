@@ -1,0 +1,126 @@
+---
+date: 2026-12-03
+description: '给定电池容量 batteryCapacity（单位：mAh）、充电器最大电流 maxCurrent（单位：mA），以及初始电量百分比 initialSOC 和目'
+tags: ['算法', 'CAMP题库', '模拟']
+---
+
+# 充电要多久
+
+> 分值 100 ｜ 基础 ｜ 模拟
+
+## 题意
+
+给定电池容量 batteryCapacity（单位：mAh）、充电器最大电流 maxCurrent（单位：mA），以及初始电量百分比 initialSOC 和目标电量百分比 targetSOC，请计算将电池从 initialSOC 充到 targetSOC 一共需要多少小时。
+充电过程按电量百分比（SOC）分为三个区间，电流变化规则如下：
+1. 低于 20% 时（0% 到 20%）：充电电流恒为 0.2 × maxCurrent；
+2. 20% 到 80% 时：充电电流恒为 maxCurrent；
+3. 80% 以上时（80% 到 100%）：任一电量点 soc 处的电流按 maxCurrent × (1 - (soc - 80) × 0.045) 线性衰减；在该区间内充电时，使用所经子区间首尾两端电流的算术平均值作为等效电流。
+跨越不同区间时需按 20% 和 80% 分界点分段计算再将各段时间相加。每段所需充入的电量为 batteryCapacity × 该段SOC跨度 ÷ 100，分段耗时等于该段充入电量除以该段等效电流。最终总耗时按四舍五入保留一位小数。
+数据范围：1 &lt;= batteryCapacity, maxCurrent &lt;= 1000000000，0 &lt;= initialSOC &lt;= targetSOC &lt;= 100。
+
+## 输入
+
+• batteryCapacity：电池容量（单位：mAh）
+• maxCurrent：充电器最大电流（单位：mA）
+• initialSOC：初始电量百分比
+• targetSOC：目标电量百分比
+
+## 输出
+
+返回一个保留一位小数的浮点数，表示从初始电量充至目标电量所需的总小时数；当初始电量等于目标电量时返回 0.0。
+
+## 示例
+
+**示例 1**
+
+````text
+1000 500 20 80
+----
+1.2
+````
+
+从 20% 充到 80% 处于恒流区间，充入电量为 1000 × (80 - 20) ÷ 100 = 600 mAh，充电电流恒为 500 mA，所需时间为 600 ÷ 500 = 1.2 小时。
+
+**示例 2**
+
+````text
+1000 500 80 100
+----
+0.7
+````
+
+从 80% 充到 100% 充入电量为 1000 × 20 ÷ 100 = 200 mAh。80% 处电流为 500 mA，100% 处电流为 500 × (1 - 20 × 0.045) = 50 mA，区间平均电流为 (500 + 50) ÷ 2 = 275 mA，耗时 200 ÷ 275 ≈ 0.727 小时，四舍五入保留一位小数为 0.7。
+
+**示例 3**
+
+````text
+1000 500 0 100
+----
+3.9
+````
+
+三段分别充入 200、600、200 mAh：0%~20% 电流 100 mA 耗时 2.0 小时；20%~80% 电流 500 mA 耗时 1.2 小时；80%~100% 平均电流 275 mA 耗时 200÷275 ≈ 0.727 小时。三段总和约 3.927 小时，相加后统一保留一位小数为 3.9。
+
+## 思路
+
+**问题抽象**
+
+给定电池容量 batteryCapacity、最大电流 maxCurrent 以及初始和目标电量百分比 initialSOC、targetSOC（0 &lt;= initialSOC &lt;= targetSOC &lt;= 100）。充电区间按 [0, 20]、[20, 80]、[80, 100] 分成三段，分别以 0.2 × maxCurrent、maxCurrent 以及首尾线性衰减电流的算术平均值充电，求三段总耗时并四舍五入保留一位小数。
+
+**核心思路**
+
+将充电区间 [initialSOC, targetSOC] 与三个阶段分别求交集，得到三段的电量跨度 a、b、c。为彻底消除浮点数在中点（如 x.x5）处的四舍五入精度误差，可将总时间表示为精确有理分数 N / D：第一段等效倍率为 5a，第二段为 b，第三段 [left, targetSOC] 的平均电流系数为 (400 - 9 × (left + targetSOC - 160)) / 400（记分子为 d）。通分后总耗时 T = N / D，利用整数除法 floor((20 × N + D) / (2 × D)) 即可精确求出四舍五入后的十分之一小时数，再除以 10.0 返回。
+
+**算法步骤**
+
+1. 计算第一段 [0, 20] 的跨度 a = max(0, min(targetSOC, 20) - initialSOC)。
+
+2. 计算第二段 [20, 80] 的跨度 b = max(0, min(targetSOC, 80) - max(initialSOC, 20))。
+
+3. 记第三段起点 left = max(initialSOC, 80)，跨度 c = max(0, targetSOC - left)；若 c > 0，令 d = 400 - 9 × (left + targetSOC - 160)，否则令 d = 1。
+
+4. 构造精确分子 numerator = batteryCapacity × ((5 × a + b) × d + 400 × c) 与分母 denominator = 100 × maxCurrent × d。
+
+5. 计算四舍五入后的十分位整数 tenths = (20 × numerator + denominator) / (2 × denominator)，返回 tenths / 10.0。
+
+**正确性说明**
+
+第三段在电量 soc 处的电流系数为 1 - 0.045 × (soc - 80) = (200 - 9 × (soc - 80)) / 200，因此在区间 [left, targetSOC] 首尾两端的平均电流为 maxCurrent × d / 400，该段耗时为 (batteryCapacity × c / 100) / (maxCurrent × d / 400) = 400 × c × batteryCapacity / (100 × maxCurrent × d)。与前两段通分相加恰好得到 N / D，而整数公式 floor((20N + D) / (2D)) = floor(10N / D + 1/2) 严格实现了对第一位小数的标准四舍五入。
+
+**复杂度分析**
+
+• 时间复杂度：O(1)。仅包含固定次数的算术运算。
+
+• 空间复杂度：O(1)。只使用常数个 64 位整数或大整数变量。
+
+**边界与易错点**
+
+• 当 initialSOC > 80 时，第三段的平均电流必须取实际起点 left = initialSOC 与 targetSOC 两端电流的均值，不能固定用 80% 处的电流计算。
+
+• 在 capacity ≤ 10^9 的合法约束下，5a + b ≤ 160、d ≤ 400、c ≤ 20，故 20 × numerator 的保守上界为 20 × 10^9 × (160 × 400 + 400 × 20) = 1.44 × 10^15，超出 32 位整数范围但仍远小于 64 位有符号整数上限（约 9.22 × 10^18），因此必须使用 64 位整数（在 JS 中使用 BigInt）避免溢出。
+
+## 参考代码（JavaScript，带注释）
+
+````js
+function calculate_charging_time(batteryCapacity, maxCurrent, initialSOC, targetSOC) {
+  // 0~20% 段的 SOC 跨度
+  const a = Math.max(0, Math.min(targetSOC, 20) - initialSOC);
+  // 20~80% 段的跨度
+  const b = Math.max(0, Math.min(targetSOC, 80) - Math.max(initialSOC, 20));
+  // 80~100% 段的起点与跨度
+  const left = Math.max(initialSOC, 80), c = Math.max(0, targetSOC - left);
+  // 第三段等效电流 = maxCurrent × d/400
+  const d = c ? 400 - 9 * (left + targetSOC - 160) : 1;
+  // 统一通分：分子 = C×[(5a+b)×d + 400c]
+  const numerator = BigInt(batteryCapacity) * (BigInt(5 * a + b) * BigInt(d) + 400n * BigInt(c));
+  // 分母 = 100×I×d
+  const denominator = 100n * BigInt(maxCurrent) * BigInt(d);
+  // BigInt division makes the rounding decision exact.
+  // 先算到 0.1 小时精度，再四舍五入
+  return Number((20n * numerator + denominator) / (2n * denominator)) / 10;
+}
+
+module.exports = {
+  calculate_charging_time: calculate_charging_time
+};
+````

@@ -1,0 +1,139 @@
+---
+date: 2026-12-03
+description: '某地区发生特大洪水，该地区被划分为 rows 行 cols 列的网格区块，每个区块的海拔高度由二维数组 heights 给出，当前洪水水位为 waterLeve'
+tags: ['算法', 'CAMP题库', 'DFS', 'BFS', '连通分量']
+---
+
+# 抗洪救灾
+
+> 分值 200 ｜ 进阶 ｜ DFS · BFS · 连通分量
+
+## 题意
+
+某地区发生特大洪水，该地区被划分为 rows 行 cols 列的网格区块，每个区块的海拔高度由二维数组 heights 给出，当前洪水水位为 waterLevel。被洪水淹没区域的群众已转移至附近高地，消防官兵需要统计未被淹没的独立高地区域数量，以便派出救援队组织转移。
+海拔高度小于或等于 waterLevel 的区块均被洪水淹没；只有海拔高度严格大于 waterLevel 的区块才属于未被淹没的高地。若两个未淹没的高地区块在水平、垂直或对角线方向上相邻（即八连通），则它们属于同一个高地区域。请计算该地区共有多少个未被淹没的高地区域。
+数据范围：0 &lt;= waterLevel &lt;= 10，3 &lt;= rows, cols &lt;= 100，0 &lt;= heights[i][j] &lt;= 100。
+
+## 输入
+
+• waterLevel：洪水水位高度
+• rows：区块矩阵的行数
+• cols：区块矩阵的列数
+• heights：rows 行 cols 列的二维数组，表示每个区块的海拔高度
+
+## 输出
+
+返回一个整数，表示未被洪水淹没的独立高地区域数量；若所有区块均被淹没则返回 0。
+
+## 示例
+
+**示例 1**
+
+````text
+5 3 3
+0 0 0
+0 9 0
+0 0 0
+----
+1
+````
+
+矩阵中仅有中心位置的海拔高度 9 严格大于洪水水位 5，构成 1 个独立的高地区域，因此返回 1。
+
+**示例 2**
+
+````text
+3 5 5
+2 2 2 2 2
+2 9 9 9 2
+2 9 9 9 2
+2 9 9 9 2
+2 2 2 2 2
+----
+1
+````
+
+外圈海拔为 2 的区块全部被水位 3 淹没，中间 3×3 区域的海拔均为 9（严格大于 3）且相互连通，构成 1 个高地区域，因此返回 1。
+
+**示例 3**
+
+````text
+5 3 3
+9 0 0
+0 9 0
+0 0 9
+----
+1
+````
+
+主对角线上的三个区块海拔均为 9（严格大于水位 5），且沿对角线依次相邻，按八连通规则属于同一个高地区域，因此返回 1。
+
+## 思路
+
+**问题抽象**
+
+给定 rows 行 cols 列的海拔矩阵 heights 和洪水水位 waterLevel，海拔严格大于 waterLevel 的格子为未淹没高地。高地格子在水平、垂直及对角线共 8 个方向上相邻即视为连通，求矩阵中独立高地连通块的数量。
+
+**核心思路**
+
+这是经典的网格连通分量计数问题。使用二维布尔数组 seen 记录每个格子是否已访问，逐格扫描矩阵：每当遇到未访问且海拔严格大于 waterLevel 的格子，便将连通块计数加 1，并从该格出发执行广度优先搜索（BFS），沿 8 个方向将同一高地区域的所有格子全部标记为已访问。
+
+**算法步骤**
+
+1. 创建 rows × cols 的访问标记数组 seen（初值为 false），并将区域计数 regions 置为 0。
+
+2. 双重循环遍历矩阵每个位置 (row, col)：若 seen[row][col] 为 true 或 heights[row][col] &lt;= waterLevel，直接跳过。
+
+3. 否则发现新连通高地，令 regions 加 1，标记 seen[row][col] = true，并将 (row, col) 放入队列 queue。
+
+4. 当队列非空时弹出当前格，检查周围 8 个方向的邻格 (nextRow, nextCol)：若在矩阵边界内、未访问且 heights[nextRow][nextCol] > waterLevel，则立即标记为已访问并加入队列。
+
+5. 扫描结束后返回 regions。
+
+**正确性说明**
+
+每次启动 BFS 都仅沿海拔严格高于 waterLevel 的八连通邻格扩展，因此不会跨过淹没区，且能一次性把当前高地连通块内的全部格子标记完毕。后续主循环再扫到同一连通块的其他格子时因已标记而直接跳过，保证每个连通块恰好被计数一次。
+
+**复杂度分析**
+
+• 时间复杂度：O(rows × cols)。每个格子最多入队一次，出队时常数次检查 8 个相邻方向。
+
+• 空间复杂度：O(rows × cols)。用于访问标记数组 seen 和 BFS 队列。
+
+**边界与易错点**
+
+• 海拔恰好等于 waterLevel 的格子属于被淹没区域，判断条件必须是严格大于（heights[r][c] > waterLevel）。
+
+• 相邻关系为八连通（含四个对角线方向），不能按四连通统计。
+
+• 邻格入队前必须立刻标记 seen，否则同一格子会被周围多个格子重复加入队列导致超时或内存膨胀。
+
+## 参考代码（JavaScript，带注释）
+
+````js
+/**
+ * 统计水位以上的八连通高地区域数量。
+ * 水平、垂直及对角线相邻都连通；
+ * 不能修改输入矩阵。
+ */
+function countDryRegions(waterLevel, rows, cols, heights) {
+  const seen = Array.from({ length: rows }, () => Array(cols).fill(false)); let regions = 0;
+  for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
+    // 水位以下的格子不算陆地
+    if (seen[row][col] || heights[row][col] <= waterLevel) continue;
+    // 发现新岛屿 → 计数 +1 并 BFS 扩张
+    regions++; seen[row][col] = true; const queue = [[row, col]];
+    // 八连通：3×3 窗口
+    for (let head = 0; head < queue.length; head++) for (let rowOffset = -1; rowOffset <= 1; rowOffset++) for (let colOffset = -1; colOffset <= 1; colOffset++) {
+      const nextRow = queue[head][0] + rowOffset, nextCol = queue[head][1] + colOffset;
+      // 越界/已访问/不高于水位都跳过
+      if (nextRow >= 0 && nextRow < rows && nextCol >= 0 && nextCol < cols && !seen[nextRow][nextCol] && heights[nextRow][nextCol] > waterLevel) { seen[nextRow][nextCol] = true; queue.push([nextRow, nextCol]); }
+    }
+  }
+  return regions;
+}
+
+module.exports = {
+  countDryRegions: countDryRegions
+};
+````

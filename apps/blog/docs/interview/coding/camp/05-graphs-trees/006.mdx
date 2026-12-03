@@ -1,0 +1,153 @@
+---
+date: 2026-12-03
+description: '共有 N 个区域（编号 0 到 N-1），每个区域拥有一定的绿色能源量 green[i] 和化石能源量 carbon[i]。区域之间通过若干无向交易边 edge'
+tags: ['算法', 'CAMP题库', '并查集']
+---
+
+# 哪片区域减排最多
+
+> 分值 100 ｜ 基础 ｜ 并查集
+
+## 题意
+
+共有 N 个区域（编号 0 到 N-1），每个区域拥有一定的绿色能源量 green[i] 和化石能源量 carbon[i]。区域之间通过若干无向交易边 edges 连接成不同的连通片区。
+只有包含至少 2 个区域的连通片区才被称为“有效交易区”（孤立的单个区域不构成有效交易区）。对于每个有效交易区，其减排值定义为：max(0, 片区内 green 之和 - 片区内 carbon 之和) × 该片区包含的区域数。
+请计算所有有效交易区中的最大减排值；如果没有任何交易边，或者不存在有效交易区，返回 -1。
+数据范围：区域数量 N 为 1 到 1000（编号 0 到 N-1），无向边数 M 为 0 到 min(10000, N(N-1)/2)，无重边无自环；green 和 carbon 的值均为 0 到 1000000 的整数；保证每个连通片区的 green 总和与节点数的乘积、carbon 总和与节点数的乘积均不超过 32 位有符号整数上限 2147483647，求和与乘法中间值需使用 64 位整数计算。
+
+## 输入
+
+• green：各区域的绿色能源量列表
+• carbon：各区域的化石能源量列表
+• edges：区域间的无向交易边列表，每项为 [u, v]，表示区域 u 与区域 v 之间存在交易连接
+
+## 输出
+
+返回所有节点数至少为 2 的连通片区中的最大减排值；若没有边或不存在有效交易区，返回 -1。
+
+## 示例
+
+**示例 1**
+
+````text
+5,7
+1,2
+0,1
+----
+18
+````
+
+区域 0 和 1 相连形成 1 个包含 2 个节点的有效交易区，green 总和为 5+7=12，carbon 总和为 1+2=3，减排值为 (12-3)×2=18。
+
+**示例 2**
+
+````text
+8,1,9,2
+1,1,3,9
+0,1 2,3
+----
+14
+````
+
+存在两个有效交易区：&#123;0,1&#125; 的 green 和为 9、carbon 和为 2，减排值为 (9-2)×2=14；&#123;2,3&#125; 的 green 和为 11、carbon 和为 12，差值为负故取 0，减排值为 0×2=0。两者最大值为 14。
+
+**示例 3**
+
+````text
+100,1,2
+0,3,4
+1,2
+----
+0
+````
+
+区域 0 为孤立点（节点数 1 &lt; 2），即使 green 远大于 carbon 也不能计入；区域 1 与 2 构成唯一有效交易区（节点数 2），green 总和 3 小于 carbon 总和 7，净值按 0 截断，因此最大减排值为 0 而非 -1。
+
+## 思路
+
+**问题抽象**
+
+给定一张带点权（green 和 carbon 两项属性）的无向图，要求划分所有连通分量，筛选出点数至少为 2 的分量并按指定公式求最大分值。
+
+**核心思路**
+
+区域间的交易连接关系具有传递性，正是并查集的典型场景。六种语言统一采用两阶段流程：第一阶段用带“路径压缩 + 按集合大小合并”的并查集处理全部无向边，确定每个区域的连通分量归属；第二阶段再遍历全部区域，将各区域的节点计数、green 与 carbon 汇总到其最终根节点（使用 64 位整数累加与相乘防溢出），最后筛选节点数不少于 2 的连通分量根节点并代入公式取最大值。
+
+**算法步骤**
+
+1. 若边列表 edges 为空，直接返回 -1。
+
+2. 初始化长度为 N 的并查集：parent[i] = i，集合大小 size[i] = 1。
+
+3. 遍历 edges 中的每条无向边 [u, v]，带路径压缩地查找两端根 ru 与 rv；若 ru != rv，按集合大小将较小集合挂到较大集合根下并更新新根的 size。
+
+4. 全部边处理完毕后，初始化各节点的汇总统计（counts、64 位 greenSum 与 carbonSum），遍历 i 从 0 到 N - 1：查找最终根 root = find(i)，令 counts[root]++、greenSum[root] += green[i]、carbonSum[root] += carbon[i]。
+
+5. 初始化答案 ans = -1，遍历所有连通分量根节点：仅当 counts[root] ≥ 2 时，计算 64 位减排值 value = max(0, (greenSum[root] - carbonSum[root]) × counts[root]) 并更新 ans 的最大值，最终返回 ans。
+
+**正确性说明**
+
+经过全部边的合并操作后，两个区域拥有相同的最终根节点当且仅当它们处于同一连通片区。第二阶段对所有 0 到 N - 1 节点逐一查根并累加，使得每个连通分量的最终根节点精确聚齐了该分量的总点数、总绿色能源和总化石能源。随后过滤掉 counts &lt; 2 的孤立节点，对所有有效交易区应用题意公式取最大值，必能得到全局最优解。
+
+**复杂度分析**
+
+设区域数为 N（N ≤ 1000）、交易边数为 M（M ≤ 10000）。六种语言均采用路径压缩与按集合大小合并的并查集，全部合并和查询操作的时间复杂度为 O((N + M) · α(N))，几乎为线性时间；空间复杂度为 O(N)，用于保存并查集和各分量的汇总数组。
+
+**边界与易错点**
+
+1. 交易连接具有传递性（A 连 B、B 连 C 则 A、B、C 同属一个片区），不能把每条边单独当作独立交易区计算。
+
+2. 孤立区域即使 green 远大于 carbon 也不能参与最大值计算；没有边时需直接返回 -1。
+
+3. 当片区内 green 总和小于 carbon 总和时，净值先对 0 取最大值（结果为 0），不要输出负数减排值；若所有有效片区净值均为 0，最大值应为 0 而非 -1。
+
+4. 能源总量与节点数相乘的中间过程需采用 64 位整数计算以统一规避中间溢出风险。
+
+## 参考代码（JavaScript，带注释）
+
+````js
+function getMaxCarbonReducetion(green, carbon, edges) {
+  if (edges.length === 0) return -1;
+  const n = green.length;
+  // 并查集 + 按大小合并
+  const parent = Array.from({ length: n }, (_, index) => index);
+  const size = Array(n).fill(1);
+  const find = (start) => {
+    let node = start;
+    while (parent[node] !== node) {
+      parent[node] = parent[parent[node]];
+      node = parent[node];
+    }
+    return node;
+  };
+  for (const [left, right] of edges) {
+    let leftRoot = find(left);
+    let rightRoot = find(right);
+    if (leftRoot !== rightRoot) {
+      // 小的挂到大的下面
+      if (size[leftRoot] < size[rightRoot]) {
+        [leftRoot, rightRoot] = [rightRoot, leftRoot];
+      }
+      parent[rightRoot] = leftRoot;
+      size[leftRoot] += size[rightRoot];
+    }
+  }
+  const groups = new Map();
+  for (let index = 0; index < n; index += 1) {
+    const root = find(index);
+    const current = groups.get(root) || [0, 0, 0];
+    // 按根聚合同一区域的 点数/绿地/碳排放
+    groups.set(root, [current[0] + 1, current[1] + green[index], current[2] + carbon[index]]);
+  }
+  let answer = -1;
+  for (const [count, greenSum, carbonSum] of groups.values()) {
+    // 至少 2 个点才算区域，结果不为负
+    if (count >= 2) answer = Math.max(answer, Math.max(0, (greenSum - carbonSum) * count));
+  }
+  return answer;
+}
+
+module.exports = {
+  getMaxCarbonReducetion: getMaxCarbonReducetion
+};
+````

@@ -1,0 +1,173 @@
+---
+date: 2026-12-03
+description: '一张有向交通网由 n 个城市（编号 1 到 n）和 m 条单向通行路线组成，每条路线 [u, v, cost] 表示只能沿 u 到 v 的方向单向通行，费用为非'
+tags: ['算法', 'CAMP题库', '最短路算法']
+---
+
+# 预算内旅行
+
+> 分值 200 ｜ 进阶 ｜ 最短路算法
+
+## 题意
+
+一张有向交通网由 n 个城市（编号 1 到 n）和 m 条单向通行路线组成，每条路线 [u, v, cost] 表示只能沿 u 到 v 的方向单向通行，费用为非负整数 cost。
+起点固定为城市 1，终点固定为城市 n。请计算从城市 1 到城市 n 所需的最小总费用；只有当最小总费用不超过预算 budget（含等于）时，才返回该最小费用；如果无法到达城市 n，或者最小总费用超过了预算 budget，返回 -1。
+数据范围：2 ≤ n ≤ 100，1 ≤ m ≤ 1000；预算 budget 和每条路线费用 cost 均为 0 到 1000000000 的非负整数；多条路线累加后的总费用可能超出 32 位整数范围，累计费用需使用 64 位整数保存。
+
+## 输入
+
+• n：城市总数量（起点固定为 1，终点固定为 n）
+• m：单向路线数量
+• budget：允许的最大预算
+• roads：单向路线列表，每项为 [u, v, cost]，表示从城市 u 到城市 v 的单向通行费用
+
+## 输出
+
+若从城市 1 到城市 n 可达且最小总费用不超过 budget，返回该最小总费用；否则返回 -1。
+
+## 示例
+
+**示例 1**
+
+````text
+2 1 5
+1 2 5
+----
+5
+````
+
+城市 1 到城市 2 有一条费用为 5 的单向路线，费用恰好等于预算 5，因此返回最小总费用 5。
+
+**示例 2**
+
+````text
+7 9 9
+1 2 3
+2 3 4
+3 4 5
+4 5 6
+5 6 7
+6 7 1
+1 7 31
+1 3 3
+3 7 5
+----
+8
+````
+
+从 1 到 7 可选直达路线（费用 31）、1→2→3→4→5→6→7（费用 26）或 1→3→7（费用 3+5=8）。最小总费用为 8 且不超过预算 9，因此返回 8。
+
+**示例 3**
+
+````text
+3 2 2
+2 1 1
+2 3 1
+----
+-1
+````
+
+道路为单向边（仅存在 2→1 与 2→3），无法从起点 1 反向走到城市 2 或 3，不可达因此返回 -1。
+
+## 思路
+
+**问题抽象**
+
+在非负权有向图中求固定起点 1 到固定终点 n 的单源最短路径长度，并将最短长度与阈值 budget 进行比较。
+
+**核心思路**
+
+由于所有边权均为非负整数，直接采用 Dijkstra 算法求城市 1 到各城市的最短路径即可。注意预算约束限制的是整条路径的总费用而非单条边的费用：不能因为某条候选路径或某条边超过 budget 就立即返回 -1，而应继续考虑其他可行路径（在非负权前提下，由于后续费用不可能降低当前累计费用，跳过累计费用或单边费用已严格超过 budget 的状态/边是安全剪枝；主解法先求出完整最短路 dist[n] 再与 budget 比较也完全等价且更简洁）。
+
+在具体实现上，Python / Java / C++ / JavaScript / Go 五种语言使用“有向邻接表 + 小根堆”实现堆优化 Dijkstra；而 C 语言参考实现针对本题 n ≤ 100 的较小点规模，采用“朴素 Dijkstra”（每轮线性扫描未确定节点中的最小距离点，再直接扫描全部 m 条边松弛），省去邻接表与堆结构，代码更简短。
+
+**算法步骤**
+
+1. 建图与初始化：初始化 64 位整数距离数组 dist，令 dist[1] = 0，其余城市的距离初始化为无穷大；Python/Java/C++/JS/Go 按有向边 (u, v, cost) 构建邻接表并初始化小根堆写入 (0, 1)，C 直接保留边表与已确定标记数组 used。
+
+2. 堆优化推进（Python/Java/C++/JS/Go）：每次从堆顶弹出距离最小的节点 u，若弹出距离不等于当前 dist[u] 则跳过；遍历 u 的出边 (u, v, cost)，若 dist[u] + cost &lt; dist[v] 则更新 dist[v] 并将 (dist[v], v) 入堆。
+
+3. 朴素 Dijkstra 推进（C）：循环至多 n 轮，每轮线性扫过 1..n 找出未使用且距离最小的节点 node；若不可达则退出，标记 used[node] = 1 后扫描全部 m 条边对起点为 node 的出边执行松弛。
+
+4. 结束后，若 dist[n] ≤ budget 则返回 dist[n]，否则返回 -1。
+
+**正确性说明**
+
+在边权非负的前提下，每次从未确定最小距离节点中选出的全局最小距离节点 u（无论是堆顶弹出还是线性扫描选出），任何经由其他未确定节点绕行到 u 的路径总费用都不可能更小，因此 dist[u] 必为城市 1 到 u 的真实最短费用。算法完整松弛所有可达边后得到的 dist[n] 即为全图最小总费用，最后将其与 budget 比较恰好区分出预算内可行与不可行两种情形。
+
+**复杂度分析**
+
+设城市数为 n（n ≤ 100）、有向路线数为 m（m ≤ 1000）：
+
+Python / Java / C++ / JavaScript / Go（邻接表 + 二叉堆优化 Dijkstra）：时间复杂度为 O((n + m) log m)（堆中至多包含 m 条边对应的入堆记录，通常也记为 O((n + m) log n)），空间复杂度为 O(n + m)。
+
+C（朴素 Dijkstra 直接扫描边表）：执行 n 轮、每轮 O(n) 找最小点并 O(m) 扫描全部边，时间复杂度为 O(n^2 + nm)（本题 n ≤ 100、m ≤ 1000，总操作数约 10^5 量级，运行十分充裕），空间复杂度为 O(n)。
+
+**边界与易错点**
+
+1. 路线是单向的，建图或松弛时不能误当成双向无向边。
+
+2. 单条边费用高达 10^9，多条边相加极易溢出 32 位整数，距离数组与无穷大哨兵值必须使用 64 位整数。
+
+3. 最短费用恰好等于 budget 时视为合法，只有严格大于 budget 或终点不可达时才返回 -1。
+
+## 参考代码（JavaScript，带注释）
+
+````js
+function minimumTravelCost(n, m, budget, roads) {
+  // 邻接表
+  const graph = Array.from({ length: n + 1 }, () => []);
+  for (const [left, right, cost] of roads) graph[left].push([right, cost]);
+  const distance = Array(n + 1).fill(Number.POSITIVE_INFINITY);
+  distance[1] = 0;
+  const heap = [[0, 1]];
+  // 手写小根堆：上浮
+  const push = (item) => {
+    heap.push(item);
+    let index = heap.length - 1;
+    while (index > 0) {
+      const parent = Math.floor((index - 1) / 2);
+      if (heap[parent][0] <= heap[index][0]) break;
+      [heap[parent], heap[index]] = [heap[index], heap[parent]];
+      index = parent;
+    }
+  };
+  // 手写小根堆：下沉
+  const pop = () => {
+    const root = heap[0];
+    const tail = heap.pop();
+    if (heap.length > 0) {
+      heap[0] = tail;
+      let index = 0;
+      while (true) {
+        let child = index * 2 + 1;
+        if (child >= heap.length) break;
+        if (child + 1 < heap.length && heap[child + 1][0] < heap[child][0]) child += 1;
+        if (heap[index][0] <= heap[child][0]) break;
+        [heap[index], heap[child]] = [heap[child], heap[index]];
+        index = child;
+      }
+    }
+    return root;
+  };
+  while (heap.length > 0) {
+    const [cost, node] = pop();
+    // 跳过过期堆元素
+    if (cost !== distance[node]) continue;
+    for (const [nextNode, weight] of graph[node]) {
+      const candidate = cost + weight;
+      // 松弛成功才入堆
+      if (candidate < distance[nextNode]) {
+        distance[nextNode] = candidate;
+        push([candidate, nextNode]);
+      }
+    }
+  }
+  // 最短路不超过预算才返回
+  return distance[n] <= budget ? distance[n] : -1;
+}
+
+module.exports = {
+  minimumTravelCost: minimumTravelCost
+};
+````

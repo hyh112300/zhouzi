@@ -1,0 +1,148 @@
+---
+date: 2026-12-03
+description: '给定一组直属依赖 directDeps 和一组传递依赖规则 depRules，它们共同组成一个可能包含共享节点与循环依赖的依赖图。请按广度优先顺序展开并输出最终'
+tags: ['算法', 'CAMP题库', 'BFS']
+---
+
+# 依赖关系展开
+
+> 分值 200 ｜ 进阶 ｜ BFS
+
+## 题意
+
+给定一组直属依赖 directDeps 和一组传递依赖规则 depRules，它们共同组成一个可能包含共享节点与循环依赖的依赖图。请按广度优先顺序展开并输出最终引入的组件列表（格式为 name:version）：
+1. 展开顺序：先将全部直属依赖按输入顺序入队，再逐层向下展开子依赖；同一层内按父组件的出现顺序以及规则列表中的声明顺序处理。
+2. 首次访问规则：每个组件名称全局最多只输出和展开一次。当某组件第一次被一条允许访问的路径到达时，输出该次到达的 name:version、将其标记为已访问，并使用本次到达携带的排除上下文展开其子依赖；之后若从其他路径再次遇到同一组件名称，既不重复输出也不再展开。
+3. 路径级排除规则：每条直属依赖格式为 name:version:excluded，每条依赖规则格式为 parent:child:version:excluded。其中 excluded 为逗号分隔的被排除组件名列表（无排除项时末字段为空或省略）。排除列表只沿当前依赖路径的子树向下累积传播，不会成为全局排除；若子组件在当前路径上被排除，则跳过该子组件且不作已访问标记，后续仍可由其他未排除的路径正常访问。
+数据范围：直属依赖数、规则数分别为 0 到 1000，总组件名称数量不超过 1000；组件名称与版本各自包含 1 到 64 个字符（仅含英文字母、数字、下划线或连字符）；每条排除名单最多包含 1000 项；允许存在环，以首次访问规则保证终止。
+
+## 输入
+
+• directDeps：直属依赖列表，每项格式为 name:version:excluded（excluded 为英文逗号分隔的排除组件名列表，无排除项时可为空或省略）
+• depRules：传递依赖规则列表，每项格式为 parent:child:version:excluded
+
+## 输出
+
+按广度优先首次访问的先后顺序，返回由组件名称与版本组成的 name:version 字符串列表。
+
+## 示例
+
+**示例 1**
+
+````text
+roota:v1:ca auxa:v1: roota:v99:
+roota:aa:v1: roota:ba:v2:da aa:ca:v3: ba:ca:v4: ca:da:v5: da:roota:v6: auxa:ba:v7:
+----
+roota:v1 auxa:v1 aa:v1 ba:v2
+````
+
+第 1 层依次处理 roota:v1（携带排除 ca）与 auxa:v1，随后的 roota:v99 因 roota 已访问被跳过。展开 roota:v1 入队 aa:v1（继承排除 ca）和 ba:v2（合并排除 ca,da）；展开 auxa:v1 入队 ba:v7。第 2 层输出 aa:v1 和 ba:v2，两者展开子依赖 ca 时均因路径排除了 ca 而跳过；随后的 ba:v7 因 ba 已以 v2 访问过而被忽略。最终输出 roota:v1 auxa:v1 aa:v1 ba:v2。
+
+**示例 2**
+
+````text
+rootb:v2: auxb:v1:
+rootb:ab:v1: rootb:bb:v2: ab:cb:v3: bb:cb:v4: cb:db:v5: db:rootb:v6: auxb:bb:v7:
+----
+rootb:v2 auxb:v1 ab:v1 bb:v2 cb:v3 db:v5
+````
+
+所有依赖均无排除项。第 1 层输出 rootb:v2 和 auxb:v1；第 2 层从 rootb 展开输出 ab:v1、bb:v2，来自 auxb 的 bb:v7 因 bb 已访问被忽略；第 3 层从 ab 展开输出 cb:v3，来自 bb 的 cb:v4 被忽略；第 4 层从 cb 展开输出 db:v5，其指向 rootb 的边因 rootb 已访问而终止成环。
+
+**示例 3**
+
+````text
+a:v1:a
+----
+a:v1
+````
+
+直属依赖自身始终会被先入队引入，即使其 excluded 字段包含自身名称 a；该排除列表只限制它向下展开的子依赖。当 depRules 为空时，直接输出 a:v1。
+
+## 思路
+
+**问题抽象**
+
+在带有边上“路径禁用点集（排除名单）”的有向依赖图中，从多个根出发按广度优先遍历，首次通过合法路径到达节点时确定其版本与后续禁用集，同时避免重复输出与死循环。
+
+**核心思路**
+
+由于不同到达路径携带的排除名单不同，排除名单必须绑定在队列的每个节点状态中随路径传递，而不能存成全局禁用集。同时，“是否已输出/展开”的已访问集合则是全局共享的，并且只能在节点从队列弹出并真正被允许访问时才打上标记。所有直属依赖按输入顺序无条件先入队（直属依赖自身的排除名单只约束其向下展开的子依赖，不会过滤直属依赖自身），随后按广度优先队列逐层推进，即可同时满足层级顺序、路径排除与版本固定。
+
+**算法步骤**
+
+1. 解析 depRules，按父组件名称分组建立有序子依赖列表（C 直接保存规则数组并扫描匹配父组件），每条子依赖记录 (childName, version, childExcludedSet)。
+
+2. 初始化空队列和全局已访问集合 visited；依次解析全部 directDeps，直接将 (name, version, excludedSet) 全部按顺序入队（不做自排除过滤，自身排除名单仅限制其后续子依赖）。
+
+3. 从队首取出状态 (cur, ver, curExcl)：若 cur 已在 visited 中则跳过；否则将 cur 加入 visited，把 cur:ver 追加到结果列表。
+
+4. 遍历 cur 的所有子依赖规则 (nxt, nxtVer, nxtExcl)：若 nxt 在 curExcl 中则跳过（不入队也不标记 visited）；否则将 (nxt, nxtVer, curExcl ∪ nxtExcl) 入队。
+
+5. 重复步骤 3 和 4 直到队列为空，返回结果列表。
+
+**正确性说明**
+
+先进先出的队列严格保证了先全部直属依赖、再逐层展开，且同层内保持父组件出现顺序与规则声明顺序。直属依赖即使在自身的 excluded 列表中列出了自己，依据题意仍作为根被首先引入并仅对其子树施加排除约束。因为同一个组件名称在第一次出队时即被记入 visited，后续无论以何种版本、从哪条路径再遇到它都会被直接忽略，所以既保证了全局不重复输出、版本取首次到达者，也保证了哪怕图中有环也必然终止。被某条路径排除的子依赖既未入队也未标记 visited，若后续存在另一条不包含该排除项的路径，依然可以正常访问它。
+
+**复杂度分析**
+
+设直属依赖数为 D（D ≤ 1000）、规则数为 R（R ≤ 1000）、不同组件数为 V（V ≤ 1000）、输入总字符长度为 L_in、单条路径最大排除集大小为 K（K ≤ 1000）。
+
+Python / Java / C++ / JavaScript / Go（字符串集合复制方案）：解析输入与建表耗时 O(L_in)（C++ 用 std::map 查父规则带 O(log V) 因子）；队列中至多入队 D + R 个节点，只有 V 个首次到达的节点会展开出边，每次允许扩展一条规则时需复制并合并两个字符串排除集合，耗时 O(K)（C++ 用 std::set 合并为 O(K log K)），因此总时间复杂度为 O(L_in + (D + R) · K)（C++ 含相应对数因子），空间复杂度为 O(L_in + (D + R) · K)。
+
+C（位集 + 线性名称查重与全规则扫描）：每条路径的排除名单使用 W = ⌈V / 64⌉ 个 64 位整数的位集表示，单次合并耗时 O(W)；但由于组件名称编号采用线性查找（共 T_name 次名称解析各耗时 O(V)）且对每个首次访问节点遍历全部 R 条规则，当前 C 实现时间复杂度为 O(L_in + T_name · V + V · R + (D + R) · W)，空间复杂度为 O(L_in + (D + R) · W)。若将名称编号改为哈希表并按父组件建邻接表，位集方案可进一步达到 O(L_in + (D + R) · W) 的理想优化界。
+
+**边界与易错点**
+
+1. 排除名单是路径私有的，绝对不能写入全局集合，否则会误杀其他不含该排除项的合法分支。
+
+2. 直属依赖自身不被自己的 excluded 名单过滤，excluded 只作用在沿该依赖向下展开的子依赖上。
+
+3. 被当前路径排除的子依赖不能提前标记为已访问，否则之后未排除的路径经过它时也会误以为访问过而跳过。
+
+4. 直属依赖与规则的末尾 excluded 字段可能为空字符串，也可能省略了最后一个冒号，解析时两种情况都应兼容为空排除名单；去重键仅是组件名称 name 而非 name:version。
+
+## 参考代码（JavaScript，带注释）
+
+````js
+function resolveDependencies(directDeps, depRules) {
+  const rules = new Map();
+  for (const rule of depRules) {
+    const parts = rule.split(":");
+    // 规则里可排除的依赖集合
+    const excluded = new Set(parts.length >= 4 && parts[3] !== "" ? parts[3].split(",") : []);
+    if (!rules.has(parts[0])) rules.set(parts[0], []);
+    rules.get(parts[0]).push([parts[1], parts[2], excluded]);
+  }
+  const queue = directDeps.map((dependency) => {
+    const parts = dependency.split(":");
+    return [
+      parts[0],
+      parts[1],
+      new Set(parts.length >= 3 && parts[2] !== "" ? parts[2].split(",") : [])
+    ];
+  });
+  const answer = [];
+  const added = new Set();
+  // BFS 展开依赖
+  for (let head = 0; head < queue.length; head += 1) {
+    const [name, version, excluded] = queue[head];
+    // 同名依赖只取第一次
+    if (added.has(name)) continue;
+    added.add(name);
+    answer.push(name + ":" + version);
+    for (const [child, childVersion, childExcluded] of rules.get(name) || []) {
+      if (!excluded.has(child)) {
+        // 把父级的排除集合向下传递
+        queue.push([child, childVersion, new Set([...childExcluded, ...excluded])]);
+      }
+    }
+  }
+  return answer;
+}
+
+module.exports = {
+  resolveDependencies: resolveDependencies
+};
+````

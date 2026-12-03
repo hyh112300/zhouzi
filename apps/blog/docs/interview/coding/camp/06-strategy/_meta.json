@@ -1,0 +1,58 @@
+[
+  "index",
+  {
+    "type": "file",
+    "name": "001",
+    "label": "01. 技能释放分组"
+  },
+  {
+    "type": "file",
+    "name": "002",
+    "label": "02. 原料加工安排"
+  },
+  {
+    "type": "file",
+    "name": "003",
+    "label": "03. 请求排期"
+  },
+  {
+    "type": "file",
+    "name": "004",
+    "label": "04. 沿途接客"
+  },
+  {
+    "type": "file",
+    "name": "005",
+    "label": "05. 删负数后的最大收益"
+  },
+  {
+    "type": "file",
+    "name": "006",
+    "label": "06. 受限任务分配"
+  },
+  {
+    "type": "file",
+    "name": "007",
+    "label": "07. 少儿爬山闯关积分游戏"
+  },
+  {
+    "type": "file",
+    "name": "008",
+    "label": "08. 无人机巡检航线规划"
+  },
+  {
+    "type": "file",
+    "name": "009",
+    "label": "09. 最佳任务统筹"
+  },
+  {
+    "type": "file",
+    "name": "010",
+    "label": "10. 多模型版本的最优调度"
+  },
+  {
+    "type": "file",
+    "name": "011",
+    "label": "11. 自由摄影师的最大收益"
+  }
+]

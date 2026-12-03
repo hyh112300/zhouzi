@@ -1,0 +1,149 @@
+---
+date: 2026-12-03
+description: '小华是一名自由摄影师，收到了 N 个拍摄订单。第 i 个订单需要连续工作 times[i] 天，必须在第 deadlines[i] 天或之前完成，完成后可获得报'
+tags: ['算法', 'CAMP题库', '动态规划']
+---
+
+# 自由摄影师的最大收益
+
+> 分值 200 ｜ 进阶 ｜ 动态规划
+
+## 题意
+
+小华是一名自由摄影师，收到了 N 个拍摄订单。第 i 个订单需要连续工作 times[i] 天，必须在第 deadlines[i] 天或之前完成，完成后可获得报酬 profits[i]。
+小华从第 1 天开始工作，工作安排需满足以下规则：每天最多只能处理一个订单，不能并行处理多个订单；一旦开始某个订单，必须连续工作 times[i] 天直至完成，中途不能中断或切换其他订单，也不能只完成订单的一部分；对于选中的每个订单，其完成时间不能晚于截止日期，即若从第 s 天开始处理第 i 个订单，则需满足 s + times[i] - 1 &lt;= deadlines[i]，且下一个订单最早只能从第 s + times[i] 天开始安排。请帮小华选择一组订单并合理安排执行顺序，使获得的总报酬最大。
+数据范围：三个数组长度相同，订单数量 N 满足 1 &lt;= N &lt;= 500；1 &lt;= times[i] &lt;= 10^9；1 &lt;= deadlines[i] &lt;= 10000；1 &lt;= profits[i] &lt;= 10^9。注意：总报酬可能超过 32 位整数范围，请使用 64 位整数保存结果。
+
+## 输入
+
+• times：每个订单需要连续工作的天数
+• deadlines：每个订单的最晚完成日（从第 1 天起算）
+• profits：完成每个订单可获得的报酬
+
+## 输出
+
+返回在满足截止时间与连续工作要求的前提下能够获得的最大总报酬。
+
+## 示例
+
+**示例 1**
+
+````text
+3,1,1,1
+3,2,3,3
+100,40,40,40
+----
+120
+````
+
+共有 4 个订单：订单 A（耗时 3 天，截止第 3 天，报酬 100），订单 B（耗时 1 天，截止第 2 天，报酬 40），订单 C（耗时 1 天，截止第 3 天，报酬 40），订单 D（耗时 1 天，截止第 3 天，报酬 40）。
+若选择订单 A，需占用第 1 到 3 天，总报酬为 100；最优方案是放弃订单 A，在第 1、2、3 天依次完成订单 B、C、D，均未超过各自截止日期，最大总报酬为 40 + 40 + 40 = 120。
+
+**示例 2**
+
+````text
+2,2,1
+2,3,2
+50,100,60
+----
+160
+````
+
+共有 3 个订单：订单 A（耗时 2 天，截止第 2 天，报酬 50），订单 B（耗时 2 天，截止第 3 天，报酬 100），订单 C（耗时 1 天，截止第 2 天，报酬 60）。
+最优方案是第 1 天完成订单 C（获得 60），第 2 至 3 天完成订单 B（在第 3 天结束，满足截止日期 3，获得 100），最大总报酬为 60 + 100 = 160。
+
+**示例 3**
+
+````text
+1000000000,1
+1,1
+1000000000,7
+----
+7
+````
+
+第 1 个订单耗时 10^9 天超过截止日 1 天，无法在截止期内完成而被跳过；第 2 个订单耗时 1 天可在第 1 天完成，获得最大总报酬 7。
+
+## 思路
+
+**问题抽象**
+
+给定 N 个拍摄订单，第 i 个订单需要连续工作 times[i] 天、最晚在第 deadlines[i] 天结束、完成后获得报酬 profits[i]。从第 1 天开始每天最多处理一个订单且不可中断，求在所有选中订单均不晚于各自截止日期的前提下能够获得的最大总报酬。
+
+**核心思路**
+
+若已经选定了一组可行的订单，按什么顺序执行最优？根据经典的「最早截止时间优先（EDD）」贪心交换性质：如果相邻两个订单中截止日期较晚的排在前面，交换它们的顺序后，原本排在后面的紧迫订单会提前完成，而另一个订单的新结束时间不会超过原总结束时间，依然满足其较晚的截止日期。因此，任何可行的订单集合都一定可以按截止日期升序紧挨着执行。
+
+将所有订单按截止日期 deadlines 升序排序后，问题就转化为标准的 0-1 背包动态规划：把已占用的总工作天数看作背包容量（上限为最大截止日期 D），依次决策每个订单选或不选。
+
+**算法步骤**
+
+1. 将所有订单按截止日期 deadlines 从小到大排序，并求出最大截止日期 horizon = max(deadlines)。
+
+2. 创建长度为 horizon + 1 的状态数组 best，初始化 best[0] = 0，其余位置初始化为 -1（表示该累计天数不可达）。
+
+3. 按排序后的顺序遍历每个订单（耗时 duration，截止日期 deadline，报酬 reward）：从 finish = deadline 倒序遍历到 duration，若 best[finish - duration] >= 0，则用 best[finish - duration] + reward 更新 best[finish]。
+
+4. 遍历结束后，返回 best 数组中的最大值作为最大总报酬。
+
+**正确性说明**
+
+由于订单已按截止日期升序排列，当考虑当前订单并将其安排在累计第 finish 天结束（duration &lt;= finish &lt;= deadline）时，之前已选的所有订单占据了前 finish - duration 天且早已在各自的截止日期前完成，当前订单也在 deadline 前完成，整体方案合法。内层循环采用倒序更新，保证每个订单最多只被选中一次。
+
+**复杂度分析**
+
+设订单数为 N，最大截止日期为 D = max(deadlines)。排序耗时 O(N log N)（或小规模下的 O(N^2)），动态规划有 N 轮，每轮最多遍历 D 个状态，时间复杂度为 O(N log N + N · D)；状态数组所需空间复杂度为 O(N + D)。
+
+**边界与易错点**
+
+• 64 位整数溢出：单笔报酬可达 10^9，N &lt;= 500，总报酬最高可达 5 × 10^11，超出 32 位有符号整数范围，DP 数组与返回值必须使用 64 位整数。
+
+• 单订单耗时超过截止日期：times[i] 最大可达 10^9，而 deadlines[i] &lt;= 10000；当 duration > deadline 时内层倒序循环条件 finish >= duration 自然不成立，自动跳过不可行订单，切勿用 times[i] 分配数组大小。
+
+## 参考代码（JavaScript，带注释）
+
+````js
+/**
+ * 在截止时间内安排不可拆分的订单，求最大报酬。
+ * 从第 1 天开始；
+ * 不能并行或拆分订单；
+ * 可以放弃任意订单。
+ */
+function maximumPhotographyProfit(times, deadlines, profits) {
+    // 按截止时间排序
+    const order = times.map((_, index) => index)
+        .sort((a, b) => deadlines[a] - deadlines[b]);
+    const horizon = Math.max(...deadlines);
+  
+    // best[t] 表示累计工作恰好 t 天能获得的最大报酬，-1 表示不可达
+    // best[t]：累计工作恰好 t 天的最大报酬
+    const best = new Float64Array(horizon + 1).fill(-1);
+    best[0] = 0;
+    let answer = 0;
+  
+    for (const jobIndex of order) {
+        const duration = times[jobIndex];
+        const deadline = deadlines[jobIndex];
+        const reward = profits[jobIndex];
+  
+        // 倒序遍历，保证每个订单只用一次
+        for (let finish = deadline; finish >= duration; finish--) {
+            const previous = best[finish - duration];
+            if (previous >= 0) {
+                const candidate = previous + reward;
+                if (candidate > best[finish]) {
+                    best[finish] = candidate;
+                }
+                if (best[finish] > answer) {
+                    answer = best[finish];
+                }
+            }
+        }
+    }
+    return BigInt(answer);
+}
+
+module.exports = {
+  maximumPhotographyProfit: maximumPhotographyProfit
+};
+````

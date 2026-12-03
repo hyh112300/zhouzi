@@ -1,0 +1,190 @@
+---
+date: 2026-12-03
+description: '手机系统维护着一个按最近使用顺序排列的桌面 App 列表，列表最多容纳 capacity 个应用，初始时桌面为空。用户可以按顺序对桌面执行以下三种操作（应用名称'
+tags: ['算法', 'CAMP题库', '模拟']
+---
+
+# 手机桌面整理
+
+> 分值 100 ｜ 基础 ｜ 模拟
+
+## 题意
+
+手机系统维护着一个按最近使用顺序排列的桌面 App 列表，列表最多容纳 capacity 个应用，初始时桌面为空。用户可以按顺序对桌面执行以下三种操作（应用名称区分大小写）：
+1. OPEN name：打开应用。若该应用已在列表中，将其移至列表最前面，打开次数加 1，并返回当前打开次数；若不在列表中，返回 -1。
+2. INSTALL name：安装应用（无返回值）。若该应用已在列表中，将其移至列表最前面，打开次数保持不变；若不在列表中，将其添加到列表最前面，初始打开次数设为 0。若新增前列表已满，则先卸载列表最后面（即最久未使用）的应用，再安装新应用；特别地，当 capacity = 0 时桌面始终为空，安装操作不会保留任何应用。
+3. UNINSTALL name：卸载应用。若该应用已在列表中，将其移除并返回其打开次数；若不在列表中，返回 -1。
+给定桌面容量 capacity 和操作指令列表 operations，请依次执行所有指令，并按顺序返回所有 OPEN 和 UNINSTALL 操作的返回值。
+数据范围：0 &lt;= capacity &lt;= 1000；1 &lt;= operations 的长度 &lt;= 1000；每个应用名称由英文字母或数字组成（区分大小写），长度为 1 到 20。
+
+## 输入
+
+• capacity：桌面最多容纳的 App 数量（可为 0）
+• operations：按执行先后顺序排列的操作指令字符串数组
+
+## 输出
+
+按操作执行顺序返回所有 OPEN 和 UNINSTALL 操作的返回值组成的整数数组。
+
+## 示例
+
+**示例 1**
+
+````text
+2
+7
+INSTALL G1
+INSTALL L2
+OPEN G1
+INSTALL VS
+OPEN L2
+UNINSTALL G1
+OPEN G1
+----
+1,-1,1,-1
+````
+
+桌面容量为 2，依次执行 7 条指令：
+1. INSTALL G1：列表变为 [G1(0)]；
+2. INSTALL L2：列表变为 [L2(0), G1(0)]；
+3. OPEN G1：G1 移至最前且打开次数加 1，列表变为 [G1(1), L2(0)]，返回 1；
+4. INSTALL VS：列表已满，先卸载最久未使用的 L2 再安装 VS，列表变为 [VS(0), G1(1)]；
+5. OPEN L2：L2 不在列表中，返回 -1；
+6. UNINSTALL G1：移除 G1，列表变为 [VS(0)]，返回 G1 的打开次数 1；
+7. OPEN G1：G1 不在列表中，返回 -1。
+汇总所有 OPEN 和 UNINSTALL 的返回值为 [1, -1, 1, -1]。
+
+**示例 2**
+
+````text
+1
+4
+INSTALL A
+OPEN A
+INSTALL A
+OPEN A
+----
+1,2
+````
+
+容量为 1：安装 A 后打开 1 次返回 1；再次执行 INSTALL A 时 A 已存在，打开次数保持 1 不清零；随后再次 OPEN A 返回 2。最终返回 [1, 2]。
+
+**示例 3**
+
+````text
+0
+3
+INSTALL A
+OPEN A
+UNINSTALL A
+----
+-1,-1
+````
+
+桌面容量为 0 时无法保存任何应用，INSTALL A 不触发淘汰也不存入 A，因此随后的 OPEN A 和 UNINSTALL A 均返回 -1。
+
+## 思路
+
+**问题抽象**
+
+维护一个最大容量为 capacity、按最近使用顺序排列的桌面 App 列表（初始为空）。依次处理 OPEN、INSTALL、UNINSTALL 三类指令，按顺序收集并返回所有 OPEN 和 UNINSTALL 指令的返回值。
+
+**核心思路**
+
+这是一个带打开计数器的 LRU（最近最少使用）缓存模拟问题。用有序结构（如保序字典或顺序数组）维护当前桌面上各 App 的最近使用顺序及对应的打开次数：
+
+• INSTALL name：若已在桌面上，保持其打开次数不变并移至最新位置；若不在桌面上且 capacity > 0，当桌面已满时先淘汰最久未使用的应用，再将新应用以打开次数 0 插入最新位置。
+
+• OPEN name：若不在桌面上，记录返回值 -1；若在桌面上，将其打开次数加 1、移至最新位置，并记录更新后的打开次数。
+
+• UNINSTALL name：若不在桌面上，记录返回值 -1；若在桌面上，记录其当前打开次数并将其从桌面移除。
+
+**算法步骤**
+
+1. 初始化维护应用顺序与打开次数的容器 apps 以及返回值列表 answer。
+
+2. 逐条解析指令字符串，按空格拆分为操作类型 verb 和应用名 name。
+
+3. 若 verb 为 INSTALL：已存在则移到最新位置（保留原打开次数）；不存在且 capacity > 0 时，若当前数量达到 capacity 则先移除最旧应用，再插入 (name, 0) 到最新位置。
+
+4. 若 verb 为 OPEN：不存在则向 answer 追加 -1；存在则令其打开次数加 1、移到最新位置，并向 answer 追加新次数。
+
+5. 若 verb 为 UNINSTALL：不存在则向 answer 追加 -1；存在则向 answer 追加其打开次数并将其移除。
+
+**正确性说明**
+
+每次成功执行 OPEN 或 INSTALL 都会将被操作的应用更新为最近使用状态，其余应用的相对先后顺序保持不变，因此最旧一端始终严格对应最久未使用的应用。具体到语言容器：C、C++ 与 Go 的顺序列表实现按题面展示方向将最新应用放在头部（下标 0）、淘汰末尾；而 Python dict、Java 访问序 LinkedHashMap 与 Node.js Map 内部按插入/访问顺序将“最旧放在首位、最新放在末端”，因此通过删除再插入（或访问刷新）把活跃项移到末端，淘汰时直接移除迭代器首项。两种内部方向语义完全等价，均满足题目定义的桌面整理规则。
+
+**复杂度分析**
+
+设操作指令数为 q，桌面容量为 C = capacity。使用哈希保序结构（Python/Java/JS）时单次操作耗时 O(1)，总时间复杂度为 O(q)；使用数组或切片线性查找与移动（C/C++/Go）时总时间复杂度为 O(q · C)，在 q, C &lt;= 1000 下均远低于时间限制。空间复杂度为 O(C + q)。
+
+**边界与易错点**
+
+• capacity = 0 的边界情况：当容量为 0 时桌面无法容纳任何应用，INSTALL 操作不能存入新应用，也不能尝试从空列表中淘汰元素。
+
+• 重复 INSTALL 不清零：对已在桌面上的应用执行 INSTALL 时，只将其更新为最近使用，原有的打开次数必须保留，不能重置为 0。
+
+• INSTALL 无返回值：只有 OPEN 和 UNINSTALL 会向结果数组产生输出。
+
+## 参考代码（JavaScript，带注释）
+
+````js
+/**
+ * 按最近使用顺序模拟手机桌面，并按操作顺序返回 OPEN 与 UNINSTALL 的结果。
+ * 列表从最近使用到最久未使用排列；
+ * 成功的 OPEN 和已安装项的 INSTALL 都会将 App 移到最前。
+ * 新安装时若已满先淘汰最久未使用项；
+ * capacity 为 0 时没有可存储位置，INSTALL 不会留下 App。
+ * INSTALL 不产生返回值；
+ * 不存在的 OPEN 或 UNINSTALL 返回 -1。
+ */
+function manageAppDesktop(capacity, operations) {
+    // Map 保持插入顺序：队首 = 最近使用
+    const apps = new Map();
+    const answer = [];
+    for (const operation of operations) {
+        // 按第一个空格拆出指令与 App 名
+        const split = operation.indexOf(" ");
+        const verb = operation.slice(0, split);
+        const name = operation.slice(split + 1);
+        if (verb === "INSTALL") {
+            if (apps.has(name)) {
+                // 已安装 → 先删后插，移到最前
+                const opened = apps.get(name);
+                apps.delete(name);
+                apps.set(name, opened);
+            } else if (capacity > 0) {
+                // 满了先淘汰最久未使用（Map 首个键）
+                if (apps.size === capacity) {
+                    // Map 迭代首项即为最久未使用的应用
+                    apps.delete(apps.keys().next().value);
+                }
+                apps.set(name, 0);
+            }
+        } else if (verb === "OPEN") {
+            // OPEN 未安装 → 返回 -1
+            if (!apps.has(name)) {
+                answer.push(-1);
+            } else {
+                const opened = apps.get(name) + 1;
+                apps.delete(name);
+                apps.set(name, opened);
+                answer.push(opened);
+            }
+        } else {
+            if (!apps.has(name)) {
+                answer.push(-1);
+            } else {
+                answer.push(apps.get(name));
+                apps.delete(name);
+            }
+        }
+    }
+    return answer;
+}
+
+module.exports = {
+  manageAppDesktop: manageAppDesktop
+};
+````

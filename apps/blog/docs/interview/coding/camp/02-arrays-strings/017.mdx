@@ -1,0 +1,143 @@
+---
+date: 2026-12-03
+description: '给定一个日志文本列表 logs 和一个关键词列表 keywords，请完成两项统计： 1. 每个关键词在所有日志中作为完整单词出现的总次数（不区分英文字母大小写'
+tags: ['算法', 'CAMP题库', '字符串', '哈希计数', '文本处理']
+---
+
+# 日志关键词统计
+
+> 分值 100 ｜ 基础 ｜ 字符串 · 哈希计数 · 文本处理
+
+## 题意
+
+给定一个日志文本列表 logs 和一个关键词列表 keywords，请完成两项统计：
+1. 每个关键词在所有日志中作为完整单词出现的总次数（不区分英文字母大小写）。
+2. 找出所有“经常关联”的关键词索引对 (i, j)（i &lt; j）：两个关键词如果在至少 2 条不同的日志中同时出现过，就算作经常关联。
+匹配与输出规则：
+• 仅按完整单词匹配（不能是部分子串匹配，例如 error 不能匹配 errors）。
+• 单词边界为：空格、指定的英文标点符号（, . ! ? ; :）或整条日志的首尾位置；日志中不含中文标点。
+• 若同一关键词在单条日志中出现多次，所有出现均计入总次数，但在共现统计中该条日志对该关键词只记为“出现过”。
+• 返回一个一维整数列表：前 keywords.length 个元素依次为每个关键词的总出现次数；之后每两个元素为一组，表示满足关联条件的关键词索引对 i, j（i &lt; j），并先按 i 升序、再按 j 升序排列。
+数据范围：
+• 1 ≤ logs.length ≤ 1000，1 ≤ keywords.length ≤ 100
+• 每条日志长度不超过 1000，仅含可打印 ASCII 字符，不含控制字符
+• 每个关键词为 1 到 1000 个非分隔 ASCII 字符（不含空格及 , . ! ? ; :），大小写仅按 ASCII 字母归一；keywords 中允许存在内容重复的词条，各下标独立计位与参与配对。
+
+## 输入
+
+• logs：日志文本列表，每个元素表示一条日志
+• keywords：待统计的关键词列表（各下标位置独立统计）
+
+## 输出
+
+返回一个整数列表：前 keywords.length 项依次对应每个关键词在所有日志中的总出现次数，后面依次追加所有在至少 2 条日志中共现的关键词下标对 (i, j)（满足 i &lt; j，先按 i 升序再按 j 升序）。
+
+## 示例
+
+**示例 1**
+
+````text
+3 2
+Error in system
+warning: error detected
+No errors found
+error
+warning
+----
+2,1
+````
+
+error 作为完整单词在第 1 条和第 2 条日志中各出现 1 次（第 3 条中的 errors 不匹配），共 2 次；warning 在第 2 条出现 1 次。两者仅在第 2 条日志中同时出现 1 次，未达到 2 条日志的关联标准，因此只输出出现次数 [2, 1]。
+
+**示例 2**
+
+````text
+4 4
+Error: system failure
+Warning: error in network
+System error detected again
+Network warning error found
+error
+system
+warning
+network
+----
+4,2,2,2,0,1,0,2,0,3,2,3
+````
+
+4 个关键词依次出现 4、2、2、2 次。其中 error(0) 与 system(1) 在第 1、3 条日志共现；error(0) 与 warning(2)、error(0) 与 network(3)、warning(2) 与 network(3) 均在第 2、4 条日志共现，各满 2 条日志。按索引对升序追加后返回 [4, 2, 2, 2, 0, 1, 0, 2, 0, 3, 2, 3]。
+
+**示例 3**
+
+````text
+4 2
+Error in module A
+Module error B error
+Error module C error
+Module error D
+error
+module
+----
+6,4,0,1
+````
+
+error 依次在 4 条日志中出现 1、2、2、1 次共 6 次，module 共出现 4 次；两者在全部 4 条日志中均同时出现，共现 4 条达到标准，追加索引对 (0, 1)，返回 [6, 4, 0, 1]。
+
+## 思路
+
+**问题抽象**
+
+对一组日志文本按指定边界规则做大小写无关的完整词频统计，并统计任意两关键词下标在多少条不同日志中同时出现。
+
+**核心思路**
+
+Python、Java、C++、JavaScript 与 Go 实现逐条扫描日志文本，按空格和指定的 6 个英文标点（, . ! ? ; :）切分出全部单词并统一转为小写，建立当前日志的哈希词频表，随后查询每个关键词的出现次数与共现关系；C 语言实现为避免引入哈希表，对每条日志按顺序针对每个关键词重新扫描全串并做大小写无关整词比对，再统计共现矩阵。
+
+**算法步骤**
+
+1. 预先将所有关键词转为小写（C 语言版本直接在比对字符时做 ASCII 大小写归一），初始化总次数数组 total[m] 和二维共现矩阵 together[m][m]。
+
+2. 哈希词频版本（Python、Java、C++、JavaScript、Go）：对每条日志按空格或 , . ! ? ; : 切分单词并转为小写存入当前日志的哈希词频表，再遍历关键词下标 i 查表累计 total[i]，若出现则记入本行出现集合。
+
+3. 逐词扫描版本（C）：对每条日志依次针对每个关键词下标 i 扫描整条日志切出各完整单词做大小写无关比对，累计 total[i] 并记入本行出现集合。
+
+4. 枚举本行出现集合中所有满足 i &lt; j 的下标对，将 together[i][j] 加 1。
+
+5. 全部日志处理完后，先输出 total[0..m-1]，再按 i 从 0 到 m - 1、j 从 i + 1 到 m - 1 的顺序，将所有满足 together[i][j] ≥ 2 的下标对 (i, j) 依次追加到结果中。
+
+**正确性说明**
+
+严格依据指定分隔符切分并做 ASCII 小写归一，确保“errors”或“error-code”不会误匹配“error”。每条日志内部先对关键词建立存在列表，保证同一关键词在单条日志出现多次时共现矩阵至多增加 1，精确对应“不同日志条数”。最后按双层下标升序扫描，结果顺序完全符合要求。
+
+**复杂度分析**
+
+设全部日志总字符数为 S，日志条数为 n（n ≤ 1000），关键词数为 m（m ≤ 100），关键词最大长度为 K，单条最长日志长度为 L。Python、Java、C++、JavaScript 与 Go 采用单行哈希词频表，时间复杂度为 O(S + nmK + nm²)，空间复杂度为 O(m² + mK + L)。C 语言实现逐关键词重扫每条日志，时间复杂度为 O(mS + nm²)，无需单行词表，额外空间复杂度为 O(m² + m)。
+
+**边界与易错点**
+
+1. 仅限空格和 , . ! ? ; : 作为单词边界，连字符或下划线属于单词内部字符，不能切开。
+
+2. 同一条日志中某对关键词各自出现多次，对该条日志只算共现 1 次。
+
+3. keywords 允许出现相同字符串的多个位置，各自下标仍需独立统计与配对。
+
+## 参考代码（JavaScript，带注释）
+
+````js
+/**
+ * 统计日志中按完整词、大小写无关匹配的关键词出现次数及跨日志共现关键词对。
+ * 完整词边界仅包括空格、, . ! ? ; : 和字符串首尾；
+ * 连字符与下划线不是边界。
+ * 同一日志中同词重复会累计次数，但每个关键词对在该日志至多增加一次共现。
+ */
+function countLogKeywords(logs, keywords) {
+  // 小写化 → 按边界切词 → 统计每个关键词出现次数
+  // 每条日志记录出现的不同关键词，两两累加共现
+  // 最后输出：先各词总次数，再追加出现 ≥2 次的词对下标
+  const keys = keywords.map(key => key.toLowerCase()), total = Array(keys.length).fill(0), together = Array.from({length:keys.length}, () => Array(keys.length).fill(0)); for (const log of logs) { const words = new Map(); for (const word of log.toLowerCase().split(/[ ,.!?;:]+/)) if (word) words.set(word, (words.get(word) || 0) + 1); const present = []; for (let index = 0; index < keys.length; index++) { total[index] += words.get(keys[index]) || 0; if (words.has(keys[index])) present.push(index); } for (let left = 0; left < present.length; left++) for (let right = left + 1; right < present.length; right++) together[present[left]][present[right]]++; } const result = total.slice(); for (let left = 0; left < keys.length; left++) for (let right = left + 1; right < keys.length; right++) if (together[left][right] >= 2) result.push(left, right); return result;
+}
+
+module.exports = {
+  countLogKeywords: countLogKeywords
+};
+````

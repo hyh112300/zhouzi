@@ -1,0 +1,151 @@
+---
+date: 2026-12-03
+description: '在大语言模型推理服务中有多个模型版本可供选择，每个版本具有各自的单次准确率和推理延迟。现在共有 queries 次查询任务，必须全部完成（每次查询均可独立选择任'
+tags: ['算法', 'CAMP题库', '动态规划', '调度', '状态转移']
+---
+
+# 多模型版本的最优调度
+
+> 分值 200 ｜ 进阶 ｜ 动态规划 · 调度 · 状态转移
+
+## 题意
+
+在大语言模型推理服务中有多个模型版本可供选择，每个版本具有各自的单次准确率和推理延迟。现在共有 queries 次查询任务，必须全部完成（每次查询均可独立选择任意一个模型版本，同一版本可以被重复选择），要求所有查询的总推理延迟不超过总时间预算 timeBudget。
+请计算满足预算前提下的最大总准确率；若无法在时间预算内完成全部 queries 次查询，返回 0。
+数据范围：
+• 0 ＜ 查询次数 queries ≤ 10
+• 0 ＜ 总时间预算 timeBudget ＜ 100
+• 0 ＜ 模型版本数 ≤ 10（accuracy 与 latency 长度相同）
+• 0 ＜ 单次准确率 accuracy[i] ＜ 100
+• 0 ＜ 单次延迟 latency[i] ＜ 20
+
+## 输入
+
+• queries：需要完成的查询总次数
+• timeBudget：允许的总延迟时间上限
+• accuracy：整数数组，accuracy[i] 表示第 i 个模型版本的单次准确率
+• latency：整数数组，latency[i] 表示第 i 个模型版本的单次推理延迟，与 accuracy 一一对应
+
+## 输出
+
+返回一个整数，表示在总延迟不超过 timeBudget 且恰好完成 queries 次查询时能获得的最大总准确率；若无法完成 queries 次查询，返回 0。
+
+## 示例
+
+**示例 1**
+
+````text
+2
+4
+80,90,95
+1,2,3
+----
+180
+````
+
+总时间预算为 4，需要查询 2 次。选择两次模型 1（准确率 90、延迟 2），总延迟为 4 不超预算，总准确率为 90 + 90 = 180；其他组合（如 80 + 95 = 175）均更小，因此最大总准确率为 180。
+
+**示例 2**
+
+````text
+2
+2
+80,90,95
+2,2,3
+----
+0
+````
+
+单次查询最小延迟为 2，完成 2 次查询至少需要总延迟 4，大于总时间预算 2，无法完成任务，返回 0。
+
+**示例 3**
+
+````text
+1
+5
+80
+1
+----
+80
+````
+
+仅需完成 1 次查询，即使时间预算为 5 足够充裕，也只能执行恰好 1 次查询（不能在同一查询轮次内反复选取），因此最大总准确率为 80。
+
+## 思路
+
+**问题抽象**
+
+给定若干物品（模型版本），每次从中有放回地选取 1 个物品，恰好选满 queries 次，在总耗时不超过 timeBudget 的条件下最大化总收益（总准确率）。
+
+**核心思路**
+
+使用阶段式动态规划：按已完成的查询次数逐轮递推，记录第 r 轮后每个合法总耗时所能达到的最大总准确率；每一轮从上一轮的所有可达耗时状态出发，尝试叠加每个模型版本。
+
+**算法步骤**
+
+1. 定义数组 dp 长度为 timeBudget + 1，初始 dp[0] = 0，其余为 -1（表示当前轮次该耗时不可达）。
+
+2. 进行 queries 轮迭代：每轮新建数组 nextDp 并全部初始化为 -1。枚举上一轮所有可达耗时 t（dp[t] 不为 -1）以及每个模型 i，若 t + latency[i] 不超过 timeBudget，则用 dp[t] + accuracy[i] 更新 nextDp[t + latency[i]] 的最大值。
+
+3. 每轮结束后令 dp = nextDp。
+
+4. queries 轮结束后，遍历 dp[0..timeBudget] 取最大值；若全部为 -1，说明无可行方案，返回 0。
+
+**正确性说明**
+
+第 r 轮后的 dp[t] 归纳覆盖了所有恰好执行 r 次查询且总耗时为 t 的方案中的最大准确率。将不可达状态标记为 -1 而非 0，确保了最终结果只统计“恰好查满 queries 次”的方案，不会把少于 queries 次的方案误当作可行解。
+
+**复杂度分析**
+
+设查询次数为 N、时间预算为 T、模型版本数为 M。外层循环 N 次，内层枚举 T 个时间状态和 M 个模型，时间复杂度为 O(N · T · M)。仅保留一维滚动数组，空间复杂度为 O(T)。
+
+**边界与易错点**
+
+1. 必须恰好完成 queries 次查询，不能因为预算用尽就提前停止（预算不够查满 queries 次时必须返回 0）。
+
+2. 同一模型可以被多次重复选择，切勿错按每个模型只能选一次的 0-1 背包处理。
+
+3. 每轮需使用全新的 nextDp，防止同一轮内叠加多次。
+
+## 参考代码（JavaScript，带注释）
+
+````js
+/**
+ * 每次查询恰好选择一个模型，在总延迟不超过预算时最大化准确率总和。
+ * 按查询层数滚动 DP，不能在同一查询层内重复选择模型。
+ */
+function maximizeModelAccuracy(queries, timeBudget, accuracy, latency) {
+    const UNREACHABLE = -1n;
+    // previous[spent]：处理完前若干查询、累计耗时 spent 的最大准确率
+    let previous = Array(timeBudget + 1).fill(UNREACHABLE);
+    previous[0] = 0n;
+  
+    for (let query = 0; query < queries; query++) {
+        // 当前查询层的新表，天然避免同一层重复选模型
+        const current = Array(timeBudget + 1).fill(UNREACHABLE);
+        for (let spent = 0; spent <= timeBudget; spent++) {
+            if (previous[spent] === UNREACHABLE) {
+                continue;
+            }
+            // 每个模型都可作为本查询的选择
+            for (let model = 0; model < accuracy.length; model++) {
+                const nextTime = spent + latency[model];
+                // 总延迟不超预算才转移
+                if (nextTime <= timeBudget) {
+                    const value = previous[spent] + BigInt(accuracy[model]);
+                    if (value > current[nextTime]) {
+                        current[nextTime] = value;
+                    }
+                }
+            }
+        }
+        previous = current;
+    }
+  
+    return previous.reduce((best, value) => (value > best ? value : best), 0n);
+}
+
+module.exports = {
+  maximizeModelAccuracy: maximizeModelAccuracy
+};
+````

@@ -1,0 +1,156 @@
+---
+date: 2026-12-03
+description: '共有 n 篇稿件（编号 0 到 n-1）和 m 位教师（编号 0 到 m-1）。每篇稿件都指定了允许评审该稿件的教师集合，每位教师各自有固定的聘请费用；无论一位'
+tags: ['算法', 'CAMP题库', '递归回溯']
+---
+
+# 稿件评审安排
+
+> 分值 200 ｜ 进阶 ｜ 递归回溯
+
+## 题意
+
+共有 n 篇稿件（编号 0 到 n-1）和 m 位教师（编号 0 到 m-1）。每篇稿件都指定了允许评审该稿件的教师集合，每位教师各自有固定的聘请费用；无论一位教师评审多少篇稿件，其固定费用只计算一次。
+现在需要选出一组教师来覆盖全部 n 篇稿件（即每篇稿件至少有一位所选教师允许评审）。选择方案时有两个严格分先后顺序的优化目标：首先使参与评审的教师人数最少；在教师人数同为最少的所有方案中，再使这些教师的固定费用总和最小。如果存在无法被任何教师覆盖的稿件，返回 -1。
+数据范围：1 ≤ n ≤ 20，1 ≤ m ≤ 12；每篇稿件允许的教师编号均在 0 到 m-1 之间，允许列表为空或包含重复编号；每位教师的固定费用为 0 到 1000000 的整数，总费用不超过 12000000。
+
+## 输入
+
+• n：稿件总数量
+• m：教师总数量
+• files：各篇稿件允许评审的教师编号列表，按稿件编号 0 到 n-1 顺序给出（某篇稿件的列表可能为空，也可能包含重复编号）
+• costs：每位教师的固定评审费用列表，按教师编号 0 到 m-1 顺序给出
+
+## 输出
+
+返回覆盖全部稿件且参与教师人数最少的所有方案中，最低的固定费用总和；若无法覆盖全部稿件，返回 -1。
+
+## 示例
+
+**示例 1**
+
+````text
+4 4
+0,1,2
+0,1,2
+0,1,3
+0,1,3
+100,50,1,1
+----
+50
+````
+
+教师 2 和 3 组合虽总费用仅 2，但需要 2 人；只选教师 1 即可独自覆盖全部 4 篇稿件，仅需 1 人且费用为 50。教师 0 也可单独覆盖全部稿件，但费用为 100。按人数最少优先、费用次之的规则，最低总费用为 50。
+
+**示例 2**
+
+````text
+5 4
+0,1,3
+1,2
+2,3
+3,0,2
+0,1
+0,9,16,6
+----
+15
+````
+
+没有任何一位教师能独自覆盖全部 5 篇稿件，最少需要 2 位教师。选教师 0 和 2 可覆盖全部稿件（费用 16），选教师 1 和 3 也可覆盖全部稿件（费用 9+6=15）。同为 2 人时取费用更小者，因此最低总费用为 15。
+
+**示例 3**
+
+````text
+2 1
+0
+
+0
+----
+-1
+````
+
+第 2 篇稿件的允许评审教师列表为空，没有任何教师能评审该稿件，无法覆盖全部稿件，返回 -1。
+
+## 思路
+
+**问题抽象**
+
+这是一个带两级优化目标的最小集合覆盖问题：将每篇稿件视作全集中的一个元素，每位教师视作一个带有固定权重的子集，要求选出并集等于全集的子集组合，优先最小化子集数量，其次最小化权重总和。
+
+**核心思路**
+
+由于稿件数 n 不超过 20，可以把每篇稿件对应到二进制位掩码中的一位，从而用单个整数表示一位教师或一组教师所能覆盖的稿件集合，全覆盖目标掩码为 target = (1 &lt;&lt; n) - 1。
+
+又因为教师数 m 不超过 12，六种语言的参考实现均采用按教师编号递增的深度优先搜索 search(index, covered, selected, cost)：从当前起始编号 index 到 m - 1 枚举下一位加入的教师 teacher，并向 teacher + 1 递归，将覆盖掩码更新为 covered | coverage[teacher]。搜索过程中结合两项剪枝：若已选人数 selected > bestCount 则直接回溯；若已达到全覆盖 covered == target，则按“人数更少优先、人数相等费用更低”更新最优解并立即返回（因为教师费用非负且继续加人只会使人数严格增大）。（注：直接循环枚举位掩码 mask = 1..(1 &lt;&lt; m) - 1 为完全等价的迭代写法，参考代码统一采用上述带剪枝的 DFS。）
+
+**算法步骤**
+
+1. 预处理每一位教师 t 的覆盖掩码 coverage[t]：遍历每篇稿件 paper 的允许教师列表，若允许教师 t，则将 coverage[t] 的第 paper 位置为 1（JS 使用 BigInt 位移）。
+
+2. 构造全覆盖目标掩码 target = (1 &lt;&lt; n) - 1，初始化最优人数 bestCount = m + 1、最优费用 bestCost 为无穷大。
+
+3. 调用递归函数 search(index, covered, selected, cost)，初始从 (0, 0, 0, 0) 出发：
+
+a) 若 selected > bestCount，已选人数超过当前已知最少人数，直接返回剪枝。
+
+b) 若 covered == target，说明全部稿件已覆盖：若 selected &lt; bestCount，或 selected == bestCount 且 cost &lt; bestCost，则更新 bestCount 与 bestCost；随后直接返回（继续增加教师不会产生更优解）。
+
+c) 令 teacher 从 index 遍历到 m - 1，递归调用 search(teacher + 1, covered | coverage[teacher], selected + 1, cost + costs[teacher])。
+
+4. 搜索结束后，若 bestCount &lt;= m 则返回 bestCost，否则说明存在无法覆盖的稿件，返回 -1。
+
+**正确性说明**
+
+递归时每次限定下一位教师从 teacher + 1 开始挑选，保证了任意非空教师子集都按编号严格递增顺序恰好生成一次、不重不漏。由于首要优化目标是参与人数最少且各教师固定费用非负，一旦当前子集已经达成全覆盖（covered == target），在该分支下继续添加更多教师只会使 selected 严格变大，不可能比当前方案更优，因此立即返回不会丢失最优解；同理 selected > bestCount 枝也绝不可能产生更优解。若某篇稿件允许列表为空，没有任何组合能置位对应比特，covered 永远无法等于 target，bestCount 保持 m + 1，最终返回 -1。
+
+**复杂度分析**
+
+设稿件数为 n（n ≤ 20）、教师数为 m（m ≤ 12），输入允许列表的原始条目总数为 E（因允许重复编号，E 可能大于 n × m；去重后的有效关系数 E_unique ≤ n × m）。预处理覆盖掩码耗时 O(E)；深度优先搜索至多遍历 m 位教师的全部 2^m 个组合状态，每个状态通过常数次位运算合并掩码，因此总体时间复杂度为 O(E + 2^m)。空间复杂度为 O(m)，用于保存每位教师的覆盖掩码以及深度不超过 m 的递归调用栈。
+
+**边界与易错点**
+
+1. 优化目标是“人数最少优先”，切忌为了省钱而选择人数更多的教师组合，也不能对每篇稿件单独挑最便宜的教师后累加费用（同一教师跨多篇只付费一次）。
+
+2. 即使已经找到某个最小人数的覆盖方案，仍需继续搜索同人数的其他组合以比较费用（剪枝条件是严格大于 selected > bestCount，而非 >=）。
+
+3. 某篇稿件的允许教师列表可能为空，也可能包含重复教师编号；使用位掩码置位天然去重且无需额外处理。
+
+4. n 最大为 20，计算 (1 &lt;&lt; n) - 1 时需使用至少 32 位整数（JavaScript 中注意 BigInt 或位宽）避免位移溢出。
+
+## 参考代码（JavaScript，带注释）
+
+````js
+function minimumReviewCost(n, m, files, costs) {
+  const coverage = Array(m).fill(0n);
+  for (let paper = 0; paper < files.length; paper += 1) {
+    // 用位掩码记录每位老师能覆盖的稿件
+    for (const teacher of files[paper]) coverage[teacher] |= 1n << BigInt(paper);
+  }
+  // 目标：全部稿件都被覆盖
+  const target = (1n << BigInt(n)) - 1n;
+  let bestCount = m + 1;
+  let bestCost = Number.POSITIVE_INFINITY;
+  // 按老师下标深搜组合
+  const search = (index, covered, selected, cost) => {
+    if (selected > bestCount) return;
+    // 已全覆盖 → 更新最优（人数优先，再比费用）
+    if (covered === target) {
+      if (selected < bestCount || (selected === bestCount && cost < bestCost)) {
+        bestCount = selected;
+        bestCost = cost;
+      }
+      return;
+    }
+    for (let teacher = index; teacher < m; teacher += 1) {
+      // 选当前老师：covered 或上他的覆盖位
+      search(teacher + 1, covered | coverage[teacher], selected + 1, cost + costs[teacher]);
+    }
+  };
+  search(0, 0n, 0, 0);
+  return bestCount <= m ? bestCost : -1;
+}
+
+module.exports = {
+  minimumReviewCost: minimumReviewCost
+};
+````
